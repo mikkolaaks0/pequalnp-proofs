@@ -1,0 +1,141 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Group.Pi.Basic
+
+/- Six suffixes suffice. Comparing a kept and deleted initial blank
+   isolates the rank-one change in the reverse reader. This gives
+   three tests on the forward state alone. The shared direction of
+   two flag changes then forces two of the tests to vanish together.
+   No rank or dimension bound on the state space is used. -/
+namespace TwelveTests
+
+abbrev K := Fin 3
+abbrev L := Option K × Bool
+abbrev V (α : Type) := α → ℤ
+abbrev M (α : Type) := α → α → ℤ
+variable {I J : Type} [Fintype I] [Fintype J]
+abbrev F (i : K) : L := (some i, false)
+abbrev G (i : K) : L := (some i, true)
+abbrev D : L := (none, false)
+abbrev U : L := (none, true)
+
+def act (T : M I) (z : V I) : V I := fun i => ∑ j, T i j * z j
+def dot (v z : V I) := ∑ i, v i * z i
+def run (A : L → M I) (z : V I) (w : List L) :=
+  w.foldl (fun t l => act (A l) t) z
+def score (C : I → J → ℤ) (z : V I) (y : V J) := ∑ i, ∑ j, C i j * z i * y j
+def shift (z u : V I) (t : ℤ) : V I := fun i => z i + t * u i
+
+private theorem jump (R T : M I) (u v z : V I)
+    (h : ∀ i j, R i j = T i j + u i * v j) :
+    act R z = shift (act T z) u (dot v z) := by
+  funext i
+  simp only [act,shift,h,add_mul,mul_assoc,Finset.sum_add_distrib,← Finset.mul_sum,dot]
+  rw [mul_comm (∑ j, v j * z j)]
+
+private theorem act_shift (T : M I) (z u : V I) (t : ℤ) :
+    act T (shift z u t) = shift (act T z) (act T u) t := by
+  funext i
+  simp only [act,shift,mul_add,Finset.sum_add_distrib,Finset.mul_sum]
+  exact congrArg (_ + ·) (Finset.sum_congr rfl fun _ _ => mul_left_comm _ _ _)
+
+private theorem score_left (C : I → J → ℤ) (z u : V I) (y : V J) (t : ℤ) :
+    score C (shift z u t) y = score C z y + t * score C u y := by
+  simp only [score,shift,mul_add,add_mul,Finset.sum_add_distrib,Finset.mul_sum]
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [mul_left_comm (C i j) t, mul_assoc]
+
+private theorem score_right (C : I → J → ℤ) (z : V I) (y u : V J) (t : ℤ) :
+    score C z (shift y u t) = score C z y + t * score C z u := by
+  simp only [score,shift,mul_add,Finset.sum_add_distrib,Finset.mul_sum]
+  congr 1
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => mul_left_comm _ _ _
+
+def good (w : List L) (c : K) := ∀ e ∈ w, e.2 = true ∨ e.1 = some c
+
+def suffixes : List (List L) :=
+  [[F 0], [G 0], [F 0,F 0], [G 0,F 0], [G 1,F 0], [F 1,G 0]]
+
+def correct (A : L → M I) (B : L → M J) (x : V I) (y : V J) (C : K → I → J → ℤ) :=
+  ∀ q ∈ suffixes, ∀ b : Bool, ∀ c : K,
+    let w := (none,b) :: q
+    (score (C c) (run A x w) (run B y w.reverse) ≠ 0 ↔ good w c)
+
+private theorem project (A : L → M I) (B : L → M J) (x : V I) (y : V J) (C : K → I → J → ℤ)
+    (ha : A U = A D) (u v : V J) (hb : ∀ i j, B U i j = B D i j + u i * v j)
+    (ok : correct A B x y C)
+    (q : List L) (hq : q ∈ suffixes)
+    (r : K) (alive : good q r) (c : K) :
+    score (C c) (run A (act (A D) x) q) u ≠ 0 ↔ good q c := by
+  let z := run A (act (A D) x) q
+  let t := run B y q.reverse
+  have off (k : K) : score (C k) z (act (B D) t) = 0 := by
+    have e := ok q hq false k
+    simp only [List.reverse_cons,run,List.foldl_cons,List.foldl_append,List.foldl_nil] at e
+    by_contra hn
+    have h := e.mp hn D (by simp)
+    simp at h
+  have test (k : K) : dot v t * score (C k) z u ≠ 0 ↔ good q k := by
+    have e := ok q hq true k
+    simp only [List.reverse_cons,run,List.foldl_cons,List.foldl_append,List.foldl_nil,show A (none,true) = A (none,false) from ha] at e
+    change score (C k) z (act (B U) t) ≠ 0 ↔ good (U :: q) k at e
+    rw [jump _ _ _ _ _ hb,score_right,off,zero_add] at e
+    simpa [good,U] using e
+  have hv := (mul_ne_zero_iff.mp ((test r).mpr alive)).1
+  exact ⟨fun h => (test c).mp (mul_ne_zero hv h),
+    fun h => (mul_ne_zero_iff.mp ((test c).mpr h)).2⟩
+
+theorem obstruction (A : L → M I) (B : L → M J) (x : V I) (y : V J) (C : K → I → J → ℤ)
+    (ha : A U = A D) (u v : V J) (hb : ∀ i j, B U i j = B D i j + u i * v j)
+    (p : V I) (row : K → V I)
+    (hc : ∀ i, i = 0 ∨ i = 1 → ∀ a b, A (G i) a b = A (F i) a b + p a * row i b)
+    (ok : correct A B x y C) : False := by
+  let s := act (A D) x
+  let e (i : K) := act (A (F i)) s
+  let w (i : K) := act (A (G i)) s
+  let f (k : K) (z : V I) := score (C k) z u
+  let g (k : K) (z : V I) := f k (act (A (F 0)) z)
+  have w_eq (i : K) (hi : i = 0 ∨ i = 1) : w i = shift (e i) p (dot (row i) s) :=
+    jump _ _ _ _ _ (hc i hi)
+  have geq (k i : K) (hi : i = 0 ∨ i = 1) : g k (w i) = g k (e i) + dot (row i) s * g k p := by
+    rw [w_eq i hi]
+    unfold g f
+    rw [act_shift,score_left]
+  have test := project A B x y C ha u v hb ok
+  have he : f 2 (e 0) = 0 := by
+    by_contra hn
+    have h := (test [F 0] (by simp [suffixes]) 0 (by simp [good,F]) 2).mp hn
+    simp [good,F] at h
+  have hw : f 2 (w 0) ≠ 0 :=
+    (test [G 0] (by simp [suffixes]) 0 (by simp [good,G]) 2).mpr (by simp [good,G])
+  rw [w_eq 0 (Or.inl rfl)] at hw
+  change score (C 2) _ u ≠ 0 at hw
+  rw [score_left,show score (C 2) (e 0) u = 0 from he,zero_add] at hw
+  obtain ⟨ht,hp⟩ := mul_ne_zero_iff.mp hw
+  have van (k : K) (hk : k ≠ 0) : g k (e 1) = 0 := by
+    have zero : g k (e 0) = 0 := by
+      by_contra hn
+      have h := (test [F 0,F 0] (by simp [suffixes]) 0 (by simp [good,F]) k).mp hn
+      exact hk (Option.some.inj ((h (F 0) (by simp)).resolve_left (by decide))).symm
+    have vanish (i : K) (hi : i = 0 ∨ i = 1) : g k (w i) = 0 := by
+      by_contra hn
+      have h := (test [G i,F 0] (by rcases hi with rfl | rfl <;> simp [suffixes]) 0 (by simp [good,F,G]) k).mp hn
+      exact hk (Option.some.inj ((h (F 0) (by simp)).resolve_left (by decide))).symm
+    have h0 := geq k 0 (Or.inl rfl)
+    rw [vanish 0 (Or.inl rfl),zero,zero_add] at h0
+    have hg := (mul_eq_zero.mp h0.symm).resolve_left ht
+    have h1 := geq k 1 (Or.inr rfl)
+    rw [vanish 1 (Or.inr rfl),hg,mul_zero,add_zero] at h1
+    exact h1.symm
+  have final (k : K) (hk : k ≠ 0) :
+      dot (row 0) (e 1) * score (C k) p u ≠ 0 ↔ (1 : K) = k := by
+    have h := test [F 1,G 0] (by simp [suffixes]) 1 (by simp [good,F,G]) k
+    change score (C k) (act (A (G 0)) (e 1)) u ≠ 0 ↔ _ at h
+    rw [jump _ _ _ _ _ (hc 0 (Or.inl rfl)),score_left,
+      show score (C k) (act (A (F 0)) (e 1)) u = 0 from van k hk,zero_add] at h
+    simpa [good,F,G] using h
+  have hd := (mul_ne_zero_iff.mp ((final 1 (by decide)).mpr rfl)).1
+  exact (by decide : (1 : K) ≠ 2) ((final 2 (by decide)).mp (mul_ne_zero hd hp))
+
+end TwelveTests
