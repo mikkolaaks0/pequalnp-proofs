@@ -2,10 +2,11 @@
 
 13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **196 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 188 files prove the stated proposition and 8 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
+This batch contains **216 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 208 files prove the stated proposition and 8 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
 
 ## Where to start
 
+- **All 116 forward width-two layouts.** [The combined Lean proof](Computations/WidthTwo116.lean) rules out every listed arrangement of two forward two-dimensional readers with integer transitions, the prescribed updates and one bilinear score per colour. For each arrangement some test fails on a word of length at most three containing at most one blank. [The first reduction](Computations/WidthTwo103.lean) disposes of 103 layouts. [The argument for the other thirteen](Computations/WidthTwoResidual.md) explains the role of the four-dimensional tensor space. The combined theorem counts as a supplementary result. Only individual tasks appear in the hand-in table.
 - **A lower bound on failed pairs.** [The counting proof](OG/Sdae2b738e67b758f56d67034d117f2a7.lean) gives at least m²/50 ordered pairs on which the first reader fails to multiply, for m ≥ 10. A large class yields a clique of failures. Otherwise two colours have large sets of unit vectors on the same side, yielding failures in both directions across a rectangle.
 - **Two colours with the blank transition.** [The product proof](OG/S734e32bd044021681bc831a1bcf6a5d4.lean) needs only words of length at most two and works without the extra row dependence hypothesis. [The bilinear proof](OG/S0369cbbd2e5ecfb77cc7a0877470ba89.lean) uses two independent tests on a plane to show why the rank-one change of the final blank cannot distinguish those two colours. Repeated layout numbers below refer to different target statements.
 - **Layout 660.** [The reduction](OG/Split/Se983092b088d1bb2c3bba1b4e3f5f137.lean) excludes proportional row pairs. [The derivation](Computations/layout-660.md) and [the Python checker](Computations/layout-660.py) rule out both remaining cases by 392 steps of reverse unit propagation. [The stronger finite-test theorem](Computations/Finite660.lean) works in any common finite state dimension. The hypothesis only tests words of length at most three. It is not counted as another task. [The complete Lean proof](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) includes a direct argument using only colour zero and blank letters for the right reader. For the left reader it reconstructs the necessary propositional steps inside Lean.
@@ -65,13 +66,13 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`97f6c702dd5d`](OG/S7b7625f2cd7e7988eb2c30678457d002.lean) | Counterexample accepted by OpenGoat |
 | [`9ff57abcd10b`](OG/S75fd926b8dd376ec10c4abc5957cbc67.lean) | Proof accepted by OpenGoat |
 | [`db80e0a09121`](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) | Proof accepted by OpenGoat |
-| [`463db80bd7ac`](OG/Sdae2b738e67b758f56d67034d117f2a7.lean) | Submitted for OpenGoat review |
+| [`463db80bd7ac`](OG/Sdae2b738e67b758f56d67034d117f2a7.lean) | Proof accepted by OpenGoat |
 | [`c3917dc7f5b1`](OG/S734e32bd044021681bc831a1bcf6a5d4.lean) | Submitted for OpenGoat review |
 | [`c104f4a47b10`](OG/S125832fc9b6ac7f8b1117349183767e0.lean) | Submitted for OpenGoat review |
 | [`b2d62f5c9331`](OG/S47e24ad4b6196c3e3bc0a11235f0ca54.lean) | Submitted for OpenGoat review |
-| [`0ea3b99e7fd4`](OG/S393d0230900e1ecb0d3d128e04588c03.lean) | Submitted for OpenGoat review |
+| [`0ea3b99e7fd4`](OG/S393d0230900e1ecb0d3d128e04588c03.lean) | Proof accepted by OpenGoat |
 | [`8da04df53e18`](OG/S1d27b88bf4b22d0f78ef7b6ac2bf69de.lean) | Submitted for OpenGoat review |
-| [`9384bc04f7bb`](OG/S0369cbbd2e5ecfb77cc7a0877470ba89.lean) | Submitted for OpenGoat review |
+| [`9384bc04f7bb`](OG/S0369cbbd2e5ecfb77cc7a0877470ba89.lean) | Proof accepted by OpenGoat |
 | [`4a7813bb6a23`](OG/S947b81c3230715e3678e42999d31c27e.lean) | Submitted for OpenGoat review |
 | [`9577ffd96b7a`](OG/Sbb98c5a26e866302f25da81d66b8e818.lean) | Submitted for OpenGoat review |
 | [`6111fbbbc4d0`](OG/Sbe2104535cb3eb3c13de840ee9c4ab32.lean) | Submitted for OpenGoat review |
@@ -82,6 +83,26 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`34ec22a5be8c`](OG/S6e0d96a0ee10cac144f5fbeeb9b7f276.lean) | Submitted for OpenGoat review |
 | [`390d098771d3`](OG/Sca456f039c540d6dcfd73eaa9f425b60.lean) | Submitted for OpenGoat review |
 | [`3c704e7981c7`](OG/Sb02df7441d8e9276df85ef853863c3a6.lean) | Submitted for OpenGoat review |
+| [`2efeeb7cb800`](OG/S64afde0685b9eef9eaf507887e8e066d.lean) | Submitted for OpenGoat review |
+| [`6a4b4312ad5c`](OG/S38a4e5f7515cf2087926a5ac8d395d83.lean) | Submitted for OpenGoat review |
+| [`af7201459774`](OG/Sa5c82111f0372258fada986ddbc34c99.lean) | Submitted for OpenGoat review |
+| [`4a09cf8961d1`](OG/Sbda5b479441277bd24b5bfa259ba9351.lean) | Submitted for OpenGoat review |
+| [`8abeceb9eabb`](OG/S7bd18ae61cbd3bcdb247ce146213811a.lean) | Submitted for OpenGoat review |
+| [`4f3c5dc0d7ad`](OG/Sa3c902aedcdfe4ead969766567d98fc6.lean) | Submitted for OpenGoat review |
+| [`2b28f98fca04`](OG/S748694f74e2d16fa5f5ca6b0c8380f7e.lean) | Submitted for OpenGoat review |
+| [`74bd63f4eb13`](OG/Sfb87869748097bcee95a52d518cbb751.lean) | Submitted for OpenGoat review |
+| [`f4ccecd9dff2`](OG/S25713ecd92db4f6127c8822f66b1ebb2.lean) | Submitted for OpenGoat review |
+| [`d4aed79bf76f`](OG/Se02c6cc0c492dc7246407ddcde09e4da.lean) | Submitted for OpenGoat review |
+| [`746ac23e3f6b`](OG/Se42b1adfeae7530d0b300af0d4a141cc.lean) | Submitted for OpenGoat review |
+| [`d4862987bbe5`](OG/Se3da46c467d6bc3024e7281c2b23ee29.lean) | Submitted for OpenGoat review |
+| [`c01d28415bbb`](OG/Sa389f8201b6b1adf8717ed338a0f013d.lean) | Submitted for OpenGoat review |
+| [`f49c1638b36e`](OG/Sf1761474ff1c367ce35a2edce720dd50.lean) | Submitted for OpenGoat review |
+| [`32b8f885a297`](OG/S09cb91d9d98bc2e88eff97127af69f76.lean) | Submitted for OpenGoat review |
+| [`96e8461a78af`](OG/S8452743f809046816d828b92e3b9d2a0.lean) | Submitted for OpenGoat review |
+| [`6acdd19662e1`](OG/Sfa8b84ff25813d53d4e9ff76006f222f.lean) | Submitted for OpenGoat review |
+| [`d66c7148b683`](OG/Sb7dc6b367499a19f1803f2e9964c94ef.lean) | Submitted for OpenGoat review |
+| [`ef93fded7295`](OG/S7e8ee9f1a96b49906ab84f9cb0e3507b.lean) | Submitted for OpenGoat review |
+| [`ba3f60942795`](OG/S84014ced4930db1d225bd03e90d9bd53.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -112,6 +133,8 @@ lean -j2 BandLeaves.lean
 ```
 
 [Finite660.lean](Computations/Finite660.lean) is self-contained with Mathlib. Its conclusion is Finite660.length_three. Both this proof and the [original proof](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) use an explicit sequence of logical implications. The Python checker is optional.
+
+Run `lean -j2 WidthTwo116.lean` to check the full layout argument. `OneBlank.counts` checks the catalogue and its partition. `OneBlank.all_116` states the short-word result. `OneBlank.layout_case n hn` gives the original unrestricted-length claim at any zero-based index `n` with `hn : n < 116`. Check `WidthTwo103.lean` separately if you want to inspect the first reduction alone. The files share declarations.
 
 ## Browse the answers
 
@@ -445,3 +468,23 @@ lean -j2 BandLeaves.lean
 | [`34ec22a5be8c`](OG/S6e0d96a0ee10cac144f5fbeeb9b7f276.lean) | Proof | Exclude width-two bilinear layout 720 by a plane kernel and rank-one blank switch |
 | [`390d098771d3`](OG/Sca456f039c540d6dcfd73eaa9f425b60.lean) | Proof | Exclude width-two bilinear layout 400 by a plane kernel and rank-one blank switch |
 | [`3c704e7981c7`](OG/Sb02df7441d8e9276df85ef853863c3a6.lean) | Proof | Exclude width-two bilinear layout 421 by a plane kernel and rank-one blank switch |
+| [`2efeeb7cb800`](OG/S64afde0685b9eef9eaf507887e8e066d.lean) | Proof | Exclude width-two bilinear layout 832 by opposite blank transitions and a rank-one colour update |
+| [`6a4b4312ad5c`](OG/S38a4e5f7515cf2087926a5ac8d395d83.lean) | Proof | Exclude width-two bilinear layout 942 by opposite blank transitions and a rank-one colour update |
+| [`af7201459774`](OG/Sa5c82111f0372258fada986ddbc34c99.lean) | Proof | Exclude width-two bilinear layout 761 by opposite blank transitions and a rank-one colour update |
+| [`4a09cf8961d1`](OG/Sbda5b479441277bd24b5bfa259ba9351.lean) | Proof | Exclude width-two bilinear layout 852 by opposite blank transitions and a rank-one colour update |
+| [`8abeceb9eabb`](OG/S7bd18ae61cbd3bcdb247ce146213811a.lean) | Proof | Exclude width-two bilinear layout 331 by a single blank-equivalent colour |
+| [`4f3c5dc0d7ad`](OG/Sa3c902aedcdfe4ead969766567d98fc6.lean) | Proof | Exclude width-two bilinear layout 642 by a single blank-equivalent colour |
+| [`2b28f98fca04`](OG/S748694f74e2d16fa5f5ca6b0c8380f7e.lean) | Proof | Exclude width-two bilinear layout 650 by a single blank-equivalent colour |
+| [`74bd63f4eb13`](OG/Sfb87869748097bcee95a52d518cbb751.lean) | Proof | Exclude width-two bilinear layout 531 by a single blank-equivalent colour |
+| [`f4ccecd9dff2`](OG/S25713ecd92db4f6127c8822f66b1ebb2.lean) | Proof | Exclude width-two bilinear layout 550 by a single blank-equivalent colour |
+| [`d4aed79bf76f`](OG/Se02c6cc0c492dc7246407ddcde09e4da.lean) | Proof | Exclude width-two bilinear layout 431 by a single blank-equivalent colour |
+| [`746ac23e3f6b`](OG/Se42b1adfeae7530d0b300af0d4a141cc.lean) | Proof | Exclude width-two bilinear layout 541 by a single blank-equivalent colour |
+| [`d4862987bbe5`](OG/Se3da46c467d6bc3024e7281c2b23ee29.lean) | Proof | Exclude width-two bilinear layout 430 by a single blank-equivalent colour |
+| [`c01d28415bbb`](OG/Sa389f8201b6b1adf8717ed338a0f013d.lean) | Proof | Exclude width-two bilinear layout 440 by a single blank-equivalent colour |
+| [`f49c1638b36e`](OG/Sf1761474ff1c367ce35a2edce720dd50.lean) | Proof | Exclude width-two bilinear layout 651 by a single blank-equivalent colour |
+| [`32b8f885a297`](OG/S09cb91d9d98bc2e88eff97127af69f76.lean) | Proof | Exclude width-two bilinear layout 630 by a single blank-equivalent colour |
+| [`96e8461a78af`](OG/S8452743f809046816d828b92e3b9d2a0.lean) | Proof | Exclude width-two bilinear layout 662 by a single blank-equivalent colour |
+| [`6acdd19662e1`](OG/Sfa8b84ff25813d53d4e9ff76006f222f.lean) | Proof | Exclude width-two bilinear layout 810 by a plane kernel and rank-one blank switch |
+| [`d66c7148b683`](OG/Sb7dc6b367499a19f1803f2e9964c94ef.lean) | Proof | Exclude width-two bilinear layout 821 by a plane kernel and rank-one blank switch |
+| [`ef93fded7295`](OG/S7e8ee9f1a96b49906ab84f9cb0e3507b.lean) | Proof | Exclude width-two bilinear layout 100 by a plane kernel and rank-one blank switch |
+| [`ba3f60942795`](OG/S84014ced4930db1d225bd03e90d9bd53.lean) | Proof | Exclude width-two bilinear layout 433 by the dimension-four score kernel and rank-one updates |
