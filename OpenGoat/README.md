@@ -2,17 +2,20 @@
 
 13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **177 checked answers** to individual OpenGoat tasks and **five conditional reductions**. 169 files prove the stated proposition and 8 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The P versus NP question remains open.
+This batch contains **179 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 171 files prove the stated proposition and 8 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
 
 ## Where to start
 
+- **Layout 660.** [The reduction](OG/Split/Se983092b088d1bb2c3bba1b4e3f5f137.lean) excludes proportional row pairs. [The derivation](Computations/layout-660.md) and [the Python checker](Computations/layout-660.py) rule out both remaining cases by 392 steps of reverse unit propagation. [The stronger finite-test theorem](Computations/Finite660.lean) works in any common finite state dimension. The hypothesis only tests words of length at most three. It is not counted as another task. [The complete Lean proof](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) includes a direct argument using only colour zero and blank letters for the right reader. For the left reader it reconstructs the necessary propositional steps inside Lean.
+- **Layout 981.** [The two-letter proof](OG/S75fd926b8dd376ec10c4abc5957cbc67.lean) works in arbitrary reverse dimension.
+- **Affine plane with an omitted column.** [The code bound](Computations/SeparatedCodes.lean) excludes total weights 77 to 80 for 25 binary words of length 13 with minimum weight three and at least two directed differences per pair. [The covering argument](Computations/SixRowCover.lean) rules out thirteen six-row rectangles even when one column is omitted. Compile SeparatedCodes first. The mixed-size case of task 1de54798df91 is left open.
 - **Alternating Hamming bands.** [The derivation and code](Computations/hamming-band.md) give an unbounded family of layer certificates using weights 1, 2 and 3. [The protocol proof](Computations/BandLeaves.lean) gives a leaf bound strictly above twice the best single boundary. The stronger target of the optimal rounded bound can need much larger weights. [The exact ten-bit example](Computations/BandTen.lean) requires a cap of 2,351. These supporting results are outside the individual answer count.
 - **Coordinate charges.** [The leverage inequality](OG/S959bb8d8762e5259c53a40aa00538551.lean) bounds a sum of local charges by the scale times the dimension of a common span. The witness may vary with the coordinate.
 - **Recovering rows.** [The incidence proof](OG/S83c99eb4e8cf0dcdcbbaa226a395b33e.lean) counts q²(q−1)^(q+1) extra rows for linear incidence systems of arbitrary order q. The order-five case gives 102,400.
 - **Zero-gate samples.** [A single positive example](OG/S7b7625f2cd7e7988eb2c30678457d002.lean) refutes the proposed converse. [The corrected statement](Computations/ZeroSample.lean) prescribes the labels on every required example. It proves both the n+1 upper bound and its attainment for n at least two. This file uses the two project definitions supplied with the task.
 - **A larger constant subcube.** For the cubic table with total −64, [the proof](OG/S9fbcf8f1e2fc09b1840449ae4234a493.lean) discards at most 52 coordinates. The task allowed 74. On every subset of the remaining coordinates, the partial sum is 1.
 
-- **A seven-vertex obstruction.** [The conditional Lean proof](OG/Split/S0b18da183ec4b606fb3f15f7ffb7d04d.lean) chooses a centre and orders its six incident edges. The branches distinguish how many spokes have residue 3 modulo 9. Standalone Lean proofs cover [zero such spokes](OG/S6b481715fb5144f70edc32e651cd8454.lean), [three](OG/S8bab48168822c6ae7969fa663c7eecc5.lean) and [six](OG/Sa4b9063541ef110bd117d2b70e8eb133.lean). These exhaust 15, 185 and 34 sorted distributions respectively. [The direct proof](OG/S0b18da183ec4b606fb3f15f7ffb7d04d.lean) includes all three arguments. The three separate files are local checks only, since the split was made by the same account. [A separate Python check](Computations/49f366e362c4.py) finds 530 distributions satisfying the global sums. Of these, 54 admit each row separately, but none admit mutually consistent rows. Run it with Python 3.11 or later. This computation is independent evidence and is not included in the Lean proof count.
+- **A seven-vertex obstruction.** [The conditional Lean proof](OG/Split/S0b18da183ec4b606fb3f15f7ffb7d04d.lean) chooses a centre and orders its six incident edges. The branches distinguish how many spokes have residue 3 modulo 9. Standalone Lean proofs cover [zero such spokes](OG/S6b481715fb5144f70edc32e651cd8454.lean), [three](OG/S8bab48168822c6ae7969fa663c7eecc5.lean) and [six](OG/Sa4b9063541ef110bd117d2b70e8eb133.lean). These exhaust 15, 185 and 34 sorted distributions respectively. [The direct proof](OG/S0b18da183ec4b606fb3f15f7ffb7d04d.lean) includes all three arguments. The three separate files were checked locally. Only the complete proof and the reduction were sent to OpenGoat. [A separate Python check](Computations/49f366e362c4.py) finds 530 distributions satisfying the global sums. Of these, 54 admit each row separately, but none admit mutually consistent rows. Run it with Python 3.11 or later. This computation is independent evidence and is not included in the Lean proof count.
 - **Three marked vertices.** [The enumeration](Computations/6a53e27c3a52.py) leaves 235 of 2,065 sorted profiles after the local tests. Only one assignment survives symmetry and both total sums. Every edge with r marked endpoints has x = 2^r and y = 8/x. [A second calculation](Computations/6a53e27c3a52-profiles.js) starts with 4,057 local profiles across both kinds of vertices. Six rounds of the neighbour test leave just the two canonical profiles. Run the script with Node.js. The optional `--bits` flag switches its first test from a meet-in-the-middle search to bit sums. Both scripts are independent of the Lean proof count. [The Lean proof](OG/S1d9bcc2ac04d0650553e69d766e119ba.lean) checks 1,243 sorted profiles across 48 pairs of internal labels. A two-colour argument supplies a suitable centre. The final bound on unmarked edges follows by summing 3x + h over the graph.
 
 - **The variable singleton case.** [The Lean reduction](OG/Split/S56ffc3ef0132835424d1146751ed2db0.lean) leaves four groups of 7, 4, 7 and 7 patterns. [A derivation](Computations/a10b98f70ca6.md) explains the equations. [A separate Lean example](Computations/a10b98f70ca6-example.lean) satisfies every height row, both pair sums and all individual triangle heights. This shows why we keep the local sum constraints. [The finite search](Computations/a10b98f70ca6.py) starts from 330 multisets of vertex labels. The pair totals leave 31. At a chosen vertex there are 21,472 lists of incident edges after symmetry and residual sums. Checking six rows separately leaves 541 lists. Joining them yields 3,699 symmetric assignments, all excluded by the remaining fifteen local triangle tests. This search lets each edge choose its own witnesses and does not assume the three global triangle totals. Run with Python 3.10 or later. This computation is listed separately from the Lean answers.
@@ -55,14 +58,17 @@ The files are standalone Lean sources checked individually in the pinned judge i
 | [`670f24ddc668`](OG/S9fbcf8f1e2fc09b1840449ae4234a493.lean) | Proof accepted by OpenGoat |
 | [`49f366e362c4`](OG/S0b18da183ec4b606fb3f15f7ffb7d04d.lean) | Proof accepted by OpenGoat |
 | [`6a53e27c3a52`](OG/S1d9bcc2ac04d0650553e69d766e119ba.lean) | Submitted for OpenGoat review |
-| [`5eeba4b84ab9`](OG/S959bb8d8762e5259c53a40aa00538551.lean) | Submitted for OpenGoat review |
-| [`82b2c3350fa3`](OG/S83c99eb4e8cf0dcdcbbaa226a395b33e.lean) | Submitted for OpenGoat review |
-| [`97f6c702dd5d`](OG/S7b7625f2cd7e7988eb2c30678457d002.lean) | Submitted for OpenGoat review |
+| [`5eeba4b84ab9`](OG/S959bb8d8762e5259c53a40aa00538551.lean) | Proof accepted by OpenGoat |
+| [`82b2c3350fa3`](OG/S83c99eb4e8cf0dcdcbbaa226a395b33e.lean) | Proof accepted by OpenGoat |
+| [`97f6c702dd5d`](OG/S7b7625f2cd7e7988eb2c30678457d002.lean) | Counterexample accepted by OpenGoat |
+| [`9ff57abcd10b`](OG/S75fd926b8dd376ec10c4abc5957cbc67.lean) | Proof accepted by OpenGoat |
+| [`db80e0a09121`](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
 | [49f366e362c4](OG/Split/S0b18da183ec4b606fb3f15f7ffb7d04d.lean) | Certified reduction accepted by OpenGoat. |
-| [a10b98f70ca6](OG/Split/S56ffc3ef0132835424d1146751ed2db0.lean) | Reduction submitted for OpenGoat review. |
+| [a10b98f70ca6](OG/Split/S56ffc3ef0132835424d1146751ed2db0.lean) | Certified reduction accepted by OpenGoat. |
+| [db80e0a09121](OG/Split/Se983092b088d1bb2c3bba1b4e3f5f137.lean) | Reduction submitted for OpenGoat review. |
 | Remaining 161 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
@@ -356,4 +362,16 @@ Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Ru
 | Task | Result | Lean statement |
 | --- | --- | --- |
 | [`97f6c702dd5d`](OG/S7b7625f2cd7e7988eb2c30678457d002.lean) | Refutation | Refute the zero-gate equality criterion with one positive all-ones row |
+
+### Two-reader obstructions for reverse scans
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`9ff57abcd10b`](OG/S75fd926b8dd376ec10c4abc5957cbc67.lean) | Proof | Exclude layout 981 using two-letter tests and a rank-one update in arbitrary reverse dimension |
+
+### Two-reader obstructions for forward scans
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`db80e0a09121`](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) | Proof | Exclude layout 660 by length-three words and a kernel-checked propositional certificate |
 
