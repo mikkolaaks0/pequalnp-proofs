@@ -31,7 +31,7 @@ The files are standalone Lean sources checked individually in the pinned judge i
 | [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Proof accepted by OpenGoat |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
-| [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Locally verified conditional reduction. |
+| [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Reduction submitted for OpenGoat review. |
 | Remaining 146 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
