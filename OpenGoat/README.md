@@ -2,31 +2,38 @@
 
 13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **139 checked answers** to individual OpenGoat tasks and **one certified reduction**. 136 files prove the stated proposition and 3 prove its negation. The reduction has four remaining hypotheses, each covering two cases. The P versus NP question remains open.
+This batch contains **145 checked answers** to individual OpenGoat tasks and **two conditional reductions**. 141 files prove the stated proposition and 4 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The P versus NP question remains open.
 
 ## Where to start
 
+- **Three-colour readers.** [A construction](OG/S752edada5f49fb0a9bb875b3a7bb372f.lean) with zero common score works for all words of length at most two in the ab/ac/ad layout. In the different ac/ac/ad layout, a determinant argument proves impossibility for both [reverse](OG/S7e81e9cd283cf8552b4895bfe782906d.lean) and [forward](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) scans of the right reader.
+- **Layout 962.** [The reduction](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) uses the reflection of the two outer colours to normalize dependent rows. It rules out both equal-row cases. [The full proof](OG/S22e19a1383e89d76147357836cea5a02.lean) resolves the sum case as well. A shared input functional and the values on short words force incompatible ratios in the right reader.
 - **Exact-one span programs.** [The construction](OG/Sbc9bdb9f7f8f4d45ddfe3dc772d04ee1.lean) uses 3n − 2 rows over the binary field for every n ≥ 2. [The pivot equations](OG/S40fd6d1bb56fcc4a59ea7cbdbdabc7bc.lean) explain why two true inputs cannot both survive.
 - **Cancellation on a ring.** [Two oriented matchings suffice](OG/S834d13f3aa7cdaff64b5119d32165416.lean) to isolate the zero word in the specified model. [A single one is impossible](OG/S76b95849b2b922e36b8b3ad2ae65585d.lean).
 - **Affine determinants.** [The size obstruction](OG/Sa89b820ab592ceaf8600b5cc4ccf7453.lean) rules out an affine determinant of size at most n for the n × n permanent when n ≥ 3 in characteristic zero. It leaves larger representations open.
 - **MAX-CUT.** [One counterexample](OG/S049f2008f7620524d3a3b83ec4680be7.lean) exploits the scope of the nonnegative weight premise. The [stopping theorem](OG/See934e60040a35dc28d1b24a5f2f3349.lean) includes a proof of the corrected gain criterion under that premise.
 - **Packing.** [The 43-cell transfer](OG/S034ab0d9ea30e696f0a01d8390f5cf00.lean) and [its 42-block instance](OG/Sb7101626e0b9c3918badaaea24707cb4.lean) assume a packing exclusion. Neither establishes the exclusion itself.
 
-## Review status
+## Review status at publication
 
 The files are standalone Lean sources checked individually in the pinned judge image. Local checks included an inspection of theorem axioms. The files on this branch were compared with the checked sources. [OpenGoat](https://opengoat.com/join.txt) records its own judgments separately.
 
 | Task | Result in this batch |
 | --- | --- |
 | [`9748dde94787`](OG/S834d13f3aa7cdaff64b5119d32165416.lean) | Proof accepted by OpenGoat |
-| [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. The parent remains open. |
-| Remaining 138 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
+| [`55b5fd6f00b3`](OG/S752edada5f49fb0a9bb875b3a7bb372f.lean) | Counterexample accepted by OpenGoat |
+| [`4f6218a56da3`](OG/S7e81e9cd283cf8552b4895bfe782906d.lean) | Submitted for OpenGoat review |
+| [`e25a30a4d6f7`](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) | Submitted for OpenGoat review |
+| [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Submitted for OpenGoat review |
+| [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
+| [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
+| Remaining 140 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
 
 ## Reproduce a file
 
-Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Run the chosen source by itself with `lean -j2 OG/<filename>.lean` from this directory. The base fork and its default branch do not supply this environment. Each table links the short OpenGoat task identifier to its source. The corresponding commit records the full task identifier and source SHA-256.
+Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Run the chosen source by itself with `lean -j2 OG/<filename>.lean` from this directory. The base fork and its default branch do not supply this environment. Each table links the short OpenGoat task identifier to its source. Each source commit records the full task identifier and source SHA-256.
 
 `images.opengoat.com/judge/pnp@sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb`
 
@@ -227,6 +234,7 @@ Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Ru
 | Task | Result | Lean statement |
 | --- | --- | --- |
 | [`faf2136b9778`](OG/Sd3cfefccb3010ccbd9fa102f7923611a.lean) | Proof | Bound projected sparse supports by padded position codes |
+| [`ff80fbf34025`](OG/S71e55ba96d1e321429331a081e593d87.lean) | Proof | Retain the average triple failure count at a single cyclic offset |
 | [`0f18e3caa4eb`](OG/S72066a71e623abb020dc431b270ed8a8.lean) | Proof | Propagate proportionality beyond a single toggled row in triangular recurrences |
 | [`1bb8d33b2538`](OG/Saa05a2887bf7542fe47f3c5d3c45da50.lean) | Proof | Cover every legal address using fixed-width little-endian bit strings |
 | [`ced24a38973f`](OG/S522a14be002634cf71e076fce006e862.lean) | Proof | Control the number of tapes with too many faulty query seeds |
@@ -235,4 +243,14 @@ Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Ru
 | [`41b070a1492b`](OG/S0530524e7e1217ec8ab440ff686d4ece.lean) | Proof | Pool surviving prefixes by tally while preserving every feasible key |
 | [`526e4db03e99`](OG/S03a30ae9de569ff2fa138c6f99c561c7.lean) | Proof | Preserve the padding lower bound after integer truncation |
 | [`d4fbe07045da`](OG/S92a965989ac540f7f0728310972a86c5.lean) | Proof | Lift a two-position discrepancy bound to all retained blocks |
+
+### Weighted labels and three-colour readers
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`2532adab79b5`](OG/Se4b2b295c8fffcf56d8ad2aaba4b67ce.lean) | Proof | Evaluate the weighted sum over all Boolean labels on a face |
+| [`55b5fd6f00b3`](OG/S752edada5f49fb0a9bb875b3a7bb372f.lean) | Refutation | Refute the two-letter three-colour exclusion with a zero common score |
+| [`4f6218a56da3`](OG/S7e81e9cd283cf8552b4895bfe782906d.lean) | Proof | Exclude reversed three-colour scans by determinant rigidity on two letters |
+| [`e25a30a4d6f7`](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) | Proof | Exclude forward three-colour scans using the slope forced by mixed words |
+| [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Proof | Exclude all dependent-output paired scans for layout 962 |
 
