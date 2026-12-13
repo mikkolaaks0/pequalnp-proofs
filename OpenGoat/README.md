@@ -2,11 +2,11 @@
 
 13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **151 checked answers** to individual OpenGoat tasks and **three conditional reductions**. 147 files prove the stated proposition and 4 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third reduces the layout 74 subproblem to two cases. The P versus NP question remains open.
+This batch contains **155 checked answers** to individual OpenGoat tasks and **three conditional reductions**. 150 files prove the stated proposition and 5 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The P versus NP question remains open.
 
 ## Where to start
 
-- **Layout 74.** [The rank reduction](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) shows that one product suffices to test whether the third colour has a nonzero score under the hypotheses of this branch. A blank immediately after a deleted colour also forces the left state to zero. Two cases remain.
+- **Layout 74.** [The rank reduction](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) shows that one product suffices to test whether the third colour has a nonzero score under the hypotheses of this branch. A blank immediately after a deleted colour also forces the left state to zero. [Explicit integer matrices](OG/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) realize the case in which a blank after red gives zero on the left. The construction refutes the exclusion for words of length at most two with at most one blank. There are 69 legal words, hence 207 colour tests.
 
 - **Fixed directions.** In the ac/ac/ac layout each reader varies along a single direction. The [forward proof](OG/Sa9eaa02a6a5eb087621086a983ed5ebc.lean) uses rejected mixed words to show that each reader can distinguish at most one colour from the blank. The same obstruction applies to the [reverse scan with a shared score](OG/S975b4337302de1f783e24046ea16b187.lean).
 
@@ -32,7 +32,7 @@ The files are standalone Lean sources checked individually in the pinned judge i
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Reduction submitted for OpenGoat review. |
-| Remaining 146 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
+| Remaining 150 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
 
@@ -264,4 +264,8 @@ Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Ru
 | [`0108eac7c350`](OG/S2bd4ca70aca2490c834dc0e123c90aca.lean) | Proof | Exclude forward ac/ac/ac scans with a common score |
 | [`05715e8ef417`](OG/Sb017b6a6705fcea84c77b1c0af92fc32.lean) | Proof | Exclude forward ac/ac/ac scans with one product on arbitrary lengths |
 | [`cc4ee3c4a0da`](OG/S0d4777c5a7c9947b634d11bb9359ab7d.lean) | Proof | Exclude reverse ac/ac/ac scans with one product on arbitrary lengths |
+| [`9882835c1d9c`](OG/S1ca33ea50a5358238bdd0e6a16ada5b3.lean) | Proof | Exclude a shared score for the forward ac/ac/ac reader at arbitrary lengths |
+| [`98e19c0b938a`](OG/S4a70d3f75e7233edfdc98599ca7efd47.lean) | Proof | Exclude a shared score for the reverse ac/ac/ac reader at arbitrary lengths |
+| [`452f96db28c7`](OG/S2f42bdf7ba93b043af0b2adfb813c728.lean) | Proof | Exclude a shared score for the reverse ac/ac/ad reader at arbitrary lengths |
+| [`d1867b5015cb`](OG/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Refutation | Refute the layout 74 exclusion with explicit three-dimensional integer matrices |
 
