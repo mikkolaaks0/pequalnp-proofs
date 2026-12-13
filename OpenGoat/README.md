@@ -2,10 +2,12 @@
 
 13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **179 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 171 files prove the stated proposition and 8 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
+This batch contains **196 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 188 files prove the stated proposition and 8 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
 
 ## Where to start
 
+- **A lower bound on failed pairs.** [The counting proof](OG/Sdae2b738e67b758f56d67034d117f2a7.lean) gives at least m²/50 ordered pairs on which the first reader fails to multiply, for m ≥ 10. A large class yields a clique of failures. Otherwise two colours have large sets of unit vectors on the same side, yielding failures in both directions across a rectangle.
+- **Two colours with the blank transition.** [The product proof](OG/S734e32bd044021681bc831a1bcf6a5d4.lean) needs only words of length at most two and works without the extra row dependence hypothesis. [The bilinear proof](OG/S0369cbbd2e5ecfb77cc7a0877470ba89.lean) uses two independent tests on a plane to show why the rank-one change of the final blank cannot distinguish those two colours. Repeated layout numbers below refer to different target statements.
 - **Layout 660.** [The reduction](OG/Split/Se983092b088d1bb2c3bba1b4e3f5f137.lean) excludes proportional row pairs. [The derivation](Computations/layout-660.md) and [the Python checker](Computations/layout-660.py) rule out both remaining cases by 392 steps of reverse unit propagation. [The stronger finite-test theorem](Computations/Finite660.lean) works in any common finite state dimension. The hypothesis only tests words of length at most three. It is not counted as another task. [The complete Lean proof](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) includes a direct argument using only colour zero and blank letters for the right reader. For the left reader it reconstructs the necessary propositional steps inside Lean.
 - **Layout 981.** [The two-letter proof](OG/S75fd926b8dd376ec10c4abc5957cbc67.lean) works in arbitrary reverse dimension.
 - **Affine plane with an omitted column.** [The code bound](Computations/SeparatedCodes.lean) excludes total weights 77 to 80 for 25 binary words of length 13 with minimum weight three and at least two directed differences per pair. [The covering argument](Computations/SixRowCover.lean) rules out thirteen six-row rectangles even when one column is omitted. Compile SeparatedCodes first. The mixed-size case of task 1de54798df91 is left open.
@@ -62,7 +64,24 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`82b2c3350fa3`](OG/S83c99eb4e8cf0dcdcbbaa226a395b33e.lean) | Proof accepted by OpenGoat |
 | [`97f6c702dd5d`](OG/S7b7625f2cd7e7988eb2c30678457d002.lean) | Counterexample accepted by OpenGoat |
 | [`9ff57abcd10b`](OG/S75fd926b8dd376ec10c4abc5957cbc67.lean) | Proof accepted by OpenGoat |
-| [`db80e0a09121`](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) | Submitted for OpenGoat review |
+| [`db80e0a09121`](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) | Proof accepted by OpenGoat |
+| [`463db80bd7ac`](OG/Sdae2b738e67b758f56d67034d117f2a7.lean) | Submitted for OpenGoat review |
+| [`c3917dc7f5b1`](OG/S734e32bd044021681bc831a1bcf6a5d4.lean) | Submitted for OpenGoat review |
+| [`c104f4a47b10`](OG/S125832fc9b6ac7f8b1117349183767e0.lean) | Submitted for OpenGoat review |
+| [`b2d62f5c9331`](OG/S47e24ad4b6196c3e3bc0a11235f0ca54.lean) | Submitted for OpenGoat review |
+| [`0ea3b99e7fd4`](OG/S393d0230900e1ecb0d3d128e04588c03.lean) | Submitted for OpenGoat review |
+| [`8da04df53e18`](OG/S1d27b88bf4b22d0f78ef7b6ac2bf69de.lean) | Submitted for OpenGoat review |
+| [`9384bc04f7bb`](OG/S0369cbbd2e5ecfb77cc7a0877470ba89.lean) | Submitted for OpenGoat review |
+| [`4a7813bb6a23`](OG/S947b81c3230715e3678e42999d31c27e.lean) | Submitted for OpenGoat review |
+| [`9577ffd96b7a`](OG/Sbb98c5a26e866302f25da81d66b8e818.lean) | Submitted for OpenGoat review |
+| [`6111fbbbc4d0`](OG/Sbe2104535cb3eb3c13de840ee9c4ab32.lean) | Submitted for OpenGoat review |
+| [`a7a74cca74fa`](OG/Sf49fc291bc139696a3572d13dfe99876.lean) | Submitted for OpenGoat review |
+| [`77365d0fea77`](OG/Sac504e33c043e8358b0b685b1825dc80.lean) | Submitted for OpenGoat review |
+| [`9593cf3ef8de`](OG/S62c72d88a6270e0f3beb1fee6d805432.lean) | Submitted for OpenGoat review |
+| [`5cf4a8b721a8`](OG/S01289e2ade643e4c9efdff7442e192b4.lean) | Submitted for OpenGoat review |
+| [`34ec22a5be8c`](OG/S6e0d96a0ee10cac144f5fbeeb9b7f276.lean) | Submitted for OpenGoat review |
+| [`390d098771d3`](OG/Sca456f039c540d6dcfd73eaa9f425b60.lean) | Submitted for OpenGoat review |
+| [`3c704e7981c7`](OG/Sb02df7441d8e9276df85ef853863c3a6.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -390,3 +409,39 @@ lean -j2 BandLeaves.lean
 | --- | --- | --- |
 | [`db80e0a09121`](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) | Proof | Exclude layout 660 by length-three words and a kernel-checked propositional certificate |
 
+### Failure density for rational readers
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`463db80bd7ac`](OG/Sdae2b738e67b758f56d67034d117f2a7.lean) | Proof | Prove the two-reader pair failure density bound by counting disjoint colour classes |
+
+### Two colours with the blank transition
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`c3917dc7f5b1`](OG/S734e32bd044021681bc831a1bcf6a5d4.lean) | Proof | Exclude layout 772 using two blank-equivalent colours and words of length two |
+| [`c104f4a47b10`](OG/S125832fc9b6ac7f8b1117349183767e0.lean) | Proof | Exclude layout 110 using two blank-equivalent colours and words of length two |
+| [`b2d62f5c9331`](OG/S47e24ad4b6196c3e3bc0a11235f0ca54.lean) | Proof | Exclude layout 872 using two blank-equivalent colours and words of length two |
+
+### Product scores from the all-ones initial state
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`0ea3b99e7fd4`](OG/S393d0230900e1ecb0d3d128e04588c03.lean) | Proof | Exclude all-ones readers in layout 110 via the two-colour blank obstruction |
+| [`8da04df53e18`](OG/S1d27b88bf4b22d0f78ef7b6ac2bf69de.lean) | Proof | Exclude all-ones readers in layout 772 via the two-colour blank obstruction |
+| [`4a7813bb6a23`](OG/S947b81c3230715e3678e42999d31c27e.lean) | Proof | Exclude all-ones readers in layout 210 via the two-colour blank obstruction |
+| [`9577ffd96b7a`](OG/Sbb98c5a26e866302f25da81d66b8e818.lean) | Proof | Exclude all-ones readers in layout 620 via the two-colour blank obstruction |
+| [`6111fbbbc4d0`](OG/Sbe2104535cb3eb3c13de840ee9c4ab32.lean) | Proof | Exclude all-ones readers in layout 321 via the two-colour blank obstruction |
+| [`a7a74cca74fa`](OG/Sf49fc291bc139696a3572d13dfe99876.lean) | Proof | Exclude all-ones readers in layout 420 via the two-colour blank obstruction |
+| [`77365d0fea77`](OG/Sac504e33c043e8358b0b685b1825dc80.lean) | Proof | Exclude all-ones readers in layout 100 via the two-colour blank obstruction |
+| [`9593cf3ef8de`](OG/S62c72d88a6270e0f3beb1fee6d805432.lean) | Proof | Exclude all-ones readers in layout 820 via the two-colour blank obstruction |
+| [`5cf4a8b721a8`](OG/S01289e2ade643e4c9efdff7442e192b4.lean) | Proof | Exclude all-ones readers in layout 921 via the two-colour blank obstruction |
+
+### Bilinear scores in two dimensions
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`9384bc04f7bb`](OG/S0369cbbd2e5ecfb77cc7a0877470ba89.lean) | Proof | Exclude width-two bilinear layout 110 by a plane kernel and rank-one blank switch |
+| [`34ec22a5be8c`](OG/S6e0d96a0ee10cac144f5fbeeb9b7f276.lean) | Proof | Exclude width-two bilinear layout 720 by a plane kernel and rank-one blank switch |
+| [`390d098771d3`](OG/Sca456f039c540d6dcfd73eaa9f425b60.lean) | Proof | Exclude width-two bilinear layout 400 by a plane kernel and rank-one blank switch |
+| [`3c704e7981c7`](OG/Sb02df7441d8e9276df85ef853863c3a6.lean) | Proof | Exclude width-two bilinear layout 421 by a plane kernel and rank-one blank switch |
