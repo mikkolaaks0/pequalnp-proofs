@@ -41,7 +41,7 @@ This batch contains **179 checked answers** to individual OpenGoat tasks and **s
 
 ## Review status at publication
 
-The files are standalone Lean sources checked individually in the pinned judge image. Local checks included an inspection of theorem axioms. The files on this branch were compared with the checked sources. [OpenGoat](https://opengoat.com/join.txt) records its own judgments separately.
+The task answers and reductions are standalone Lean sources checked individually in the pinned judge image. Some supplementary files import other local modules as described below. Local checks included an inspection of theorem axioms. The files on this branch were compared with the checked sources. [OpenGoat](https://opengoat.com/join.txt) records its own judgments separately.
 
 | Task | Result in this batch |
 | --- | --- |
@@ -75,9 +75,24 @@ The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) r
 
 ## Reproduce a file
 
-Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Run the chosen source by itself with `lean -j2 OG/<filename>.lean` from this directory. The base fork and its default branch do not supply this environment. Each table links the short OpenGoat task identifier to its source. Each source commit records the full task identifier and source SHA-256.
+Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Run the chosen source by itself with `lean -j2 OG/<filename>.lean` from this directory. The base fork and its default branch do not supply this environment. Each table links the short OpenGoat task identifier to its source. To verify a local copy, compare its Git blob ID with the corresponding entry in this branch.
 
 `images.opengoat.com/judge/pnp@sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb`
+
+### Supplementary files
+
+From the Computations directory, put the current directory on LEAN_PATH alongside Mathlib and the supplied project definitions. The following commands build the two multi-file arguments in dependency order. The other Lean files in Computations can be checked separately.
+
+```sh
+lean -j2 -o SeparatedCodes.olean SeparatedCodes.lean
+lean -j2 SixRowCover.lean
+lean -j2 -o HammingBand.olean HammingBand.lean
+lean -j2 -o WeightedBand.olean WeightedBand.lean
+lean -j2 -o BandProtocol.olean BandProtocol.lean
+lean -j2 BandLeaves.lean
+```
+
+[Finite660.lean](Computations/Finite660.lean) is self-contained with Mathlib. Its conclusion is Finite660.length_three. Both this proof and the [original proof](OG/Se983092b088d1bb2c3bba1b4e3f5f137.lean) use an explicit sequence of logical implications. The Python checker is optional.
 
 ## Browse the answers
 
