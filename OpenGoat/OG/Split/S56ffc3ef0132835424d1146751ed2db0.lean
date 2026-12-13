@@ -330,12 +330,8 @@ def passes (a : Vec) :=
     possible (3*valX a + valH a - 6) (5*valH a) (3*valK a - 774)
 
 def buckets (a : Vec) : Prop :=
-    sig a ∈ [(1,1,1,1,1,1,2),(1,1,1,1,1,1,3),(1,1,1,1,1,2,2),(1,1,1,1,1,2,3),(1,1,1,1,1,3,3),(1,1,1,1,1,3,4)] ∨
-    sig a ∈ [(1,1,1,1,1,1,4)] ∨
-    sig a ∈ [(1,1,1,1,1,2,4)] ∨
-    sig a ∈ [(1,1,1,1,1,4,4)] ∨
-    sig a ∈ [(1,1,1,1,2,2,3)] ∨
-    sig a ∈ [(1,1,1,1,2,4,4)] ∨
+    sig a ∈ [(1,1,1,1,1,1,2),(1,1,1,1,1,1,3),(1,1,1,1,1,2,2),(1,1,1,1,1,2,3),(1,1,1,1,1,3,3),(1,1,1,1,1,3,4),(1,1,1,1,1,1,4)] ∨
+    sig a ∈ [(1,1,1,1,1,2,4),(1,1,1,1,1,4,4),(1,1,1,1,2,2,3),(1,1,1,1,2,4,4)] ∨
     sig a ∈ [(1,1,1,1,2,2,2),(1,1,1,1,2,2,4),(1,1,1,1,2,3,3),(1,1,1,1,2,3,4),(1,1,1,1,3,3,4),(1,1,1,1,3,4,4),(1,1,1,1,4,4,4)] ∨
     sig a ∈ [(1,1,1,2,2,2,2),(1,1,1,2,2,2,3),(1,1,1,2,2,2,4),(1,1,1,2,2,3,3),(1,1,1,2,2,3,4),(1,1,1,2,3,3,4),(1,1,2,2,2,2,3)]
 
@@ -427,7 +423,7 @@ let h := fun i => H (s i)
 let x := fun i => (s i).1
 let k := fun i => 2/(s i).1-64/(s i).2
 let R := fun (f : P → ℤ) (i : V) => ∑ j ∈ Finset.univ.erase i, f (p i j)
-(a 0,a 1,a 2,a 3,a 4,a 5,a 6) ∈ [(1,1,1,1,1,1,2),(1,1,1,1,1,1,3),(1,1,1,1,1,2,2),(1,1,1,1,1,2,3),(1,1,1,1,1,3,3),(1,1,1,1,1,3,4)] →
+(a 0,a 1,a 2,a 3,a 4,a 5,a 6) ∈ [(1,1,1,1,1,1,2),(1,1,1,1,1,1,3),(1,1,1,1,1,2,2),(1,1,1,1,1,2,3),(1,1,1,1,1,3,3),(1,1,1,1,1,3,4),(1,1,1,1,1,1,4)] →
 (∀ i j, i ≠ j → p i j ∈ E ∧ p i j = p j i) →
 (∀ i, R H i = 3*h i + ∑ j, h j) →
 (∑ i, R Prod.fst i) = 2*(3*(∑ i, x i)+(∑ i, h i)-6) →
@@ -452,107 +448,7 @@ let h := fun i => H (s i)
 let x := fun i => (s i).1
 let k := fun i => 2/(s i).1-64/(s i).2
 let R := fun (f : P → ℤ) (i : V) => ∑ j ∈ Finset.univ.erase i, f (p i j)
-(a 0,a 1,a 2,a 3,a 4,a 5,a 6) ∈ [(1,1,1,1,1,1,4)] →
-(∀ i j, i ≠ j → p i j ∈ E ∧ p i j = p j i) →
-(∀ i, R H i = 3*h i + ∑ j, h j) →
-(∑ i, R Prod.fst i) = 2*(3*(∑ i, x i)+(∑ i, h i)-6) →
-(∑ i, R K i) = 2*(3*(∑ i, k i)-774) →
-(∀ i j, i ≠ j →
-  let N := (Finset.univ.erase i).erase j
-  ∃ z w : V → ℤ, (∀ l ∈ N, z l ∣ 8 ∧ w l ∣ 16 ∧
-   z l + w l = H (p i j)+H (p i l)+H (p j l)-h i-h j-h l) ∧
-  (∑ l ∈ N, z l) = (p i j).1 + R Prod.fst i + R Prod.fst j -
-    2*(x i+x j)-(∑ l, x l)+3+H (p i j)-h i-h j ∧
-  (∑ l ∈ N, (8/z l-16/w l)) = K (p i j) + R K i + R K j -
-    2*(k i+k j)-(∑ l, k l)+387) → False) →
-(let V := Fin 7
-let P := ℤ × ℤ
-let L : Fin 5 → P := ![(1,-64),(1,-1),(1,8),(-2,-16),(-2,2)]
-let E := ([(1,-1),(1,8),(-1,4),(-1,-32),(2,1),(2,-8),(-2,2),(-2,-16),(4,-4),(4,32),(-4,-2),(-4,16)] : List P)
-let H := fun b : P => b.1+b.2
-let K := fun b : P => 4/b.1-32/b.2
-∀ (a : V → Fin 5) (p : V → V → P),
-let s := fun i => L (a i)
-let h := fun i => H (s i)
-let x := fun i => (s i).1
-let k := fun i => 2/(s i).1-64/(s i).2
-let R := fun (f : P → ℤ) (i : V) => ∑ j ∈ Finset.univ.erase i, f (p i j)
-(a 0,a 1,a 2,a 3,a 4,a 5,a 6) ∈ [(1,1,1,1,1,2,4)] →
-(∀ i j, i ≠ j → p i j ∈ E ∧ p i j = p j i) →
-(∀ i, R H i = 3*h i + ∑ j, h j) →
-(∑ i, R Prod.fst i) = 2*(3*(∑ i, x i)+(∑ i, h i)-6) →
-(∑ i, R K i) = 2*(3*(∑ i, k i)-774) →
-(∀ i j, i ≠ j →
-  let N := (Finset.univ.erase i).erase j
-  ∃ z w : V → ℤ, (∀ l ∈ N, z l ∣ 8 ∧ w l ∣ 16 ∧
-   z l + w l = H (p i j)+H (p i l)+H (p j l)-h i-h j-h l) ∧
-  (∑ l ∈ N, z l) = (p i j).1 + R Prod.fst i + R Prod.fst j -
-    2*(x i+x j)-(∑ l, x l)+3+H (p i j)-h i-h j ∧
-  (∑ l ∈ N, (8/z l-16/w l)) = K (p i j) + R K i + R K j -
-    2*(k i+k j)-(∑ l, k l)+387) → False) →
-(let V := Fin 7
-let P := ℤ × ℤ
-let L : Fin 5 → P := ![(1,-64),(1,-1),(1,8),(-2,-16),(-2,2)]
-let E := ([(1,-1),(1,8),(-1,4),(-1,-32),(2,1),(2,-8),(-2,2),(-2,-16),(4,-4),(4,32),(-4,-2),(-4,16)] : List P)
-let H := fun b : P => b.1+b.2
-let K := fun b : P => 4/b.1-32/b.2
-∀ (a : V → Fin 5) (p : V → V → P),
-let s := fun i => L (a i)
-let h := fun i => H (s i)
-let x := fun i => (s i).1
-let k := fun i => 2/(s i).1-64/(s i).2
-let R := fun (f : P → ℤ) (i : V) => ∑ j ∈ Finset.univ.erase i, f (p i j)
-(a 0,a 1,a 2,a 3,a 4,a 5,a 6) ∈ [(1,1,1,1,1,4,4)] →
-(∀ i j, i ≠ j → p i j ∈ E ∧ p i j = p j i) →
-(∀ i, R H i = 3*h i + ∑ j, h j) →
-(∑ i, R Prod.fst i) = 2*(3*(∑ i, x i)+(∑ i, h i)-6) →
-(∑ i, R K i) = 2*(3*(∑ i, k i)-774) →
-(∀ i j, i ≠ j →
-  let N := (Finset.univ.erase i).erase j
-  ∃ z w : V → ℤ, (∀ l ∈ N, z l ∣ 8 ∧ w l ∣ 16 ∧
-   z l + w l = H (p i j)+H (p i l)+H (p j l)-h i-h j-h l) ∧
-  (∑ l ∈ N, z l) = (p i j).1 + R Prod.fst i + R Prod.fst j -
-    2*(x i+x j)-(∑ l, x l)+3+H (p i j)-h i-h j ∧
-  (∑ l ∈ N, (8/z l-16/w l)) = K (p i j) + R K i + R K j -
-    2*(k i+k j)-(∑ l, k l)+387) → False) →
-(let V := Fin 7
-let P := ℤ × ℤ
-let L : Fin 5 → P := ![(1,-64),(1,-1),(1,8),(-2,-16),(-2,2)]
-let E := ([(1,-1),(1,8),(-1,4),(-1,-32),(2,1),(2,-8),(-2,2),(-2,-16),(4,-4),(4,32),(-4,-2),(-4,16)] : List P)
-let H := fun b : P => b.1+b.2
-let K := fun b : P => 4/b.1-32/b.2
-∀ (a : V → Fin 5) (p : V → V → P),
-let s := fun i => L (a i)
-let h := fun i => H (s i)
-let x := fun i => (s i).1
-let k := fun i => 2/(s i).1-64/(s i).2
-let R := fun (f : P → ℤ) (i : V) => ∑ j ∈ Finset.univ.erase i, f (p i j)
-(a 0,a 1,a 2,a 3,a 4,a 5,a 6) ∈ [(1,1,1,1,2,2,3)] →
-(∀ i j, i ≠ j → p i j ∈ E ∧ p i j = p j i) →
-(∀ i, R H i = 3*h i + ∑ j, h j) →
-(∑ i, R Prod.fst i) = 2*(3*(∑ i, x i)+(∑ i, h i)-6) →
-(∑ i, R K i) = 2*(3*(∑ i, k i)-774) →
-(∀ i j, i ≠ j →
-  let N := (Finset.univ.erase i).erase j
-  ∃ z w : V → ℤ, (∀ l ∈ N, z l ∣ 8 ∧ w l ∣ 16 ∧
-   z l + w l = H (p i j)+H (p i l)+H (p j l)-h i-h j-h l) ∧
-  (∑ l ∈ N, z l) = (p i j).1 + R Prod.fst i + R Prod.fst j -
-    2*(x i+x j)-(∑ l, x l)+3+H (p i j)-h i-h j ∧
-  (∑ l ∈ N, (8/z l-16/w l)) = K (p i j) + R K i + R K j -
-    2*(k i+k j)-(∑ l, k l)+387) → False) →
-(let V := Fin 7
-let P := ℤ × ℤ
-let L : Fin 5 → P := ![(1,-64),(1,-1),(1,8),(-2,-16),(-2,2)]
-let E := ([(1,-1),(1,8),(-1,4),(-1,-32),(2,1),(2,-8),(-2,2),(-2,-16),(4,-4),(4,32),(-4,-2),(-4,16)] : List P)
-let H := fun b : P => b.1+b.2
-let K := fun b : P => 4/b.1-32/b.2
-∀ (a : V → Fin 5) (p : V → V → P),
-let s := fun i => L (a i)
-let h := fun i => H (s i)
-let x := fun i => (s i).1
-let k := fun i => 2/(s i).1-64/(s i).2
-let R := fun (f : P → ℤ) (i : V) => ∑ j ∈ Finset.univ.erase i, f (p i j)
-(a 0,a 1,a 2,a 3,a 4,a 5,a 6) ∈ [(1,1,1,1,2,4,4)] →
+(a 0,a 1,a 2,a 3,a 4,a 5,a 6) ∈ [(1,1,1,1,1,2,4),(1,1,1,1,1,4,4),(1,1,1,1,2,2,3),(1,1,1,1,2,4,4)] →
 (∀ i j, i ≠ j → p i j ∈ E ∧ p i j = p j i) →
 (∀ i, R H i = 3*h i + ∑ j, h j) →
 (∑ i, R Prod.fst i) = 2*(3*(∑ i, x i)+(∑ i, h i)-6) →
@@ -639,7 +535,7 @@ P x = 3*S x+S H-10-4*y ∅ → P K = 3*S K-6*K ∅ →
 W x = y ∅+20-10*S x+4*P x → W K = 2*S K-5*K ∅ → W L = 3*P L+7*L ∅-5*S L →
 (∀ e ∈ E, (∑ i ∈ eᶜ,x (insert i e)) = z x e+H e-r H e+H ∅) →
 (∀ e ∈ E, (∑ i ∈ eᶜ,K (insert i e)) = z K e) → False) := by
-  intro c0 c1 c2 c3 c4 c5 c6 c7 x y U E T H g b K L S P W r z x0 y0 singles0 pairs0 triples0 row0 px pk wx wk wl xeq keq
+  intro c0 c1 c2 c3 x y U E T H g b K L S P W r z x0 y0 singles0 pairs0 triples0 row0 px pk wx wk wl xeq keq
   have h0 : H ∅ = 0 := by simp [H,x0,y0]
   have k0 : K ∅ = 129 := by simp [K,g,b,x0,y0]
   have single (i : V) : ∃ t : J, (x {i},y {i}) = labels t := by
@@ -790,12 +686,8 @@ W x = y ∅+20-10*S x+4*P x → W K = 2*S K-5*K ∅ → W L = 3*P L+7*L ∅-5*S 
       ring
   have hc := classify a mono ok
   unfold buckets at hc
-  rcases hc with m0|m1|m2|m3|m4|m5|m6|m7
+  rcases hc with m0|m1|m2|m3
   · exact c0 a e m0 edgeSymm rH totalX totalK triangle
   · exact c1 a e m1 edgeSymm rH totalX totalK triangle
   · exact c2 a e m2 edgeSymm rH totalX totalK triangle
   · exact c3 a e m3 edgeSymm rH totalX totalK triangle
-  · exact c4 a e m4 edgeSymm rH totalX totalK triangle
-  · exact c5 a e m5 edgeSymm rH totalX totalK triangle
-  · exact c6 a e m6 edgeSymm rH totalX totalK triangle
-  · exact c7 a e m7 edgeSymm rH totalX totalK triangle
