@@ -2,9 +2,13 @@
 
 13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **145 checked answers** to individual OpenGoat tasks and **two conditional reductions**. 141 files prove the stated proposition and 4 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The P versus NP question remains open.
+This batch contains **151 checked answers** to individual OpenGoat tasks and **three conditional reductions**. 147 files prove the stated proposition and 4 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third reduces the layout 74 subproblem to two cases. The P versus NP question remains open.
 
 ## Where to start
+
+- **Layout 74.** [The rank reduction](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) shows that one product suffices to test whether the third colour has a nonzero score under the hypotheses of this branch. A blank immediately after a deleted colour also forces the left state to zero. Two cases remain.
+
+- **Fixed directions.** In the ac/ac/ac layout each reader varies along a single direction. The [forward proof](OG/Sa9eaa02a6a5eb087621086a983ed5ebc.lean) uses rejected mixed words to show that each reader can distinguish at most one colour from the blank. The same obstruction applies to the [reverse scan with a shared score](OG/S975b4337302de1f783e24046ea16b187.lean).
 
 - **Three-colour readers.** [A construction](OG/S752edada5f49fb0a9bb875b3a7bb372f.lean) with zero common score works for all words of length at most two in the ab/ac/ad layout. In the different ac/ac/ad layout, a determinant argument proves impossibility for both [reverse](OG/S7e81e9cd283cf8552b4895bfe782906d.lean) and [forward](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) scans of the right reader.
 - **Layout 962.** [The reduction](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) uses the reflection of the two outer colours to normalize dependent rows. It rules out both equal-row cases. [The full proof](OG/S22e19a1383e89d76147357836cea5a02.lean) resolves the sum case as well. A shared input functional and the values on short words force incompatible ratios in the right reader.
@@ -22,12 +26,13 @@ The files are standalone Lean sources checked individually in the pinned judge i
 | --- | --- |
 | [`9748dde94787`](OG/S834d13f3aa7cdaff64b5119d32165416.lean) | Proof accepted by OpenGoat |
 | [`55b5fd6f00b3`](OG/S752edada5f49fb0a9bb875b3a7bb372f.lean) | Counterexample accepted by OpenGoat |
-| [`4f6218a56da3`](OG/S7e81e9cd283cf8552b4895bfe782906d.lean) | Submitted for OpenGoat review |
-| [`e25a30a4d6f7`](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) | Submitted for OpenGoat review |
+| [`4f6218a56da3`](OG/S7e81e9cd283cf8552b4895bfe782906d.lean) | Proof accepted by OpenGoat |
+| [`e25a30a4d6f7`](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) | Proof accepted by OpenGoat |
 | [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Proof accepted by OpenGoat |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
-| Remaining 140 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
+| [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Locally verified conditional reduction. |
+| Remaining 146 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
 
@@ -253,4 +258,10 @@ Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Ru
 | [`4f6218a56da3`](OG/S7e81e9cd283cf8552b4895bfe782906d.lean) | Proof | Exclude reversed three-colour scans by determinant rigidity on two letters |
 | [`e25a30a4d6f7`](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) | Proof | Exclude forward three-colour scans using the slope forced by mixed words |
 | [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Proof | Exclude all dependent-output paired scans for layout 962 |
+| [`b8958466d636`](OG/S671c4a654b174a74a505fe9f45a4b1f9.lean) | Proof | Rule out two products per colour for the forward ac/ac/ad layout |
+| [`6b7b4748c1b4`](OG/Sa9eaa02a6a5eb087621086a983ed5ebc.lean) | Proof | Exclude forward ac/ac/ac scans with two products per colour |
+| [`1839a4dff724`](OG/S975b4337302de1f783e24046ea16b187.lean) | Proof | Exclude reverse ac/ac/ac scans with a common score |
+| [`0108eac7c350`](OG/S2bd4ca70aca2490c834dc0e123c90aca.lean) | Proof | Exclude forward ac/ac/ac scans with a common score |
+| [`05715e8ef417`](OG/Sb017b6a6705fcea84c77b1c0af92fc32.lean) | Proof | Exclude forward ac/ac/ac scans with one product on arbitrary lengths |
+| [`cc4ee3c4a0da`](OG/S0d4777c5a7c9947b634d11bb9359ab7d.lean) | Proof | Exclude reverse ac/ac/ac scans with one product on arbitrary lengths |
 
