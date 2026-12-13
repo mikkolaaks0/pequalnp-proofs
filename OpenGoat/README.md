@@ -24,7 +24,7 @@ The files are standalone Lean sources checked individually in the pinned judge i
 | [`55b5fd6f00b3`](OG/S752edada5f49fb0a9bb875b3a7bb372f.lean) | Counterexample accepted by OpenGoat |
 | [`4f6218a56da3`](OG/S7e81e9cd283cf8552b4895bfe782906d.lean) | Submitted for OpenGoat review |
 | [`e25a30a4d6f7`](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) | Submitted for OpenGoat review |
-| [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Submitted for OpenGoat review |
+| [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Proof accepted by OpenGoat |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | Remaining 140 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
