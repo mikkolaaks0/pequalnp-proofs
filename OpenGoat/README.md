@@ -6,7 +6,9 @@ This batch contains **155 checked answers** to individual OpenGoat tasks and **t
 
 ## Where to start
 
-- **Layout 74.** [The rank reduction](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) shows that one product suffices to test whether the third colour has a nonzero score under the hypotheses of this branch. A blank immediately after a deleted colour also forces the left state to zero. [Explicit integer matrices](OG/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) realize the case in which a blank after red gives zero on the left. The construction refutes the exclusion for words of length at most two with at most one blank. There are 69 legal words, hence 207 colour tests.
+- **Arbitrary lengths.** Restricting the shared-score requirement to words with at most two letters already gives an obstruction for ac/ac/ac with [forward](OG/S1ca33ea50a5358238bdd0e6a16ada5b3.lean) or [reverse](OG/S4a70d3f75e7233edfdc98599ca7efd47.lean) scans and for ac/ac/ad with a [reverse scan](OG/S2f42bdf7ba93b043af0b2adfb813c728.lean).
+
+- **Layout 74.** [The rank reduction](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) shows that one product suffices to test whether the third colour has a nonzero score under the hypotheses of this branch. A blank immediately after a deleted colour also forces the left state to zero. [Explicit integer matrices](OG/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) realize the case in which a blank after red gives zero on the left. The construction refutes the exclusion for words of length at most two with at most one blank. There are 69 legal words, hence 207 colour tests. The length limit matters. On the longer word consisting of a kept red, a deleted blank and a deleted red, the matrices give states (1, 1, 0) and (2, 2, −2). The green score is −2 although the only kept letter is red.
 
 - **Fixed directions.** In the ac/ac/ac layout each reader varies along a single direction. The [forward proof](OG/Sa9eaa02a6a5eb087621086a983ed5ebc.lean) uses rejected mixed words to show that each reader can distinguish at most one colour from the blank. The same obstruction applies to the [reverse scan with a shared score](OG/S975b4337302de1f783e24046ea16b187.lean).
 
@@ -29,10 +31,11 @@ The files are standalone Lean sources checked individually in the pinned judge i
 | [`4f6218a56da3`](OG/S7e81e9cd283cf8552b4895bfe782906d.lean) | Proof accepted by OpenGoat |
 | [`e25a30a4d6f7`](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) | Proof accepted by OpenGoat |
 | [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Proof accepted by OpenGoat |
+| [`d1867b5015cb`](OG/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Reduction submitted for OpenGoat review. |
-| Remaining 150 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
+| Remaining 149 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
 
