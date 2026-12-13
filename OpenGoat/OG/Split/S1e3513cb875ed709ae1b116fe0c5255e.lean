@@ -180,7 +180,7 @@ let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val 
 let maxl : R → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧ (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2
 let rows := fun J : Finset (Fin 30) => Finset.univ.filter (fun x : Fin 25 => ∀ j ∈ J, z x j)
 let box := fun X : Finset (Fin 25) => (X, Finset.univ.filter (fun j : Fin 30 => ∀ x ∈ X, z x j))
-let J : Finset (Fin 30) := {2,7,11,19,21}
+∀ J : Finset (Fin 30), J = {2,7,11,19,21} ∨ J = {4,8,10,15,23} →
 let B : R := (rows J,J)
 let F := fun r : R => r.1.product r.2 \ (A.1.product A.2 ∪ B.1.product B.2)
 let fit := fun K : List R =>
@@ -200,7 +200,7 @@ let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val 
 let maxl : R → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧ (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2
 let rows := fun J : Finset (Fin 30) => Finset.univ.filter (fun x : Fin 25 => ∀ j ∈ J, z x j)
 let box := fun X : Finset (Fin 25) => (X, Finset.univ.filter (fun j : Fin 30 => ∀ x ∈ X, z x j))
-let J : Finset (Fin 30) := {4,8,10,15,23}
+∀ J : Finset (Fin 30), J = {2,7,13,15,23} ∨ J = {7,11,19,23,25} →
 let B : R := (rows J,J)
 let F := fun r : R => r.1.product r.2 \ (A.1.product A.2 ∪ B.1.product B.2)
 let fit := fun K : List R =>
@@ -220,7 +220,7 @@ let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val 
 let maxl : R → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧ (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2
 let rows := fun J : Finset (Fin 30) => Finset.univ.filter (fun x : Fin 25 => ∀ j ∈ J, z x j)
 let box := fun X : Finset (Fin 25) => (X, Finset.univ.filter (fun j : Fin 30 => ∀ x ∈ X, z x j))
-let J : Finset (Fin 30) := {2,7,13,15,23}
+∀ J : Finset (Fin 30), J = {2,8,12,18,27} ∨ J = {4,6,12,19,27} →
 let B : R := (rows J,J)
 let F := fun r : R => r.1.product r.2 \ (A.1.product A.2 ∪ B.1.product B.2)
 let fit := fun K : List R =>
@@ -240,87 +240,7 @@ let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val 
 let maxl : R → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧ (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2
 let rows := fun J : Finset (Fin 30) => Finset.univ.filter (fun x : Fin 25 => ∀ j ∈ J, z x j)
 let box := fun X : Finset (Fin 25) => (X, Finset.univ.filter (fun j : Fin 30 => ∀ x ∈ X, z x j))
-let J : Finset (Fin 30) := {7,11,19,23,25}
-let B : R := (rows J,J)
-let F := fun r : R => r.1.product r.2 \ (A.1.product A.2 ∪ B.1.product B.2)
-let fit := fun K : List R =>
-  let L := A :: B :: K
-  let cov : Prop := (∀ r ∈ L, ∀ i ∈ r.1, ∀ j ∈ r.2, z i j) ∧ ∀ i j, z i j → ∃ r ∈ L, i ∈ r.1 ∧ j ∈ r.2
-  let m := fun (i : Fin 25) (j : Fin 30) => L.countP (fun r => decide (i ∈ r.1 ∧ j ∈ r.2))
-  46 ≤ (∑ j : Fin 30, ∑ i : Fin 25, (m i j - 1) * (m i j - 2)) ∧ B.1.card = 10 ∧ B.2.card = 5 ∧ cov ∧ (∀ r ∈ L, maxl r) ∧ (∀ p : Fin 25, 3 ≤ L.countP (fun r => p ∈ r.1)) ∧ (∀ l : Fin 30, 3 ≤ L.countP (fun r => l ∈ r.2));
-¬ (∃ (U : List (Finset (Fin 25))) (i : Fin 25), U.length = 11 ∧ fit (box {i} :: U.map box) ∧
-  i ∈ A.1 ∩ B.1 ∧ (F (box {i})).card ∈ [13,14,15] ∧ (∀ X ∈ U, i ∉ X) ∧
-  (∀ X ∈ U, ∃ j ∈ (box X).2, ¬ z i j) ∧ (∀ j, ¬ z i j → 3 ≤ U.countP (fun X => j ∈ (box X).2)) ∧
-  (∀ p j, z p j → ¬ z i j → ∃ X ∈ U, p ∈ X ∧ j ∈ (box X).2) ∧
-  (∃ X ∈ U, 7 ≤ X.card ∨ 10 ≤ (box X).2.card))) →
-    (let R := Finset (Fin 25) × Finset (Fin 30)
-let A : R := ({0,1,5,6,13,23}, {2,4,7,8,12,19,23,24,28})
-let M : List ℕ := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688]
-let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val = false
-let maxl : R → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧ (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2
-let rows := fun J : Finset (Fin 30) => Finset.univ.filter (fun x : Fin 25 => ∀ j ∈ J, z x j)
-let box := fun X : Finset (Fin 25) => (X, Finset.univ.filter (fun j : Fin 30 => ∀ x ∈ X, z x j))
-let J : Finset (Fin 30) := {2,8,12,18,27}
-let B : R := (rows J,J)
-let F := fun r : R => r.1.product r.2 \ (A.1.product A.2 ∪ B.1.product B.2)
-let fit := fun K : List R =>
-  let L := A :: B :: K
-  let cov : Prop := (∀ r ∈ L, ∀ i ∈ r.1, ∀ j ∈ r.2, z i j) ∧ ∀ i j, z i j → ∃ r ∈ L, i ∈ r.1 ∧ j ∈ r.2
-  let m := fun (i : Fin 25) (j : Fin 30) => L.countP (fun r => decide (i ∈ r.1 ∧ j ∈ r.2))
-  46 ≤ (∑ j : Fin 30, ∑ i : Fin 25, (m i j - 1) * (m i j - 2)) ∧ B.1.card = 10 ∧ B.2.card = 5 ∧ cov ∧ (∀ r ∈ L, maxl r) ∧ (∀ p : Fin 25, 3 ≤ L.countP (fun r => p ∈ r.1)) ∧ (∀ l : Fin 30, 3 ≤ L.countP (fun r => l ∈ r.2));
-¬ (∃ (U : List (Finset (Fin 25))) (i : Fin 25), U.length = 11 ∧ fit (box {i} :: U.map box) ∧
-  i ∈ A.1 ∩ B.1 ∧ (F (box {i})).card ∈ [13,14,15] ∧ (∀ X ∈ U, i ∉ X) ∧
-  (∀ X ∈ U, ∃ j ∈ (box X).2, ¬ z i j) ∧ (∀ j, ¬ z i j → 3 ≤ U.countP (fun X => j ∈ (box X).2)) ∧
-  (∀ p j, z p j → ¬ z i j → ∃ X ∈ U, p ∈ X ∧ j ∈ (box X).2) ∧
-  (∃ X ∈ U, 7 ≤ X.card ∨ 10 ≤ (box X).2.card))) →
-    (let R := Finset (Fin 25) × Finset (Fin 30)
-let A : R := ({0,1,5,6,13,23}, {2,4,7,8,12,19,23,24,28})
-let M : List ℕ := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688]
-let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val = false
-let maxl : R → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧ (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2
-let rows := fun J : Finset (Fin 30) => Finset.univ.filter (fun x : Fin 25 => ∀ j ∈ J, z x j)
-let box := fun X : Finset (Fin 25) => (X, Finset.univ.filter (fun j : Fin 30 => ∀ x ∈ X, z x j))
-let J : Finset (Fin 30) := {4,6,12,19,27}
-let B : R := (rows J,J)
-let F := fun r : R => r.1.product r.2 \ (A.1.product A.2 ∪ B.1.product B.2)
-let fit := fun K : List R =>
-  let L := A :: B :: K
-  let cov : Prop := (∀ r ∈ L, ∀ i ∈ r.1, ∀ j ∈ r.2, z i j) ∧ ∀ i j, z i j → ∃ r ∈ L, i ∈ r.1 ∧ j ∈ r.2
-  let m := fun (i : Fin 25) (j : Fin 30) => L.countP (fun r => decide (i ∈ r.1 ∧ j ∈ r.2))
-  46 ≤ (∑ j : Fin 30, ∑ i : Fin 25, (m i j - 1) * (m i j - 2)) ∧ B.1.card = 10 ∧ B.2.card = 5 ∧ cov ∧ (∀ r ∈ L, maxl r) ∧ (∀ p : Fin 25, 3 ≤ L.countP (fun r => p ∈ r.1)) ∧ (∀ l : Fin 30, 3 ≤ L.countP (fun r => l ∈ r.2));
-¬ (∃ (U : List (Finset (Fin 25))) (i : Fin 25), U.length = 11 ∧ fit (box {i} :: U.map box) ∧
-  i ∈ A.1 ∩ B.1 ∧ (F (box {i})).card ∈ [13,14,15] ∧ (∀ X ∈ U, i ∉ X) ∧
-  (∀ X ∈ U, ∃ j ∈ (box X).2, ¬ z i j) ∧ (∀ j, ¬ z i j → 3 ≤ U.countP (fun X => j ∈ (box X).2)) ∧
-  (∀ p j, z p j → ¬ z i j → ∃ X ∈ U, p ∈ X ∧ j ∈ (box X).2) ∧
-  (∃ X ∈ U, 7 ≤ X.card ∨ 10 ≤ (box X).2.card))) →
-    (let R := Finset (Fin 25) × Finset (Fin 30)
-let A : R := ({0,1,5,6,13,23}, {2,4,7,8,12,19,23,24,28})
-let M : List ℕ := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688]
-let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val = false
-let maxl : R → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧ (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2
-let rows := fun J : Finset (Fin 30) => Finset.univ.filter (fun x : Fin 25 => ∀ j ∈ J, z x j)
-let box := fun X : Finset (Fin 25) => (X, Finset.univ.filter (fun j : Fin 30 => ∀ x ∈ X, z x j))
-let J : Finset (Fin 30) := {7,12,19,24,27}
-let B : R := (rows J,J)
-let F := fun r : R => r.1.product r.2 \ (A.1.product A.2 ∪ B.1.product B.2)
-let fit := fun K : List R =>
-  let L := A :: B :: K
-  let cov : Prop := (∀ r ∈ L, ∀ i ∈ r.1, ∀ j ∈ r.2, z i j) ∧ ∀ i j, z i j → ∃ r ∈ L, i ∈ r.1 ∧ j ∈ r.2
-  let m := fun (i : Fin 25) (j : Fin 30) => L.countP (fun r => decide (i ∈ r.1 ∧ j ∈ r.2))
-  46 ≤ (∑ j : Fin 30, ∑ i : Fin 25, (m i j - 1) * (m i j - 2)) ∧ B.1.card = 10 ∧ B.2.card = 5 ∧ cov ∧ (∀ r ∈ L, maxl r) ∧ (∀ p : Fin 25, 3 ≤ L.countP (fun r => p ∈ r.1)) ∧ (∀ l : Fin 30, 3 ≤ L.countP (fun r => l ∈ r.2));
-¬ (∃ (U : List (Finset (Fin 25))) (i : Fin 25), U.length = 11 ∧ fit (box {i} :: U.map box) ∧
-  i ∈ A.1 ∩ B.1 ∧ (F (box {i})).card ∈ [13,14,15] ∧ (∀ X ∈ U, i ∉ X) ∧
-  (∀ X ∈ U, ∃ j ∈ (box X).2, ¬ z i j) ∧ (∀ j, ¬ z i j → 3 ≤ U.countP (fun X => j ∈ (box X).2)) ∧
-  (∀ p j, z p j → ¬ z i j → ∃ X ∈ U, p ∈ X ∧ j ∈ (box X).2) ∧
-  (∃ X ∈ U, 7 ≤ X.card ∨ 10 ≤ (box X).2.card))) →
-    (let R := Finset (Fin 25) × Finset (Fin 30)
-let A : R := ({0,1,5,6,13,23}, {2,4,7,8,12,19,23,24,28})
-let M : List ℕ := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688]
-let z : Fin 25 → Fin 30 → Prop := fun i j => (M.getD i.val 0).testBit j.val = false
-let maxl : R → Prop := fun r => r.1.Nonempty ∧ r.2.Nonempty ∧ (∀ i, (∀ j ∈ r.2, z i j) → i ∈ r.1) ∧ ∀ j, (∀ i ∈ r.1, z i j) → j ∈ r.2
-let rows := fun J : Finset (Fin 30) => Finset.univ.filter (fun x : Fin 25 => ∀ j ∈ J, z x j)
-let box := fun X : Finset (Fin 25) => (X, Finset.univ.filter (fun j : Fin 30 => ∀ x ∈ X, z x j))
-let J : Finset (Fin 30) := {4,7,12,19,23}
+∀ J : Finset (Fin 30), J = {7,12,19,24,27} ∨ J = {4,7,12,19,23} →
 let B : R := (rows J,J)
 let F := fun r : R => r.1.product r.2 \ (A.1.product A.2 ∪ B.1.product B.2)
 let fit := fun K : List R =>
@@ -347,7 +267,7 @@ let fit := fun K : List R =>
   46 ≤ (∑ j : Fin 30, ∑ i : Fin 25, (m i j - 1) * (m i j - 2)) ∧ B.1.card = 10 ∧ B.2.card = 5 ∧ cov ∧ (∀ r ∈ L, maxl r) ∧ (∀ p : Fin 25, 3 ≤ L.countP (fun r => p ∈ r.1)) ∧ (∀ l : Fin 30, 3 ≤ L.countP (fun r => l ∈ r.2));
 ¬ (∃ (r : R) (T : List R) (i : Fin 25), T.length = 11 ∧ fit (r :: T) ∧
   i ∈ A.1 ∩ B.1 ∧ r.1 = {i} ∧ (F r).card ∈ [13,14,15] ∧ ∀ s ∈ T, i ∉ s.1)) := by
-  intro h1 h2 h3 h4 h5 h6 h7 h8 R A M z maxl B codes F fit bad
+  intro h1 h2 h3 h4 R A M z maxl B codes F fit bad
   obtain ⟨r,T,i,len,sat,hi,hr,area,avoid⟩ := bad
   let rows := fun J : Finset (Fin 30) => Finset.univ.filter (fun x : Fin 25 => ∀ j ∈ J, z x j)
   let box := fun X : Finset (Fin 25) => (X, Finset.univ.filter (fun j : Fin 30 => ∀ x ∈ X, z x j))
@@ -368,29 +288,21 @@ let fit := fun K : List R =>
     simp only [List.mem_cons, List.not_mem_nil, or_false] at codes
     rcases codes with c0|c1|c2|c3|c4|c5|c6|c7
     · have eq : B.2 = ({2,7,11,19,21} : Finset (Fin 30)) := decodeCols (c0.trans (by decide))
-      rw [eq]
-      exact h1
+      exact h1 B.2 (Or.inl eq)
     · have eq : B.2 = ({4,8,10,15,23} : Finset (Fin 30)) := decodeCols (c1.trans (by decide))
-      rw [eq]
-      exact h2
+      exact h1 B.2 (Or.inr eq)
     · have eq : B.2 = ({2,7,13,15,23} : Finset (Fin 30)) := decodeCols (c2.trans (by decide))
-      rw [eq]
-      exact h3
+      exact h2 B.2 (Or.inl eq)
     · have eq : B.2 = ({7,11,19,23,25} : Finset (Fin 30)) := decodeCols (c3.trans (by decide))
-      rw [eq]
-      exact h4
+      exact h2 B.2 (Or.inr eq)
     · have eq : B.2 = ({2,8,12,18,27} : Finset (Fin 30)) := decodeCols (c4.trans (by decide))
-      rw [eq]
-      exact h5
+      exact h3 B.2 (Or.inl eq)
     · have eq : B.2 = ({4,6,12,19,27} : Finset (Fin 30)) := decodeCols (c5.trans (by decide))
-      rw [eq]
-      exact h6
+      exact h3 B.2 (Or.inr eq)
     · have eq : B.2 = ({7,12,19,24,27} : Finset (Fin 30)) := decodeCols (c6.trans (by decide))
-      rw [eq]
-      exact h7
+      exact h4 B.2 (Or.inl eq)
     · have eq : B.2 = ({4,7,12,19,23} : Finset (Fin 30)) := decodeCols (c7.trans (by decide))
-      rw [eq]
-      exact h8
+      exact h4 B.2 (Or.inr eq)
   let L : List R := A :: B :: r :: T
   have compat : ∀ s ∈ L, ∀ p ∈ s.1, ∀ j ∈ s.2, z p j := sat.2.2.2.1.1
   have cover : ∀ p j, z p j → ∃ s ∈ L, p ∈ s.1 ∧ j ∈ s.2 := sat.2.2.2.1.2
