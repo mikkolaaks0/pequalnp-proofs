@@ -1,0 +1,238 @@
+# P vs NP · Lean proof archive
+
+13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
+
+This batch contains **139 checked answers** to individual OpenGoat tasks and **one certified reduction**. 136 files prove the stated proposition and 3 prove its negation. The reduction has four remaining hypotheses, each covering two cases. The P versus NP question remains open.
+
+## Where to start
+
+- **Exact-one span programs.** [The construction](OG/Sbc9bdb9f7f8f4d45ddfe3dc772d04ee1.lean) uses 3n − 2 rows over the binary field for every n ≥ 2. [The pivot equations](OG/S40fd6d1bb56fcc4a59ea7cbdbdabc7bc.lean) explain why two true inputs cannot both survive.
+- **Cancellation on a ring.** [Two oriented matchings suffice](OG/S834d13f3aa7cdaff64b5119d32165416.lean) to isolate the zero word in the specified model. [A single one is impossible](OG/S76b95849b2b922e36b8b3ad2ae65585d.lean).
+- **Affine determinants.** [The size obstruction](OG/Sa89b820ab592ceaf8600b5cc4ccf7453.lean) rules out an affine determinant of size at most n for the n × n permanent when n ≥ 3 in characteristic zero. It leaves larger representations open.
+- **MAX-CUT.** [One counterexample](OG/S049f2008f7620524d3a3b83ec4680be7.lean) exploits the scope of the nonnegative weight premise. The [stopping theorem](OG/See934e60040a35dc28d1b24a5f2f3349.lean) includes a proof of the corrected gain criterion under that premise.
+- **Packing.** [The 43-cell transfer](OG/S034ab0d9ea30e696f0a01d8390f5cf00.lean) and [its 42-block instance](OG/Sb7101626e0b9c3918badaaea24707cb4.lean) assume a packing exclusion. Neither establishes the exclusion itself.
+
+## Review status
+
+The files are standalone Lean sources checked individually in the pinned judge image. Local checks included an inspection of theorem axioms. The files on this branch were compared with the checked sources. [OpenGoat](https://opengoat.com/join.txt) records its own judgments separately.
+
+| Task | Result in this batch |
+| --- | --- |
+| [`9748dde94787`](OG/S834d13f3aa7cdaff64b5119d32165416.lean) | Proof accepted by OpenGoat |
+| [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. The parent remains open. |
+| Remaining 138 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
+
+The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
+
+## Reproduce a file
+
+Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Run the chosen source by itself with `lean -j2 OG/<filename>.lean` from this directory. The base fork and its default branch do not supply this environment. Each table links the short OpenGoat task identifier to its source. The corresponding commit records the full task identifier and source SHA-256.
+
+`images.opengoat.com/judge/pnp@sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb`
+
+## Browse the answers
+
+### Hamiltonian tours, copied constraints and verification
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`995317a678c1`](OG/S1e6664d3207145ad1507a31b50d499d2.lean) | Proof | Prove injectivity of the expanded Hamiltonian successor |
+| [`281c3b161335`](OG/S0be4a3e9205e3f86e0aace025c1b1392.lean) | Proof | Transfer exact-one satisfaction from copied Boolean rows |
+| [`2b117c98dbfb`](OG/S44ae250b31a5fcb486c28dbecb7a795d.lean) | Proof | Recover exact counts for copied occurrences including repeated variables |
+| [`b3cfd2480604`](OG/S7964f0bf8f80effd018c6046d8f1792d.lean) | Proof | Check every expanded tour edge including block boundaries |
+| [`beffc346711f`](OG/Sa62afc98273e04d5c4c67f89084528ba.lean) | Proof | Recover source blocks from coincident exit successors |
+| [`51467b601ff2`](OG/S5615d950804c1d51d9390c16752c9aab.lean) | Proof | Prove row-major indexing respects the lexicographic order of copies |
+| [`f4a620bdb422`](OG/S40a70b55b28db7f7585768aa7fcb983a.lean) | Proof | Bound the unary encoding cost of all copied constraint slots |
+| [`1b181fad16cc`](OG/S455952acb153bb75b4960ef3e46e0861.lean) | Proof | Bound the number of variables and argument slots after copying |
+| [`8d9e47d25a21`](OG/S5e0e5510f23a7ae263456a30e4ef1a45.lean) | Proof | Decode unary-length packet headers and prove clipping preserves exact acceptance |
+| [`2c247a6929eb`](OG/Sbc9bdb9f7f8f4d45ddfe3dc772d04ee1.lean) | Proof | Attain the 3n minus 2 exact-one span-program bound over the binary field |
+| [`bb873e385ad8`](OG/S4d27769f5c244a8be30803ceb5803fb8.lean) | Proof | Give canonical pivot coefficients for every exact-one input |
+| [`d9f3723896ac`](OG/S387d9839e716f8561d0d14c42b71167c.lean) | Proof | Eliminate the supported repairs on both sides of each pivot |
+| [`e237e0665b8c`](OG/S40fd6d1bb56fcc4a59ea7cbdbdabc7bc.lean) | Proof | Characterize exact-one inputs by the two strict pivot sums |
+| [`3510a61c9e53`](OG/S29a6b7a9f1dad1fd5786cdb97e30fe2f.lean) | Proof | Prove surjectivity of the allocated witness interval for all local lengths |
+
+### Algebraic complexity and linear obstructions
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`841250549cff`](OG/Sa89b820ab592ceaf8600b5cc4ccf7453.lean) | Proof | Prove the affine determinant size obstruction for the permanent in characteristic zero |
+| [`ce496de360e9`](OG/S7ca62e8f057357f3f905e8aa27665fb8.lean) | Proof | Evaluate the permanent on scalar identity matrices by the Leibniz sum |
+| [`20df02fc9dda`](OG/S735c8e82dfc63eebbca9ffa05e52b358.lean) | Proof | Restrict an affine determinant representation to a pure power on a line |
+| [`e2443601a572`](OG/S242d6354b7bdc29430e0b60631d5f6b8.lean) | Proof | Exclude high-degree monomials from smaller affine determinant pencils |
+| [`c52798f6f1bc`](OG/Sb4665c88dd34a583b1f14fc124a2fba1.lean) | Proof | Force the identity permutation on the four changing determinant cells |
+| [`486c9326135d`](OG/S2bfe42692339b0bb1b891ef6171fa73f.lean) | Proof | Prove strict negativity for every nonzero matrix and scalar pair |
+| [`d73e601e0986`](OG/S3670c853c243d2e1449e41ae44ab8b85.lean) | Proof | Deduce the dimension obstruction from a strictly negative quadratic form |
+| [`13746027bbd7`](OG/Sc69f60b03082da09d3a88cd9a639a296.lean) | Proof | Reject large two-direction contributions with a shared row budget |
+| [`1aab84e78766`](OG/S35d73b544fc93b9705af8a76a388a526.lean) | Proof | Find a common nonzero signed null vector for three four-column factors |
+| [`9ff1d43f9a31`](OG/S5b737524493f5c9543e6bf6cdaae6a74.lean) | Proof | Undo both changes of context in the bilinear score table |
+| [`bbd90bf58f30`](OG/Sb449cbd2943071b132685c67f18dca55.lean) | Proof | Separate a one-bit interaction into six ordinary rank-one terms |
+| [`f1953bac2c18`](OG/Sa145208e9ccf64dc7987ff4e40a48658.lean) | Proof | Recover reverse weighted orthogonality at the exact diagonal rank |
+
+### Matchings, signs and bridge constraints
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`9748dde94787`](OG/S834d13f3aa7cdaff64b5119d32165416.lean) | Proof | Isolate the all-zero word by cancellation between two oriented ring matchings |
+| [`84ce2f10f51f`](OG/S76b95849b2b922e36b8b3ad2ae65585d.lean) | Proof | Prove a single oriented matching cannot isolate the all-zero word |
+| [`04d70fed8f40`](OG/S7208a70b5bc65dfca50a6a6262a62b01.lean) | Proof | Bound Edmonds search visits by the number of ordered pairs |
+| [`ba8283cf16dd`](OG/S629b5efb0e3db9c88d8f0a5ac2470ec5.lean) | Proof | Derive inner-set coverage from an exhausted edge scan |
+| [`649442b78fb6`](OG/Sec3a185a51b4097463baf0d50b36eba1.lean) | Refutation | Refute isolated-pattern feasibility with one enabled edge and an omitted third label |
+| [`738ea62c99ee`](OG/Sfff23f2019b93f69f50da0ddc95339d3.lean) | Proof | Reindex the complete path sum by its distinct pairs of codes |
+| [`fafb4edffa4a`](OG/S3e91b08f9968b3f40b5873644eea02d6.lean) | Proof | Characterize bridge rejection by exact exhaustion of forced endpoint labels |
+| [`8f493e486a64`](OG/S630a02ee877dac20fa16d49dcb2f6d2e.lean) | Proof | Count the union of both possible terminal-bit tag sets |
+| [`3c1e83c4c31b`](OG/S68acd2658eed94d2ef62b19740f9b2b4.lean) | Proof | Count exactly the tags common to both terminal-bit slices |
+| [`aa9500190458`](OG/Sc59e3ce94e4a6f84e2b80186fcd1f9b8.lean) | Proof | Encode every forced terminal label with one trit per neighboring pair and terminal bit |
+| [`b17882f958b0`](OG/Saf92304262b1f98c0d87a29470249514.lean) | Proof | Extract the exact nonzero diagonal from the bridge support without fixing its amplitudes |
+| [`6824127ee2d1`](OG/S354fd8bd3e44219ccec2059c4c5ec342.lean) | Proof | Locate the unique bad pivot at the center of a length-seven witness |
+
+### Weighted cuts and threshold scans
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`aa93e4562a8d`](OG/Sd36ae286d596fc66118b1bbd8776866d.lean) | Proof | Characterize when the descending MAX-CUT threshold scan selects nothing |
+| [`c836cea6ab8b`](OG/S008f9e2b6d344faa59f68f37da155561.lean) | Proof | Rule out a scan winner on any zero-mass MAX-CUT residual |
+| [`71864031b093`](OG/Sd9187b9103281e59f5d23fcc6db600b3.lean) | Refutation | Refute the unparenthesized MAX-CUT failure equivalence with a negative edge |
+| [`3ad91adc872f`](OG/S4e6ca5fd29d1c1e4d0600178314bb812.lean) | Proof | Recover an admissible score row from the scan result |
+| [`0f28d7977337`](OG/Sd5249cb73accb57f84ce445bccd5f363.lean) | Proof | Prove the threshold scan maximizes the score ratio and breaks ties by largest threshold |
+| [`a2ae78b13730`](OG/S8ae358b60f04bf3d0fb9f8ee678802a7.lean) | Proof | Reconstruct a threshold scan at any prefix with repeated event keys |
+| [`4953c908eab4`](OG/Sf4aaf9363d6716f42979411db286079a.lean) | Proof | Prove strict MAX-CUT improvement over half the mass removed by the scan |
+| [`afda69790989`](OG/See934e60040a35dc28d1b24a5f2f3349.lean) | Proof | Lift a stopping tie to a bound at every positive real threshold |
+| [`69d657f8e08e`](OG/S094eb6fd6e1f3db1fd25a91dea259dea.lean) | Proof | Derive both score recurrences at consecutive thresholds including coincident endpoints |
+| [`2d72add97466`](OG/S049f2008f7620524d3a3b83ec4680be7.lean) | Refutation | Refute the unguarded recursion equivalence with a zero vector and one negative edge |
+| [`f4ee83fd2a56`](OG/S6a6af40e199896c2a708cb4f94e9d578.lean) | Proof | Control adjacent corner mass for two crossing near-minimum cuts |
+
+### Padding, resource bounds and encodings
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`a7449e8f9aea`](OG/Sabfd1526ce6c29735345034927cddf4e.lean) | Proof | Confine table mismatches to the unpadded address range |
+| [`47e942c1ab5b`](OG/S94a7d013cedc9654987188376aa5f6bb.lean) | Proof | Extend code hardness to malformed inputs with a valid default |
+| [`77df5b52e790`](OG/S941118a2cdc99eaafa38f62d301382a3.lean) | Proof | Force the balanced index above a prescribed threshold |
+| [`163a7b38d9a8`](OG/Sdb0f1d43fabdfdc8980470b7ddb51850.lean) | Proof | Prove eventual exponential domination by finite differences |
+| [`22a6cbfcc6b3`](OG/S9df1d4c5a23e30c0d3af50f4aa52d574.lean) | Proof | Choose one threshold for additive and powered padding errors |
+| [`8677045559a6`](OG/Sf3128c877afbc78d336ee856b38041a1.lean) | Proof | Eliminate the formula-size logarithm by splitting at the table bound |
+| [`529869a7833b`](OG/S444452911ccb1d548a48f58ca5abb225.lean) | Proof | Transfer the cubic size bound uniformly to all balanced padding lengths |
+| [`0d72a9896b33`](OG/S76cb05ac36d0b955089441258be17389.lean) | Proof | Give an explicit clock counterexample for every fixed saving and constant |
+| [`d70edd95f2ef`](OG/S1cd3099d39d997307c82c99251f06d60.lean) | Proof | Decode all square-shell addresses while avoiding each forbidden residue |
+| [`98b7ada6b33c`](OG/S80f3c1b526356b430021700370073c3c.lean) | Proof | Bound table length and normalized circuit width by a single polynomial |
+| [`7fbe1a092e00`](OG/S84834ebca2394aea371d52fb2ef1b8e6.lean) | Proof | Find an unreserved square-shell start below half a prime period |
+
+### Tag capacity, error counts and packing
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`b1a3aafb06e9`](OG/Sc5e143ffa1dab3078a34f91704d13cf3.lean) | Proof | Bound witness multiplicity using an injective tag and residue map |
+| [`d21597bc05ac`](OG/S9bb8a2f2e542f1f682ffbc7e5f3f312a.lean) | Proof | Bound every low-error subset of threshold columns by tag capacity |
+| [`84e6f96d6ddf`](OG/S5a90a38faff3d485750195afb0499c12.lean) | Proof | Cover separating tests for equal tags by their two error sets |
+| [`73cf8e08f2e7`](OG/S6fab062f66021b5226e9f8a1af02ff84.lean) | Proof | Bound displacement from the midpoint of a possibly truncated tag block |
+| [`b8ee8a89788a`](OG/S515dfbd50662911f5d95c68d4fbf864c.lean) | Proof | Prove residue uniqueness within a bounded tag class |
+| [`f7f7fddfb7f0`](OG/Sa4c287668efef9cf1cf91efcdd8889ff.lean) | Proof | Attain the sharp tag capacity using midpoint threshold predictions |
+| [`cf43e2e9fb37`](OG/S3a76a5846a3b33caad438409e07a5122.lean) | Proof | Establish the sharp robust tag bound for test-dependent predictors |
+| [`9fa8b38018f2`](OG/S6221eed51b4722e6831bdcb2584bc3cc.lean) | Proof | Lower-bound total prediction errors by counting over-budget columns |
+| [`404f6d30d566`](OG/Sd9bf932005b4c96c6dd3b179d47b9e21.lean) | Proof | Transport simultaneous observations across a disjoint enumeration of retained rows |
+| [`422cbcb97431`](OG/Sf0982c0cced36fcc9959da1afb9dcc7d.lean) | Proof | Pin the capacity jump at 49 fixed cells and bound the excess by 56 |
+| [`1e9b49a23ac3`](OG/Scca8fc1c6d66bdcdbf40cd80f4fbeb74.lean) | Proof | Prove saturation and the exact fixed pattern at separation fifteen |
+| [`44b939a92765`](OG/S84da0d0ead0669c25ff0d340c918ece2.lean) | Proof | Derive the three exact center-capacity thresholds for a 48-cell residual |
+| [`53c45290749d`](OG/Sb7101626e0b9c3918badaaea24707cb4.lean) | Proof | Derive the conditional excess bound of 41 at separation thirteen |
+| [`ac8ca280d686`](OG/S034ab0d9ea30e696f0a01d8390f5cf00.lean) | Proof | Transfer any seven-set packing exclusion on 43 cells to a uniform capacity bound |
+| [`91fbc955362c`](OG/Sd571be94c2dabb6ef28af4727ac11fe3.lean) | Proof | Realize every possible residual union size from four through eight |
+
+### Subcubes, schedules and limited observations
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`802122845e4e`](OG/S959f13416b7d8d85d5ac4da3e38edbff.lean) | Proof | Enumerate all Boolean suffixes with exactly one index per subcube |
+| [`b3bbb8cead36`](OG/S59c570c6f255e7ac21e4e8067ba8c414.lean) | Proof | Show that a suffix mismatch kills a midpoint basis weight |
+| [`a1897a652f73`](OG/Sb7f9d6be67438619f75f867d8847490a.lean) | Proof | Evaluate the midpoint query on one two-bit table entry |
+| [`1cf87719e3ea`](OG/S3833de1dc46407ab6531dd91760a67cb.lean) | Proof | Construct a nonempty table invisible to a vanishing field count |
+| [`7f4602b3b3cb`](OG/S1ca5cf48a233d35100274d92a155e0ce.lean) | Proof | Prove the subcube midpoint test detects local Boolean OR |
+| [`19f037592d14`](OG/S99e761a3f0b5cffbafbd10f537948477.lean) | Proof | Characterize exactly which repeated slot schedules admit a legal trace |
+| [`320a4d0dd374`](OG/S1fb12bb323e99dc7cad32b37a09b641f.lean) | Proof | Compress all incoming linear tests to one input time per slot |
+| [`d04c132d6067`](OG/S62fc7a11d27c104bbc4be5c158b5548b.lean) | Proof | Count vacancies exactly after every legal slot update |
+| [`4fabbc051ffb`](OG/S08564c74b606fa397e36037015a2918a.lean) | Proof | Prove uniqueness of coverage in every optimal local OR schedule |
+| [`f58169b47e3c`](OG/S96b681f4a1c1e4b74773116152db324a.lean) | Proof | Balance every nonempty hitting list at logarithmic protocol depth |
+| [`fff73b063d53`](OG/S3e9de9ab942994ef75d72cf1a2a3886f.lean) | Proof | Prove a product lower bound on monotone protocol leaves from subadditive weights |
+| [`9b44a6bc1b5c`](OG/Sf3fac00be8b6ecd0e5443ff368b25656.lean) | Proof | Exclude a menu cover using a heavy first choice and a residual weight certificate |
+
+### Oracle slices, incidence and counting
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`ea643a8a5c12`](OG/Sc488631ace03da0bad161c2d3bb8b5b6.lean) | Proof | Preserve all completed pass counts under fresh slice replacement |
+| [`a46d4bac280a`](OG/S10f73e3123156f19bc3a47172e57bd7a.lean) | Proof | Update the exponential weight by the extra pass indicator |
+| [`de723c472d22`](OG/Sc66a4d2626c249e3d9a53e143c5b0231.lean) | Proof | Turn the slice pass cap into a multiplier bound |
+| [`d387b1bf2f6c`](OG/S95e75a3caa79694b904bcf1aa60bbdd3.lean) | Proof | Reindex paired oracle assignments by an involutive slice swap |
+| [`45a3698d2aec`](OG/S12aa84a6abaf204ece0c39634b42d7b7.lean) | Proof | Average over a fresh oracle slice while fixing previous weights |
+| [`e3405725f5d6`](OG/S158c499dafe2872aac1a408449b4a274.lean) | Proof | Derive an affine incidence discrepancy bound from unit codegrees |
+| [`ea8e11a6210d`](OG/Sd80d740e753fb83414b950b3af58f1d3.lean) | Proof | Lower-bound odd support by high multiplicity and short-row counts |
+| [`c2b6e8c52382`](OG/Sc22a7090d8297ccee8bd743acef132bd.lean) | Proof | Charge every minority or tied vote to a halving of the surviving pool |
+| [`861e679f27d1`](OG/Sf9ce4ba0ab84ed3288ccf4dbc3c7021a.lean) | Proof | Give an integer-parameter bound on exposed cells from three ordered moments |
+| [`e086fbb5c4c5`](OG/Sd5bc96cf6d70de6813fd491901da960c.lean) | Proof | Bound residual coverage on every selected column subset |
+| [`6d9a67338536`](OG/S96b29335ae8a8ac90721df965452c27c.lean) | Proof | Bound residual coverage on every selected row subset |
+| [`3d51e8a9c44a`](OG/Saefeb0e6401de2b820e9ba832a5e9708.lean) | Proof | Lift triple constraints to a quadratic weight bound by deleting one index at a time |
+| [`93184fd74972`](OG/S700ff15e70793511ac98858807d547af.lean) | Proof | Charge the overlap of all five remaining rectangles against the exposed union |
+| [`ff2c44a6ffa6`](OG/Sf0986698da6f71acf321ab2cd1cac3c7.lean) | Proof | Bound off-column excess by row and column prices with truncated corrections |
+| [`3e1c67a04aa9`](OG/S9e86fbf98200cac8778797f4b4bc6d45.lean) | Proof | Characterize when the outer two rectangles miss the lower-left cell |
+
+### Diagonal rank and separable representations
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`2abc7362014e`](OG/Se78ef24c3b063cdbec283dac4fccacd0.lean) | Proof | Bound the number of rational diagonal labels by the number of separable terms |
+| [`0d7840429837`](OG/S62701cd230205e1549252cddea779fab.lean) | Proof | Exclude a three-term integer representation of a nonzero four-label diagonal |
+| [`46fa46a1758e`](OG/S3a0436009ea18aa609e582733de1cd46.lean) | Proof | Factor the difference of two orientations when opposite sides are fixed |
+| [`b2f710d53565`](OG/S14f0fdb0fad2a870b8d1c76b7618168b.lean) | Proof | Transport a fixed-side representation through any finite relabeling |
+| [`7187a841364f`](OG/Sd15b34fea5398bbd7de549b49bfaf16b.lean) | Proof | Expand a summary product into terms supported on the two prescribed fibers |
+| [`887874ee3f3c`](OG/Sa56e702897c6df18b7059cfa56488af7.lean) | Proof | Separate the weighted color sum using either fixed side, including empty label sets |
+| [`17f69882d894`](OG/S44128d9fc9339a91f5dc4ea12fe96576.lean) | Proof | Exclude dependence on earlier states via a separating continuation |
+
+### Finite coloring and endpoint constraints
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`3c9a7e9db89a`](OG/S25fb4c926ecfafa9e662a5292685d0a6.lean) | Proof | Exclude the bridge-free cell (1,3) for fixed omissions 1122 and 3322 |
+| [`f834aa691eaa`](OG/S94f2cd06d4569dd37f73df3c63aa9dbe.lean) | Proof | Exclude a bridge at the second diagonal of the fixed omission gadget |
+| [`39ff762546c2`](OG/S385819a1fd53c756b8e5b7a26b02aae8.lean) | Proof | Exclude a bridge at the third diagonal of the fixed omission gadget |
+| [`aa7b6cf4e118`](OG/Sec603fc48bc9e433a9cadbb4aabda85c.lean) | Proof | Exclude a bridge at the first diagonal under the paired edge rules |
+| [`8e2103599815`](OG/S1ab1f03869db5a80c4e11650540ebcb3.lean) | Proof | Classify the three possible forced labels at an active link between distinct omissions |
+| [`b86b91235f61`](OG/S3c6cde0545473adb5fffbf48db361d53.lean) | Proof | Exclude the bridge-free cell (1,2) for fixed omissions 1122 and 3322 |
+| [`3c14c4f5ec6b`](OG/S05c28d2a5d3ece2662aff9d1b04a7447.lean) | Proof | Exclude the bridge-free cell (0,3) for fixed omissions 1122 and 3322 |
+| [`2a7016e267a3`](OG/Scbf8a320f3a3c5fa767a8005a528e2b3.lean) | Proof | Normalize nonconstant three-center assignments under a color permutation |
+| [`695eed7b2ac7`](OG/Sbb5b00f07be3a4c1497c501a10aa88e7.lean) | Proof | Construct compatible singleton masks under every allocation of the three center bits |
+| [`c0418c30546b`](OG/S628f38abd7ad0893a04290b4d164c34e.lean) | Proof | Construct every bridge-free diagonal coloring from fixed path witnesses |
+| [`b442e13aefec`](OG/S67ff4068f3466990dce737aec2cba2bb.lean) | Proof | Determine the forced endpoint on all four nonconstant center patterns |
+| [`4e3ddfbc6de7`](OG/Sd3af467e6c32d4f867e6e73a1ea064b0.lean) | Proof | Color path mask two using its isolated center and the unused color |
+| [`7a131f7aff18`](OG/Sb87e86b074973ce078576a378f73fbfc.lean) | Proof | Color path mask three by reading each omitted center directly |
+| [`6e97f6d50ebc`](OG/S592d7ba73a269835430eb065fa98664f.lean) | Proof | Realize arbitrary diagonal weights with independently oriented summary terms |
+
+### Endpoint multiplicities and residual blocks
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`ea034aa0fe06`](OG/S3e9dcee434e0a4713e11259bdfd312fd.lean) | Proof | Force at least six residual endpoints under the multiplicity-two cap |
+| [`cf0a1c3c6e22`](OG/S2203a9aae2521dc69dac611a61dd6b25.lean) | Proof | Force a fifth endpoint by charging the four private witnesses |
+| [`1f9a53b65f91`](OG/S521ef40ed65f73910f5af318745b6554.lean) | Proof | Deduce a private endpoint from the forced triple condition |
+| [`4a8dec982426`](OG/Sa21e20369590bdfd549ecc3c7bb2d311.lean) | Proof | Characterize equality in the eight-endpoint union bound by pairwise disjointness |
+
+### Extremal values and approximation error
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`3beefcf03de7`](OG/S2fed24a7883e3df31cc80f8c20338c23.lean) | Proof | Characterize every mass-six input at unit output radius |
+| [`05130f91622e`](OG/Se36b752e98134d25e3104cb435dfecfa.lean) | Proof | Prove uniqueness of the least-squares fit with two exceptional observations |
+| [`3fccb5baf0ba`](OG/S7be10bcb02c1fb68d5d79243f05336b3.lean) | Proof | Certify the normalized fourth-error lower bound from the exceptional pair |
+
+### Verifier tapes, reachability and encoding
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`faf2136b9778`](OG/Sd3cfefccb3010ccbd9fa102f7923611a.lean) | Proof | Bound projected sparse supports by padded position codes |
+| [`0f18e3caa4eb`](OG/S72066a71e623abb020dc431b270ed8a8.lean) | Proof | Propagate proportionality beyond a single toggled row in triangular recurrences |
+| [`1bb8d33b2538`](OG/Saa05a2887bf7542fe47f3c5d3c45da50.lean) | Proof | Cover every legal address using fixed-width little-endian bit strings |
+| [`ced24a38973f`](OG/S522a14be002634cf71e076fce006e862.lean) | Proof | Control the number of tapes with too many faulty query seeds |
+| [`759bc4b508c3`](OG/Sa6c6f10f27b80f4fcf39241d6247f7e6.lean) | Proof | Preserve completeness after charging both ideal rejections and simulated errors |
+| [`8b77ad1f9af2`](OG/Sc1ccad54fb3f76bce082018e2daf8f8c.lean) | Proof | Prove the exact walk-length semantics of repeated squaring on a reflexive graph |
+| [`41b070a1492b`](OG/S0530524e7e1217ec8ab440ff686d4ece.lean) | Proof | Pool surviving prefixes by tally while preserving every feasible key |
+| [`526e4db03e99`](OG/S03a30ae9de569ff2fa138c6f99c561c7.lean) | Proof | Preserve the padding lower bound after integer truncation |
+| [`d4fbe07045da`](OG/S92a965989ac540f7f0728310972a86c5.lean) | Proof | Lift a two-position discrepancy bound to all retained blocks |
+
