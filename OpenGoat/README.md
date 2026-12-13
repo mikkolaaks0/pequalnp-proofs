@@ -2,10 +2,11 @@
 
 13 December 2026 UTC · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **244 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 233 files prove the stated proposition and 11 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
+This batch contains **247 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 235 files prove the stated proposition and 12 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
 
 ## Where to start
 
+- **Twelve tests for readers in opposite directions.** [The test table and proof](Computations/TwelveTests.md) give the obstruction for layout 14 when one blank transition stays fixed. [The stronger Lean theorem](Computations/TwelveTests.lean) works in arbitrary finite dimensions and needs a common direction for only two colour changes. The two submitted cases are linked below. The third case has two changing blank transitions.
 - **Why the guarded layout 203 subcases fail.** In [the two-nonzero case](OG/S1fa843d0d1c64b472956d94467ded2eb.lean), the initial vector condition appears as a premise inside the test for each word. Zero matrices satisfy the layout constraints, and the zero initial vector makes that premise false for every word. To express a genuine restriction, require the initial vector condition alongside the two layout constraints, outside the word test. The parent problem remains open here.
 - **Recovering an assignment with a SAT oracle.** [The greedy scan](OG/S7c195237f9e117c68656f57dbe0ae17f.lean) proves unique decoding of the literal, clause and formula encodings. Each query tests whether adding a positive unit preserves satisfiability. If the answer is negative, every remaining satisfying assignment sets that variable to false. [The coverage proof](OG/S18b1adff18bba9f1e9f98a192398591c.lean) shows that every scanned variable gets a unit clause. [The readout proof](OG/Sa98a7c58be3954627d6287a06d3e717d.lean) explains how positive singleton membership recovers a pinned bit even when the input already contained units. Only the preservation of satisfiability uses oracle correctness.
 - **The optimal word bound is two.** [A short explanation](Computations/TwoLetters116.md) gives the 69 tests and the example that passes every shorter test. [The full Lean proof](Computations/TwoLetters116.lean) covers the 116 listed layouts of two forward two-dimensional readers with integer transitions, the prescribed updates and one bilinear score per colour. Every choice of parameters must fail on some word of length at most two with at most one blank. A smaller uniform bound is impossible. In all thirteen mixed layouts, explicit readers pass the empty word and every single letter. These are supplementary results. Each hand-in in the table corresponds to a separate OpenGoat task.
@@ -98,22 +99,22 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`f4ccecd9dff2`](OG/S25713ecd92db4f6127c8822f66b1ebb2.lean) | Proof accepted by OpenGoat |
 | [`d4aed79bf76f`](OG/Se02c6cc0c492dc7246407ddcde09e4da.lean) | Proof accepted by OpenGoat |
 | [`746ac23e3f6b`](OG/Se42b1adfeae7530d0b300af0d4a141cc.lean) | Proof accepted by OpenGoat |
-| [`d4862987bbe5`](OG/Se3da46c467d6bc3024e7281c2b23ee29.lean) | Submitted for OpenGoat review |
+| [`d4862987bbe5`](OG/Se3da46c467d6bc3024e7281c2b23ee29.lean) | Proof accepted by OpenGoat |
 | [`c01d28415bbb`](OG/Sa389f8201b6b1adf8717ed338a0f013d.lean) | Proof accepted by OpenGoat |
 | [`f49c1638b36e`](OG/Sf1761474ff1c367ce35a2edce720dd50.lean) | Proof accepted by OpenGoat |
 | [`32b8f885a297`](OG/S09cb91d9d98bc2e88eff97127af69f76.lean) | Proof accepted by OpenGoat |
-| [`96e8461a78af`](OG/S8452743f809046816d828b92e3b9d2a0.lean) | Submitted for OpenGoat review |
-| [`6acdd19662e1`](OG/Sfa8b84ff25813d53d4e9ff76006f222f.lean) | Submitted for OpenGoat review |
+| [`96e8461a78af`](OG/S8452743f809046816d828b92e3b9d2a0.lean) | Proof accepted by OpenGoat |
+| [`6acdd19662e1`](OG/Sfa8b84ff25813d53d4e9ff76006f222f.lean) | Proof accepted by OpenGoat |
 | [`d66c7148b683`](OG/Sb7dc6b367499a19f1803f2e9964c94ef.lean) | Proof accepted by OpenGoat |
-| [`ef93fded7295`](OG/S7e8ee9f1a96b49906ab84f9cb0e3507b.lean) | Submitted for OpenGoat review |
-| [`ba3f60942795`](OG/S84014ced4930db1d225bd03e90d9bd53.lean) | Submitted for OpenGoat review |
+| [`ef93fded7295`](OG/S7e8ee9f1a96b49906ab84f9cb0e3507b.lean) | Proof accepted by OpenGoat |
+| [`ba3f60942795`](OG/S84014ced4930db1d225bd03e90d9bd53.lean) | Proof accepted by OpenGoat |
 | [`3f4526424483`](OG/S86d0ae32cde85a44eedd48abeef0fac5.lean) | Submitted for OpenGoat review |
 | [`10c9286e8d4f`](OG/S327d82d6492d511761144ae673926fae.lean) | Submitted for OpenGoat review |
 | [`d2d6cc62956c`](OG/Sab6bbaacb3519043b8eb3ce0af6be536.lean) | Proof accepted by OpenGoat |
-| [`f99f025d1a4e`](OG/S1b80216559943d289078cf047f640d30.lean) | Submitted for OpenGoat review |
+| [`f99f025d1a4e`](OG/S1b80216559943d289078cf047f640d30.lean) | Proof accepted by OpenGoat |
 | [`494ae142656e`](OG/Se62fa2d6a0000fa1d86ec34eb6700500.lean) | Proof accepted by OpenGoat |
 | [`db9a313005e4`](OG/S5f44b9c2e66e3476c6ab8e955caa9916.lean) | Submitted for OpenGoat review |
-| [`4f066a8bb575`](OG/S73322a2764d5761321bdf1976bee42c5.lean) | Submitted for OpenGoat review |
+| [`4f066a8bb575`](OG/S73322a2764d5761321bdf1976bee42c5.lean) | Proof accepted by OpenGoat |
 | [`e76f8ce04bba`](OG/Scc46e3917c0513fbf5a8125ec654eb47.lean) | Proof accepted by OpenGoat |
 | [`81f71bf64877`](OG/S1865240299f8b8cbea4887894e1c2c0f.lean) | Proof accepted by OpenGoat |
 | [`6b9466c85850`](OG/S70deefcaac6928977d0eb97caaa469e7.lean) | Submitted for OpenGoat review |
@@ -125,16 +126,19 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`b76fbd8a4b3e`](OG/S5cfbdff1c2d142a96ca5355c4deb1909.lean) | Submitted for OpenGoat review |
 | [`e76e74d31c46`](OG/Sbc20b031ee04353ac80b516030be2c8e.lean) | Submitted for OpenGoat review |
 | [`48900766b9ac`](OG/S8b4386f2a32391fdbc15bd07c2dfda7a.lean) | Submitted for OpenGoat review |
-| [`069672ed4068`](OG/S5a405522eb08b32e7648f449c67ec521.lean) | Submitted for OpenGoat review |
+| [`069672ed4068`](OG/S5a405522eb08b32e7648f449c67ec521.lean) | Proof accepted by OpenGoat |
 | [`8a0024a6a5f4`](OG/S6722e78671acd7b7ff3f5d4cdf33129f.lean) | Submitted for OpenGoat review |
 | [`d8837f0e952c`](OG/S0529a97f5ab1095531eeb684ba7dcf12.lean) | Submitted for OpenGoat review |
-| [`80d01eaf8967`](OG/S2e2b9b2270bb396e2b4a8e78867a130b.lean) | Submitted for OpenGoat review |
+| [`80d01eaf8967`](OG/S2e2b9b2270bb396e2b4a8e78867a130b.lean) | Proof accepted by OpenGoat |
 | [`d7b8d748d0e8`](OG/Sa98a7c58be3954627d6287a06d3e717d.lean) | Submitted for OpenGoat review |
 | [`f2b755ca0005`](OG/S7c195237f9e117c68656f57dbe0ae17f.lean) | Submitted for OpenGoat review |
 | [`d6cc4753565a`](OG/S18b1adff18bba9f1e9f98a192398591c.lean) | Submitted for OpenGoat review |
 | [`114b8a693871`](OG/S1fa843d0d1c64b472956d94467ded2eb.lean) | Submitted for OpenGoat review |
 | [`2a76f6767883`](OG/S083f7f89facdc9208d079b71c92576cd.lean) | Submitted for OpenGoat review |
 | [`6b0d4832eec6`](OG/S44fd0f89dc1530817670a6059f4b648b.lean) | Submitted for OpenGoat review |
+| [`3f844f46255c`](OG/S479f5647de0eb064159169b021c67a1b.lean) | Submitted for OpenGoat review |
+| [`b8d8d9e5ddb2`](OG/S98b0d3eec173c7eabfa8831dee6afb80.lean) | Submitted for OpenGoat review |
+| [`7d61bf8f0e77`](OG/S736acf68d9b507548f2ff8861d15aa86.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -578,3 +582,11 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`114b8a693871`](OG/S1fa843d0d1c64b472956d94467ded2eb.lean) | Refutation | Refute the guarded layout 203 subcase with two nonzero coordinates |
 | [`2a76f6767883`](OG/S083f7f89facdc9208d079b71c92576cd.lean) | Refutation | Refute the guarded layout 203 subcase with nonzero first coordinate only |
 | [`6b0d4832eec6`](OG/S44fd0f89dc1530817670a6059f4b648b.lean) | Refutation | Refute the guarded layout 203 subcase with two zero coordinates |
+| [`7d61bf8f0e77`](OG/S736acf68d9b507548f2ff8861d15aa86.lean) | Refutation | Refute the guarded layout 203 subcase with nonzero second coordinate only |
+
+### Opposite-order readers in layout 14
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`3f844f46255c`](OG/S479f5647de0eb064159169b021c67a1b.lean) | Proof | Exclude opposite-order readers by projecting six suffixes through the blank switch |
+| [`b8d8d9e5ddb2`](OG/S98b0d3eec173c7eabfa8831dee6afb80.lean) | Proof | Prove the reverse blank case by transposition for arbitrary finite reader dimensions |
