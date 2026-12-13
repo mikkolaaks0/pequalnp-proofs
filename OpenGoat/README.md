@@ -2,7 +2,7 @@
 
 13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **162 checked answers** to individual OpenGoat tasks and **three conditional reductions**. 157 files prove the stated proposition and 5 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The P versus NP question remains open.
+This batch contains **166 checked answers** to individual OpenGoat tasks and **three conditional reductions**. 161 files prove the stated proposition and 5 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The P versus NP question remains open.
 
 ## Where to start
 
@@ -19,6 +19,7 @@ This batch contains **162 checked answers** to individual OpenGoat tasks and **t
 - **Exact-one span programs.** [The construction](OG/Sbc9bdb9f7f8f4d45ddfe3dc772d04ee1.lean) uses 3n − 2 rows over the binary field for every n ≥ 2. [The pivot equations](OG/S40fd6d1bb56fcc4a59ea7cbdbdabc7bc.lean) explain why two true inputs cannot both survive.
 - **Cancellation on a ring.** [Two oriented matchings suffice](OG/S834d13f3aa7cdaff64b5119d32165416.lean) to isolate the zero word in the specified model. [A single one is impossible](OG/S76b95849b2b922e36b8b3ad2ae65585d.lean).
 - **Affine determinants.** [The size obstruction](OG/Sa89b820ab592ceaf8600b5cc4ccf7453.lean) rules out an affine determinant of size at most n for the n × n permanent when n ≥ 3 in characteristic zero. It leaves larger representations open.
+- **MAX-CUT progress.** [Surviving endpoints](OG/S3b8a13375cc085fc3a1815c83a00e73c.lean) are unassigned, and [each strict step](OG/Sbb6841d750f91601af1b90e40f1dca62.lean) loses at least one endpoint. [Induction](OG/S5593dc0dfece6bbe4eaa29fdb0158275.lean) bounds the number of active steps by the number of endpoints present at the start.
 - **MAX-CUT.** [One counterexample](OG/S049f2008f7620524d3a3b83ec4680be7.lean) exploits the scope of the nonnegative weight premise. The [stopping theorem](OG/See934e60040a35dc28d1b24a5f2f3349.lean) includes a proof of the corrected gain criterion under that premise.
 - **Packing.** [The 43-cell transfer](OG/S034ab0d9ea30e696f0a01d8390f5cf00.lean) and [its 42-block instance](OG/Sb7101626e0b9c3918badaaea24707cb4.lean) assume a packing exclusion. Neither establishes the exclusion itself.
 
@@ -34,11 +35,11 @@ The files are standalone Lean sources checked individually in the pinned judge i
 | [`e25a30a4d6f7`](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) | Proof accepted by OpenGoat |
 | [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Proof accepted by OpenGoat |
 | [`d1867b5015cb`](OG/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Counterexample accepted by OpenGoat |
-| [`0dd5fe486be4`](OG/Seff0d88b953b91570d26ba050b106a6f.lean) | Submitted for OpenGoat review |
+| [`0dd5fe486be4`](OG/Seff0d88b953b91570d26ba050b106a6f.lean) | Proof accepted by OpenGoat |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
-| Remaining 155 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
+| Remaining 159 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
 
@@ -291,4 +292,8 @@ Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Ru
 | [`00c57ea87c72`](OG/S2dbeb0a21328d73c71f4e2046cb0fde1.lean) | Proof | Bound the search for a positive vertex count including the empty suffix |
 | [`0f8831e68819`](OG/Sbb6841d750f91601af1b90e40f1dca62.lean) | Proof | Extract an assigned endpoint lost in a strict MAX-CUT residual step |
 | [`ffa430a6e717`](OG/Sd1c10420451c5627cf8f17ec82070752.lean) | Proof | Bound excess acceptance by charging exceptional tapes and individual seed errors |
+| [`72c595b2c15a`](OG/S3b8a13375cc085fc3a1815c83a00e73c.lean) | Proof | Keep only unassigned endpoints in the residual MAX-CUT graph |
+| [`b2c9fedcbe14`](OG/S68ceec88a6f00f4776599a5c02e3e18e.lean) | Proof | Bound the row and marker budgets of a unary-prefixed edge word |
+| [`4dd4b36f88c8`](OG/S49a3f5369c6bf6282555ef959725d1b9.lean) | Proof | Prove unique parsing of a unary budget followed by an arbitrary suffix |
+| [`c5f9cd9ab3e0`](OG/S5593dc0dfece6bbe4eaa29fdb0158275.lean) | Proof | Bound every active MAX-CUT orbit by its remaining endpoint budget |
 
