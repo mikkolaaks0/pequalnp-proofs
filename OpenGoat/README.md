@@ -2,9 +2,11 @@
 
 13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **166 checked answers** to individual OpenGoat tasks and **three conditional reductions**. 161 files prove the stated proposition and 5 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The P versus NP question remains open.
+This batch contains **168 checked answers** to individual OpenGoat tasks and **three conditional reductions**. 161 files prove the stated proposition and 7 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The P versus NP question remains open.
 
 ## Where to start
+
+- **A first error at length seven.** In [the two-reader instance](OG/Sc3ce04ccc2e4c69cb8fc0658e6933fac.lean), every clean word survives and every legal dirty word of length at most six has score zero. Delete blue, delete a blank, delete blue, then retain blue followed by three retained reds. This legal word scores −48. The [same construction with the stronger flank conditions](OG/Sbd4a77545c273b6f09e0f47d67f92f8e.lean) verifies that both shorter-prefix and shorter-suffix tests hold. These two answers share one counterexample.
 
 - **A sharp geometric bound.** [The proof for the affine plane of order five](OG/Seff0d88b953b91570d26ba050b106a6f.lean) applies to every row set. It uses no assumptions about an existing cover. Let k be the number of chosen points. Counting incidences and ordered pairs gives line counts with sum 6k and sum of squares k(k+5). Integer bounds leave only k = 7 and k = 8, handled by counting points on lines with odd occupancy. Rows 0, 1, 5, 6, 13 and 23 admit columns 2, 4, 7, 8, 12, 19, 23, 24 and 28, attaining 6 × 9 = 54. This settles the rectangle area bound. The existence of a full cover remains a separate question.
 
@@ -36,6 +38,8 @@ The files are standalone Lean sources checked individually in the pinned judge i
 | [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Proof accepted by OpenGoat |
 | [`d1867b5015cb`](OG/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Counterexample accepted by OpenGoat |
 | [`0dd5fe486be4`](OG/Seff0d88b953b91570d26ba050b106a6f.lean) | Proof accepted by OpenGoat |
+| [`09e76af7cedd`](OG/Sbd4a77545c273b6f09e0f47d67f92f8e.lean) | Counterexample accepted by OpenGoat |
+| [`06ad6a810e14`](OG/Sc3ce04ccc2e4c69cb8fc0658e6933fac.lean) | Counterexample accepted by OpenGoat |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -296,4 +300,11 @@ Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Ru
 | [`b2c9fedcbe14`](OG/S68ceec88a6f00f4776599a5c02e3e18e.lean) | Proof | Bound the row and marker budgets of a unary-prefixed edge word |
 | [`4dd4b36f88c8`](OG/S49a3f5369c6bf6282555ef959725d1b9.lean) | Proof | Prove unique parsing of a unary budget followed by an arbitrary suffix |
 | [`c5f9cd9ab3e0`](OG/S5593dc0dfece6bbe4eaa29fdb0158275.lean) | Proof | Bound every active MAX-CUT orbit by its remaining endpoint budget |
+
+### Paired integer scans and the first error at length seven
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`09e76af7cedd`](OG/Sbd4a77545c273b6f09e0f47d67f92f8e.lean) | Refutation | Exhibit a length-seven separation for coupled integer readers |
+| [`06ad6a810e14`](OG/Sc3ce04ccc2e4c69cb8fc0658e6933fac.lean) | Refutation | Resolve the two-reader length-seven question by an explicit integral witness |
 
