@@ -2,9 +2,11 @@
 
 13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **155 checked answers** to individual OpenGoat tasks and **three conditional reductions**. 150 files prove the stated proposition and 5 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The P versus NP question remains open.
+This batch contains **162 checked answers** to individual OpenGoat tasks and **three conditional reductions**. 157 files prove the stated proposition and 5 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The P versus NP question remains open.
 
 ## Where to start
+
+- **A sharp geometric bound.** [The proof for the affine plane of order five](OG/Seff0d88b953b91570d26ba050b106a6f.lean) applies to every row set. It uses no assumptions about an existing cover. Let k be the number of chosen points. Counting incidences and ordered pairs gives line counts with sum 6k and sum of squares k(k+5). Integer bounds leave only k = 7 and k = 8, handled by counting points on lines with odd occupancy. Rows 0, 1, 5, 6, 13 and 23 admit columns 2, 4, 7, 8, 12, 19, 23, 24 and 28, attaining 6 × 9 = 54. This settles the rectangle area bound. The existence of a full cover remains a separate question.
 
 - **Arbitrary lengths.** Restricting the shared-score requirement to words with at most two letters already gives an obstruction for ac/ac/ac with [forward](OG/S1ca33ea50a5358238bdd0e6a16ada5b3.lean) or [reverse](OG/S4a70d3f75e7233edfdc98599ca7efd47.lean) scans and for ac/ac/ad with a [reverse scan](OG/S2f42bdf7ba93b043af0b2adfb813c728.lean).
 
@@ -31,11 +33,12 @@ The files are standalone Lean sources checked individually in the pinned judge i
 | [`4f6218a56da3`](OG/S7e81e9cd283cf8552b4895bfe782906d.lean) | Proof accepted by OpenGoat |
 | [`e25a30a4d6f7`](OG/Sa70f2a84ff5d9a3165de848a9d462906.lean) | Proof accepted by OpenGoat |
 | [`d14b50858d3e`](OG/S22e19a1383e89d76147357836cea5a02.lean) | Proof accepted by OpenGoat |
-| [`d1867b5015cb`](OG/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Submitted for OpenGoat review |
+| [`d1867b5015cb`](OG/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Counterexample accepted by OpenGoat |
+| [`0dd5fe486be4`](OG/Seff0d88b953b91570d26ba050b106a6f.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
-| [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Reduction submitted for OpenGoat review. |
-| Remaining 149 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
+| [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
+| Remaining 155 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
 
@@ -271,4 +274,21 @@ Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Ru
 | [`98e19c0b938a`](OG/S4a70d3f75e7233edfdc98599ca7efd47.lean) | Proof | Exclude a shared score for the reverse ac/ac/ac reader at arbitrary lengths |
 | [`452f96db28c7`](OG/S2f42bdf7ba93b043af0b2adfb813c728.lean) | Proof | Exclude a shared score for the reverse ac/ac/ad reader at arbitrary lengths |
 | [`d1867b5015cb`](OG/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Refutation | Refute the layout 74 exclusion with explicit three-dimensional integer matrices |
+
+### Affine plane geometry
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`0dd5fe486be4`](OG/Seff0d88b953b91570d26ba050b106a6f.lean) | Proof | Prove the sharp area bound 54 for every row set of the affine plane of order five |
+
+### Graph encoding, circuit restrictions and verifier bounds
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`777964c3e7bd`](OG/Sd43bc2199239350bff17b863ea6922e8.lean) | Proof | Transfer a separator lower bound through a restriction with a shared constant |
+| [`fc632831ee41`](OG/S0531d62547b8c2e25509d777245a051a.lean) | Proof | Reserve wire zero and prove that the shifted input indices stay disjoint |
+| [`24f41258f81e`](OG/S140bcda4b6bea17051ec2921f86f1f4a.lean) | Proof | Bound vertex search and square storage by the triangular edge-word length |
+| [`00c57ea87c72`](OG/S2dbeb0a21328d73c71f4e2046cb0fde1.lean) | Proof | Bound the search for a positive vertex count including the empty suffix |
+| [`0f8831e68819`](OG/Sbb6841d750f91601af1b90e40f1dca62.lean) | Proof | Extract an assigned endpoint lost in a strict MAX-CUT residual step |
+| [`ffa430a6e717`](OG/Sd1c10420451c5627cf8f17ec82070752.lean) | Proof | Bound excess acceptance by charging exceptional tapes and individual seed errors |
 
