@@ -2,9 +2,13 @@
 
 13 December 2026 · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **168 checked answers** to individual OpenGoat tasks and **three conditional reductions**. 161 files prove the stated proposition and 7 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The P versus NP question remains open.
+This batch contains **169 checked answers** to individual OpenGoat tasks and **four conditional reductions**. 162 files prove the stated proposition and 7 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The P versus NP question remains open.
 
 ## Where to start
+
+- **A larger constant subcube.** For the cubic table with total −64, [the proof](OG/S9fbcf8f1e2fc09b1840449ae4234a493.lean) discards at most 52 coordinates. The task allowed 74. On every subset of the remaining coordinates, the partial sum is 1.
+
+- **A seven-vertex obstruction.** [The conditional Lean proof](OG/Split/S0b18da183ec4b606fb3f15f7ffb7d04d.lean) chooses a centre and orders its six incident edges. Three cases remain according to how many of those edges have a distinguished residue modulo 9. [A separate Python check](Computations/49f366e362c4.py) finds 530 distributions satisfying the global sums. Of these, 54 admit each row separately, but none admit mutually consistent rows. Run it with Python 3.11 or later. This computation is independent evidence and is not included in the Lean proof count.
 
 - **A first error at length seven.** In [the two-reader instance](OG/Sc3ce04ccc2e4c69cb8fc0658e6933fac.lean), every clean word survives and every legal dirty word of length at most six has score zero. Delete blue, delete a blank, delete blue, then retain blue followed by three retained reds. This legal word scores −48. The [same construction with the stronger flank conditions](OG/Sbd4a77545c273b6f09e0f47d67f92f8e.lean) verifies that both shorter-prefix and shorter-suffix tests hold. These two answers share one counterexample.
 
@@ -40,9 +44,11 @@ The files are standalone Lean sources checked individually in the pinned judge i
 | [`0dd5fe486be4`](OG/Seff0d88b953b91570d26ba050b106a6f.lean) | Proof accepted by OpenGoat |
 | [`09e76af7cedd`](OG/Sbd4a77545c273b6f09e0f47d67f92f8e.lean) | Counterexample accepted by OpenGoat |
 | [`06ad6a810e14`](OG/Sc3ce04ccc2e4c69cb8fc0658e6933fac.lean) | Counterexample accepted by OpenGoat |
+| [`670f24ddc668`](OG/S9fbcf8f1e2fc09b1840449ae4234a493.lean) | Proof accepted by OpenGoat |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
+| [49f366e362c4](OG/Split/S0b18da183ec4b606fb3f15f7ffb7d04d.lean) | Conditional reduction checked locally in Lean. |
 | Remaining 159 answers | Local Lean check and GitHub publication. No OpenGoat hand-in claimed. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
@@ -307,4 +313,10 @@ Use the Mathlib environment of the OpenGoat P vs NP judge image pinned below. Ru
 | --- | --- | --- |
 | [`09e76af7cedd`](OG/Sbd4a77545c273b6f09e0f47d67f92f8e.lean) | Refutation | Exhibit a length-seven separation for coupled integer readers |
 | [`06ad6a810e14`](OG/Sc3ce04ccc2e4c69cb8fc0658e6933fac.lean) | Refutation | Resolve the two-reader length-seven question by an explicit integral witness |
+
+### Cubic tables and degree bounds
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`670f24ddc668`](OG/S9fbcf8f1e2fc09b1840449ae4234a493.lean) | Proof | Strengthen the cubic flat-subcube bound from 74 discarded coordinates to 52 |
 
