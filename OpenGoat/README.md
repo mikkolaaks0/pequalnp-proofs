@@ -2,10 +2,13 @@
 
 13–14 December 2026 UTC · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **594 checked answers** to individual OpenGoat tasks and **eight conditional reductions**. 425 files prove the stated proposition and 169 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The seventh separates 43 marked edge pairs into four groups. The eighth reduces a weight inequality on six-row supports to four lists covering 571 cases. The P versus NP question remains open.
+This batch contains **604 checked answers** to individual OpenGoat tasks and **eight conditional reductions**. 434 files prove the stated proposition and 170 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The seventh separates 43 marked edge pairs into four groups. The eighth reduces a weight inequality on six-row supports to four lists covering 571 cases. The P versus NP question remains open.
 
 ## Where to start
 
+- [One free column](OG/Sef0825fd3795f14ee5b5165ae496bdd4.lean). The proof gives the entire column away. The area bound of 667 forces twelve more tiles to have shape 6 × 9. The other 29 columns would need 116 occurrences between them, while the tiles allow only 108.
+- [Two intersecting pairs in a parallel class](OG/Sb5680e581135fa9c3c47b63787918bb8.lean). Projector trace estimates on the row and column sides force a total price that no twelve tiles can pay.
+- [Opposite readers in layout 161](OG/S453558b9cb35aed66abcbb20124d087d.lean). The argument excludes every fitted pair of widths two and four on words of length at most three. It also covers blank transitions that do not change under deletion.
 - [Six-row certificates](Certificates/AG3133) include explicit rational weights for every qualifying support. Lean verifies the reduction to four lists. The Python verifier checks 206,077,897 rectangle inequalities with integer arithmetic. The four groups of weight statements still need Lean proofs.
 - **Reverse scans of arbitrary right width.** [The rank-one obstruction](OG/S924f59fd7d58746d35bc237baaf1f8d1.lean) applies to a left reader of width two. With three colours and rank bounds at most one on both sides, the two readers cannot pass all word tests with at most one blank. The proof covers every allowed cut. It uses no upper bound on the number of right states.
 - **Two kinds of short tests.** [An opposite-scan example](OG/Scd05147956d944d0c2fdd220e3e3aec3.lean) passes every pair and all triples with at least two kept letters. [A different construction](OG/Sbc9f3d868faeff8759fa257724080ee6.lean) handles all pairs and triples with at most one kept letter. Each allows at most one blank. The witnesses depend on the test family. Combining the tests would require a single witness for both.
@@ -504,34 +507,44 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`89f2104334ae`](OG/Sfa4ddc8ca6a3a74ba8722df27a049acd.lean) | Proof accepted by OpenGoat |
 | [`a8dae4d72bec`](OG/S4fdbc7475b0d90d47e239875357e1985.lean) | Counterexample accepted by OpenGoat |
 | [`5e3a50fbe515`](OG/Sa0f8c5db5fd48da74dfff516bfcf164f.lean) | Counterexample accepted by OpenGoat |
-| [`a3a080329b5f`](OG/Sdeabea65c3f3b196a306a063756d9566.lean) | Submitted for OpenGoat review |
+| [`a3a080329b5f`](OG/Sdeabea65c3f3b196a306a063756d9566.lean) | Proof accepted by OpenGoat |
 | [`bd13cb8eb7b7`](OG/S95962ade33823532b8a210507e32152f.lean) | Proof accepted by OpenGoat |
 | [`52f93172baf2`](OG/S451dfcc8b0f0815fd38a158942bd6f59.lean) | Counterexample accepted by OpenGoat |
 | [`d2c2db849217`](OG/S4f31d2080df18f9e321f3e5cd455af01.lean) | Proof accepted by OpenGoat |
 | [`0ea2b77a297e`](OG/S30094fde441be8e3b3fd2fabe4c937eb.lean) | Proof accepted by OpenGoat |
 | [`3a4de5687025`](OG/Sd1c5bb6e0bf3b2bed3fc015e7da6b35f.lean) | Proof accepted by OpenGoat |
-| [`93a83481ef4f`](OG/Sc67d08ab47794b76c346ca17a918bd59.lean) | Submitted for OpenGoat review |
-| [`81640694bde2`](OG/S2879618b5aac729aa69786eb724ad42a.lean) | Submitted for OpenGoat review |
-| [`563e41d7102c`](OG/Sb56f4911cc6466e10d4a5f7330b46ae7.lean) | Submitted for OpenGoat review |
-| [`0e3ab2a1c3f4`](OG/S44e77235593031a01ec49fa31d817b98.lean) | Submitted for OpenGoat review |
-| [`8650e2db1365`](OG/Sff267a2d4042eaf578bee831a9e4c453.lean) | Submitted for OpenGoat review |
+| [`93a83481ef4f`](OG/Sc67d08ab47794b76c346ca17a918bd59.lean) | Proof accepted by OpenGoat |
+| [`81640694bde2`](OG/S2879618b5aac729aa69786eb724ad42a.lean) | Proof accepted by OpenGoat |
+| [`563e41d7102c`](OG/Sb56f4911cc6466e10d4a5f7330b46ae7.lean) | Proof accepted by OpenGoat |
+| [`0e3ab2a1c3f4`](OG/S44e77235593031a01ec49fa31d817b98.lean) | Proof accepted by OpenGoat |
+| [`8650e2db1365`](OG/Sff267a2d4042eaf578bee831a9e4c453.lean) | Proof accepted by OpenGoat |
 | [`6c12ab047452`](OG/Se9dfee8f0d5b7ae3f326148dd5f9bc20.lean) | Counterexample accepted by OpenGoat |
 | [`a4bab96233d2`](OG/S0bda5244292784ea31f587028b360999.lean) | Counterexample accepted by OpenGoat |
-| [`f98404fa549e`](OG/Scb1d66d5e019951ed6d4f3aeb3841cad.lean) | Submitted for OpenGoat review |
-| [`06140af5cdc3`](OG/S10de157ca4a1979cfd57cfee7b7b64f7.lean) | Submitted for OpenGoat review |
-| [`0e1a54632f6d`](OG/Sc81f09e4f3e365496ffde19f124dbf41.lean) | Submitted for OpenGoat review |
-| [`dafa555ded23`](OG/S4f86b455f07267e795d3f83453619f22.lean) | Submitted for OpenGoat review |
+| [`f98404fa549e`](OG/Scb1d66d5e019951ed6d4f3aeb3841cad.lean) | Counterexample accepted by OpenGoat |
+| [`06140af5cdc3`](OG/S10de157ca4a1979cfd57cfee7b7b64f7.lean) | Proof accepted by OpenGoat |
+| [`0e1a54632f6d`](OG/Sc81f09e4f3e365496ffde19f124dbf41.lean) | Proof accepted by OpenGoat |
+| [`dafa555ded23`](OG/S4f86b455f07267e795d3f83453619f22.lean) | Counterexample accepted by OpenGoat |
 | [`48c6a082e893`](OG/Sdd8d90b7ba986fe48ff2b9022d1e10d7.lean) | Submitted for OpenGoat review |
-| [`941c4a14dce3`](OG/S6cd6420fc9e164039ba46cf526760846.lean) | Submitted for OpenGoat review |
-| [`ce5793667746`](OG/S152cc80c9b0ffd11c95329fb0bd2c7d0.lean) | Submitted for OpenGoat review |
+| [`941c4a14dce3`](OG/S6cd6420fc9e164039ba46cf526760846.lean) | Proof accepted by OpenGoat |
+| [`ce5793667746`](OG/S152cc80c9b0ffd11c95329fb0bd2c7d0.lean) | Proof accepted by OpenGoat |
 | [`4e3769f24408`](OG/S72fd7b0e24b93bad19b9866c5d40c1c4.lean) | Submitted for OpenGoat review |
-| [`12697a8eef61`](OG/Sac51c5d94cabd24e13faa3605497b8d3.lean) | Submitted for OpenGoat review |
-| [`df579898a883`](OG/S9e66e95a53a4f236e5a758011e9cef9c.lean) | Submitted for OpenGoat review |
+| [`12697a8eef61`](OG/Sac51c5d94cabd24e13faa3605497b8d3.lean) | Proof accepted by OpenGoat |
+| [`df579898a883`](OG/S9e66e95a53a4f236e5a758011e9cef9c.lean) | Proof accepted by OpenGoat |
 | [`c79d9deb18fc`](OG/Sbe427cf641893f23608c01a38bb2ffd1.lean) | Submitted for OpenGoat review |
-| [`8492851047bc`](OG/Sa90a72cc4bc857b7cd423e3b5d651f71.lean) | Submitted for OpenGoat review |
-| [`7689a0cd71c9`](OG/Sfb33348226494d3ca975592837e6ded3.lean) | Submitted for OpenGoat review |
-| [`bf853a8e60a2`](OG/Sbc6db70dbccafc5209f5c9e2e6733988.lean) | Submitted for OpenGoat review |
-| [`fd6159cdb4a7`](OG/S862528e39c794ed9127059122a4dd0cf.lean) | Submitted for OpenGoat review |
+| [`8492851047bc`](OG/Sa90a72cc4bc857b7cd423e3b5d651f71.lean) | Proof accepted by OpenGoat |
+| [`7689a0cd71c9`](OG/Sfb33348226494d3ca975592837e6ded3.lean) | Proof accepted by OpenGoat |
+| [`bf853a8e60a2`](OG/Sbc6db70dbccafc5209f5c9e2e6733988.lean) | Proof accepted by OpenGoat |
+| [`fd6159cdb4a7`](OG/S862528e39c794ed9127059122a4dd0cf.lean) | Proof accepted by OpenGoat |
+| [`607d29b678c0`](OG/S5669cd6dbaae16fe808a3bcec5b0f53d.lean) | Submitted for OpenGoat review |
+| [`3f53c085f44b`](OG/Sef0825fd3795f14ee5b5165ae496bdd4.lean) | Submitted for OpenGoat review |
+| [`a5ab53ac883c`](OG/Sffa8fb02a658db3fe13a82fa18f1c781.lean) | Submitted for OpenGoat review |
+| [`5df784608b1a`](OG/S96b8718b9beca3d7c154d4af7a783423.lean) | Submitted for OpenGoat review |
+| [`47e5ac6c7bc5`](OG/S72cf74c965e510a698c48782a102f6dc.lean) | Submitted for OpenGoat review |
+| [`6def4dc9f3a2`](OG/S453558b9cb35aed66abcbb20124d087d.lean) | Submitted for OpenGoat review |
+| [`6501e764e5ef`](OG/Sb5680e581135fa9c3c47b63787918bb8.lean) | Submitted for OpenGoat review |
+| [`e790bffa694e`](OG/S1f715dafa0ad8a36767173647b32e898.lean) | Submitted for OpenGoat review |
+| [`ae6f5d4a6254`](OG/S33e0715466faa8da939bee15ba505ef4.lean) | Submitted for OpenGoat review |
+| [`d1c12457a290`](OG/Sd5ffb1e3edb50fdbd440a20c00217872.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -972,6 +985,7 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`5ebff121d4cd`](OG/Sacc7dd2f8cbeeb861fc26d535f63a9ef.lean) | Proof | Exclude forward width-two by width-three layout 172 by stabilizing the flag actions |
 | [`99de8550723f`](OG/Se5eb486912407ae49ca6b523c3689dc5.lean) | Proof | Exclude forward width-two by width-three layout 195 by stabilizing the flag actions |
 | [`ee61e2c9915c`](OG/Sd94d1e4b9c09f868e894d53285cce4af.lean) | Proof | Exclude forward width-two by width-three layout 160 by stabilizing the flag actions |
+| [`6def4dc9f3a2`](OG/S453558b9cb35aed66abcbb20124d087d.lean) | Proof | Exclude all opposite width-two and width-four readers of layout 161 through three letters |
 
 ### Bilinear scores in dimensions two and four
 
@@ -1351,3 +1365,12 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`7689a0cd71c9`](OG/Sfb33348226494d3ca975592837e6ded3.lean) | Proof | Discharge the no-fit branch in layout 112 by extracting its left transitions |
 | [`bf853a8e60a2`](OG/Sbc6db70dbccafc5209f5c9e2e6733988.lean) | Proof | Discharge the no-fit branch in layout 9 by extracting its left transitions |
 | [`fd6159cdb4a7`](OG/S862528e39c794ed9127059122a4dd0cf.lean) | Proof | Discharge the no-fit branch in layout 45 by extracting its left transitions |
+| [`607d29b678c0`](OG/S5669cd6dbaae16fe808a3bcec5b0f53d.lean) | Refutation | Refute the full layout 89 mixed-triple exclusion with the nonzero-start witness |
+| [`3f53c085f44b`](OG/Sef0825fd3795f14ee5b5165ae496bdd4.lean) | Proof | Exclude a twelve-rectangle cover after granting a whole column by the 667 area and incidence bounds |
+| [`a5ab53ac883c`](OG/Sffa8fb02a658db3fe13a82fa18f1c781.lean) | Proof | Exclude opposite mixed triples in layout 37 by the shared right update |
+| [`5df784608b1a`](OG/S96b8718b9beca3d7c154d4af7a783423.lean) | Proof | Exclude opposite mixed triples in layout 32 by the shared right update |
+| [`47e5ac6c7bc5`](OG/S72cf74c965e510a698c48782a102f6dc.lean) | Proof | Exclude forward widths 2 and 4 in layout 138 with the two surviving colour directions |
+| [`6501e764e5ef`](OG/Sb5680e581135fa9c3c47b63787918bb8.lean) | Proof | Exclude two intersecting parallel pairs by dual trace estimates and integer tile prices |
+| [`e790bffa694e`](OG/S1f715dafa0ad8a36767173647b32e898.lean) | Proof | Rule out mixed triples in layout 83 by the common output line and row alignment |
+| [`ae6f5d4a6254`](OG/S33e0715466faa8da939bee15ba505ef4.lean) | Proof | Exclude a forward blank-middle layout using the two shared colour updates |
+| [`d1c12457a290`](OG/Sd5ffb1e3edb50fdbd440a20c00217872.lean) | Proof | Exclude the equal blank-start case of reverse layout 37 from six pair tests |
