@@ -6,10 +6,10 @@ This extends the seven-rectangle question [83142a310656](SevenOvals.py) in the o
 | ---: | ---: | --- |
 | 7 | 11 | Exact, see [SevenOvals.py](SevenOvals.py) |
 | 8 | 19 | Exact, with all minimizers classified below |
-| 9 | 27 to 32 | Lower bound and a construction |
-| 10 | 33 | Lower bound |
-| 11 | 39 | Lower bound |
-| 12 | 45 | Lower bound |
+| 9 | 28 to 32 | Lower bound and a construction |
+| 10 | 34 | Lower bound |
+| 11 | 40 | Lower bound |
+| 12 | 46 | Lower bound |
 | $n \ge 13$ | $48n-575$ | Lower bound |
 
 Run `python -I -B ManyOvals.py` in this directory with [ManyOvals.py](ManyOvals.py) and [SevenOvals.py](SevenOvals.py) together. Both use only the standard library. The program recreates the list of rectangles, verifies the symmetries and checks all finite searches below. It prints an explicit minimizer as eight pairs of integer masks.
@@ -42,20 +42,22 @@ $$
 
 For a family of $k$ rectangles, remove a label of maximum weighted degree. The removed degree is at least $2W/k$, since the degrees sum to $2W$. Hence if the original weight is at most $t$, the remaining weight is at most $\lfloor t(k-2)/k\rfloor$. This holds also for negative weights.
 
-At each size from 8 through 12 we only need the cases with $W\le-3$. Starting with that threshold at 12 and recursing gives the same threshold at every size down to 6. The complete prefix bounds for sizes 2 through 12 are
+At each size from 8 through 12 we only need the cases with $W\le-2$. Starting with that threshold at 12 and recursing gives the same threshold at every size down to 4. The complete prefix bounds for sizes 2 through 12 are
 
 ```text
--1  -1  -2  -2  -3  -3  -3  -3  -3  -3  -3
+-1  -1  -2  -2  -2  -2  -2  -2  -2  -2  -2
 ```
 
-Reverse the deletion order. The first rectangle may be fixed by transitivity. For the second we take one representative under the 12 affine maps fixing the first rectangle. Every subsequent extension is retained if its total weight meets the bound and the newly added label has maximum degree, with ties allowed. Sorting and deduplicating multisets is valid because the next tests depend only on the current multiset. The search therefore includes an affine image of every possible low-weight family, even with repeated rectangles.
+Reverse the deletion order. The first rectangle may be fixed by transitivity. For the second we take one representative under the 12 affine maps fixing the first rectangle. For the third we use one representative under the subgroup fixing the first two rectangles individually. Every subsequent extension is retained if its total weight meets the bound and the newly added label has maximum degree, with ties allowed. Sorting and deduplicating multisets is valid because the next tests depend only on the current multiset. The search therefore includes an affine image of every possible low-weight family, even with repeated rectangles.
+
+To limit memory, the search divides the 309,195 surviving size-five multisets into batches of at most 25,000. Rediscovering the same larger multiset in two batches cannot change a minimum or the orbit membership test.
 
 The program stores each possible extension in a separate eight-bit digit. A weight lies between $-2$ and $6$, so after adding two each entry is between 0 and 8. At most eleven entries are summed. Adding a threshold adjustment of at most 128 cannot carry out of a byte. When subtracting one summand there is no borrow. The high bit of each adjusted digit tests its threshold exactly.
 
 ## What survives
 
 * At size eight, a loss of at most 19 requires $W\le -4$. The script evaluates the exact cell loss on every retained multiset with that weight bound. The minimum is 19.
-* At sizes nine and ten, every retained low-weight family has loss at least 33 and 53 respectively. At sizes eleven and twelve no low-weight family survives. In all other cases $W\ge -2$, so $L\ge 6n-27$ for sizes nine through twelve.
+* Among the retained low-weight families, the smallest losses at sizes nine, ten and eleven are 33, 53 and 111 respectively. At size twelve no low-weight family survives. In all other cases $W\ge -1$, so $L\ge 6n-26$ for sizes nine through twelve.
 * The eight point masks below give a witness of loss 19. Bit zero denotes point zero.
 
 ```text
@@ -75,4 +77,4 @@ The seven-rectangle minimizers and the eight-rectangle minimizers each form a si
 3238 6744 24899 1188884 3473417 11076352 13156360 16961568 21242496
 ```
 
-These bounds leave the exact nine-rectangle minimum open between 27 and 32 inclusive.
+These bounds leave the exact nine-rectangle minimum open between 28 and 32 inclusive.
