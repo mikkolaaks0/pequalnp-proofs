@@ -6,12 +6,15 @@ nonincidence table M. Rectangles can repeat in the labelled family.
 For each point and column, count visits after the first. At each point
 waive the largest of the thirty counts. The minimum sum of the remaining
 counts is 11. The search below checks a combinatorial lower bound and
-constructs an example attaining it. This is a standalone computation.
+classifies every example attaining it up to affine equivalence. There
+are 6,000 unordered families, each with seven different rectangles.
+This is a standalone computation.
 """
 
 from itertools import combinations, combinations_with_replacement, product
 from functools import reduce
 from operator import or_
+from math import factorial
 
 if not __debug__:
     raise RuntimeError("Run with assertions enabled")
@@ -45,6 +48,7 @@ def transitive(ovals):
     flags = {(rows, i) for rows, _ in ovals for i in POINTS if rows >> i & 1}
     base = [i for i in POINTS if ovals[0][0] >> i & 1]
     assert 0 in base
+    group = []
     line_points = [[i for i in POINTS if m >> i & 1] for m in lines]
     for a, b, c, d in product(range(5), repeat=4):
         if (a*d - b*c) % 5 == 0:
@@ -56,8 +60,10 @@ def transitive(ovals):
             ]
             assert len(set(permutation)) == 25
             assert {mask(permutation[i] for i in s) for s in line_points} == lines
+            group.append(permutation)
             flags.discard((mask(permutation[i] for i in base), permutation[0]))
-    assert not flags
+    assert len(group) == 12000 and not flags
+    return group
 
 
 def loss(lines):
@@ -93,9 +99,9 @@ def edge(x, y, u, v):
 
 
 def graph_bound(ovals):
-    """Prove that every labelled 7-vertex multiset has edge sum at least -6.
+    """Prove that every labelled 7-vertex set has edge sum at least -6.
 
-    If the sum is at most -7, repeatedly remove a vertex of largest
+    For any sum at most -6, repeatedly remove a vertex of largest
     weighted degree. When the current sum is <= t and there are k vertices,
     one degree is at least 2 times the sum divided by k. Thus the new sum
     is at most floor(t*(k-2)/k). Reverse the deletion order. Its prefixes
@@ -103,16 +109,15 @@ def graph_bound(ovals):
     have maximum degree. Transitivity places its first vertex at 0.
     """
     bounds = [0]*8
-    bounds[7] = -7
+    bounds[7] = -6
     for k in range(7, 1, -1):
         bounds[k-1] = bounds[k]*(k-2)//k
-    assert bounds[1:] == [0, -1, -2, -3, -4, -5, -7]
+    assert bounds[1:] == [0, -1, -2, -3, -4, -5, -6]
     n = len(ovals)
     W = [[edge(x, y, u, v) for u, v in ovals] for x, y in ovals]
     assert min(map(min, W)) >= -2 and max(map(max, W)) <= 6
     # Each candidate has a 7-bit digit. A digit stores a sum of at
-    # most six numbers in [0,8]. Adding a bias of at most 64 keeps
-    # even the largest digit below 128, so carries cannot cross digits.
+    # most 6 numbers in [0,8], so adding up to 64 cannot carry.
     ones = sum(1 << (7*j) for j in range(n))
     top = ones << 6
     packed = [sum((w+2) << (7*j) for j, w in enumerate(row)) for row in W]
@@ -144,14 +149,48 @@ def graph_bound(ovals):
                 new.add(tuple(sorted((*seq, j))))
         prefixes = new
         print(f"Size {k}, surviving multisets {len(new)}")
-    assert not prefixes
+    # This includes the equality cases, so a direct final edge check
+    # excludes every smaller value.
+    for seq in prefixes:
+        assert sum(W[i][j] for i, j in combinations(seq, 2)) == -6
+    return prefixes
+
+
+def classify(ovals, group, prefixes, witness):
+    """Equality cases form one affine orbit of unordered families.
+
+    Any family of loss 11 has edge sum at most -6 by the point
+    inequalities. After the deletion ordering and normalization, it
+    is among the survivors of graph_bound. Check every such survivor
+    of loss 11 against an explicit incidence-preserving image of our
+    example. Conversely every one of those images has the same loss.
+    """
+    lookup = {x: i for i, (x, _) in enumerate(ovals)}
+    supports = [[p for p in POINTS if x >> p & 1] for x, _ in witness]
+    orbit = {
+        tuple(sorted(lookup[mask(g[p] for p in support)] for support in supports))
+        for g in group
+    }
+    assert len(orbit) == 6000 and all(len(set(t)) == 7 for t in orbit)
+    normalized = {
+        seq for seq in prefixes if
+        sum(loss([ovals[i][1] for i in seq if ovals[i][0] >> p & 1])
+            for p in POINTS) == 11
+    }
+    assert len(normalized) == 36 and normalized <= orbit
+    lines = sorted(sum(y >> j & 1 for _, y in witness) for j in LINES)
+    points = sorted(sum(x >> p & 1 for x, _ in witness) for p in POINTS)
+    assert lines == [0] + [2]*24 + [3]*5 and points == [1]*8 + [2]*17
+    print("All minimizers belong to one affine orbit.")
+    print(f"{len(orbit)} unordered families, {len(orbit) * factorial(7)} labelled families.")
+    print("Each minimizer misses one column. Of the 25 points, 17 occur twice and 8 once.")
 
 
 def main():
     ovals = catalog()
-    transitive(ovals)
+    group = transitive(ovals)
     point_inequality(ovals)
-    graph_bound(ovals)
+    prefixes = graph_bound(ovals)
     # Summing the point inequalities gives 7*6 - 25 = 17 before
     # pair penalties. A pair contributes once per common point,
     # exactly its edge weight. Thus the loss is at least 17 - 6.
@@ -160,6 +199,7 @@ def main():
     exact = sum(loss([y for x, y in witness if x >> p & 1]) for p in POINTS)
     assert exact == lower == 11
     print(f"Sharp minimum {lower}, example row and column masks {witness}")
+    classify(ovals, group, prefixes, witness)
 
 
 if __name__ == "__main__":
