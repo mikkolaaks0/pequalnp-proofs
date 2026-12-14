@@ -2,10 +2,12 @@
 
 13–14 December 2026 UTC · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **252 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 240 files prove the stated proposition and 12 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
+This batch contains **255 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 243 files prove the stated proposition and 12 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
 
 ## Where to start
 
+- **Six letters suffice in opposite directions.** [The proof for layout 11](OG/Sc83acf94ca173b62264f3e3b0d0ef8a0.lean) contains `Opposite.coordinate`. The forward reader has width two. The reverse reader can have any finite width if it treats one colour as a blank and meets the two rank-one conditions. A pair of prefix tests forces two different one-dimensional images on the forward side. The final contradiction uses a repeated colour.
+- **A bound for twelve ovals.** [The affine plane proof](OG/S587b2d9504e809e59aad52f4b581b67d.lean) gives each oval four units to distribute among its fully covered points of degree three. The verified local configurations force every such point to receive at least seven. The total budget of 48 allows at most six such points.
 - **Three colours in four dimensions.** [The mixed-pair argument](OG/Seff6e8b3f5c9cb1ab8cbf2211d3873df.lean) reserves three independent directions for the three equal-colour pairs. Mixed pairs can then use only one further direction. The three rank-one changes would have to erase three different coordinates of the same nonzero test result. The contradiction uses short words only.
 - **Twelve tests for readers in opposite directions.** [The test table and proof](Computations/TwelveTests.md) give the obstruction for layout 14 when one blank transition stays fixed. [The stronger Lean theorem](Computations/TwelveTests.lean) works in arbitrary finite dimensions and needs a common direction for only two colour changes. The two submitted cases are linked below. The third case has two changing blank transitions.
 - **Why the guarded layout 203 subcases fail.** In [the two-nonzero case](OG/S1fa843d0d1c64b472956d94467ded2eb.lean), the initial vector condition appears as a premise inside the test for each word. Zero matrices satisfy the layout constraints, and the zero initial vector makes that premise false for every word. To express a genuine restriction, require the initial vector condition alongside the two layout constraints, outside the word test. The parent problem remains open here.
@@ -145,6 +147,9 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`ff8fa7cbd286`](OG/S7775900432bcca52307ea4782937a47a.lean) | Proof accepted by OpenGoat |
 | [`44a00d3e9a16`](OG/S22971456568afa4f10112b8564812f81.lean) | Submitted for OpenGoat review |
 | [`3ff6f8345645`](OG/Seff6e8b3f5c9cb1ab8cbf2211d3873df.lean) | Submitted for OpenGoat review |
+| [`0422c10defca`](OG/Sc83acf94ca173b62264f3e3b0d0ef8a0.lean) | Submitted for OpenGoat review |
+| [`b693dee4c172`](OG/S8656da5a5c9e13ba71fa05bcd96bb977.lean) | Submitted for OpenGoat review |
+| [`3234a3c36cae`](OG/S587b2d9504e809e59aad52f4b581b67d.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -577,6 +582,8 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`ff8fa7cbd286`](OG/S7775900432bcca52307ea4782937a47a.lean) | Proof | Exclude width-two by width-four layout 29 with forward directions using two blank-equivalent colours |
 | [`44a00d3e9a16`](OG/S22971456568afa4f10112b8564812f81.lean) | Proof | Exclude width-two by width-four layout 34 with forward directions using two blank-equivalent colours |
 | [`3ff6f8345645`](OG/Seff6e8b3f5c9cb1ab8cbf2211d3873df.lean) | Proof | Exclude width-two by width-four layout 22 via the common kernel of mixed pairs |
+| [`0422c10defca`](OG/Sc83acf94ca173b62264f3e3b0d0ef8a0.lean) | Proof | Exclude opposite width-two by width-four layout 11 using at most six letters |
+| [`b693dee4c172`](OG/S8656da5a5c9e13ba71fa05bcd96bb977.lean) | Proof | Exclude width-two by width-four layout 52 with forward directions using two blank-equivalent colours |
 
 ### Recovering SAT assignments
 
@@ -601,3 +608,9 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | --- | --- | --- |
 | [`3f844f46255c`](OG/S479f5647de0eb064159169b021c67a1b.lean) | Proof | Exclude opposite-order readers by projecting six suffixes through the blank switch |
 | [`b8d8d9e5ddb2`](OG/S98b0d3eec173c7eabfa8831dee6afb80.lean) | Proof | Prove the reverse blank case by transposition for arbitrary finite reader dimensions |
+
+### Additional results for finite readers
+
+| Task | Result | Lean statement |
+| --- | --- | --- |
+| [`3234a3c36cae`](OG/S587b2d9504e809e59aad52f4b581b67d.lean) | Proof | Bound the number of fully covered degree-three points among twelve affine ovals |
