@@ -38,10 +38,10 @@ def search(ovals, group):
     roots = sum(1 << (8*j + 7) for j, (x, _) in enumerate(ovals)
                 if all(j <= labels[row_image(g, x)] for g in stabilizer))
     bounds = [0] * 13
-    bounds[12] = -3
+    bounds[12] = -2
     for k in range(12, 1, -1):
         bounds[k-1] = bounds[k]*(k-2)//k
-    assert bounds[2:] == [-1, -1, -2, -2, -3, -3, -3, -3, -3, -3, -3]
+    assert bounds[2:] == [-1, -1] + [-2]*9
     n = len(ovals)
     W = [[edge(x, y, u, v) for u, v in ovals] for x, y in ovals]
     assert min(map(min, W)) >= -2 and max(map(max, W)) <= 6
@@ -59,8 +59,18 @@ def search(ovals, group):
         # The high bit of a shifted digit is 0 iff its value <= limit.
         return ((values + (127-limit)*ones) & top) ^ top
 
-    prefixes = {(0,)}
-    for k in range(2, 13):
+    # Normalize the third entry by maps fixing the first two rectangles.
+    # After that, no further symmetry choices are imposed.
+    third_choices = {}
+    for j in range(n):
+        if (roots >> (8*j + 7)) & 1 and W[0][j] <= -1:
+            fixed = [g for g in stabilizer if row_image(g, ovals[j][0]) == ovals[j][0]]
+            third_choices[j] = sum(
+                1 << (8*k + 7) for k, (x, _) in enumerate(ovals)
+                if all(k <= labels[row_image(g, x)] for g in fixed)
+            )
+
+    def extend(prefixes, k):
         new = set()
         for seq in prefixes:
             old = sum(W[i][j] for i, j in combinations(seq, 2))
@@ -68,33 +78,53 @@ def search(ovals, group):
             # d(j) = sum W[i][j]. The packed values have a +2 bias
             # per entry. Require old + d(j) <= bounds[k].
             survivors = at_most(values, bounds[k] - old + 2*(k-1))
+            if not survivors:
+                continue
             for pos, i in enumerate(seq):
                 old_degree = sum(W[i][u] for a, u in enumerate(seq) if a != pos)
                 # Compare d(j) >= old_degree + W[i][j]. Subtracting
                 # row i never borrows because it was in the sum.
                 bad = at_most(values - packed[i], old_degree - 1 + 2*(k-2))
                 survivors &= ~bad
+                if not survivors:
+                    break
             if k == 2:
                 survivors &= roots
+            if k == 3:
+                survivors &= third_choices[seq[1]]
             while survivors:
                 j = (survivors.bit_length() - 1)//8
                 survivors ^= 1 << (8*j+7)
                 # Any permutation has the same future extensions.
                 new.add(tuple(sorted((*seq, j))))
-        prefixes = new
-        print(f"Size {k}, surviving multisets {len(new)}")
-        if k == 8:
-            possible = [s for s in new if
-                        sum(W[i][j] for i, j in combinations(s, 2)) <= -4]
-            assert min(total(ovals, s) for s in possible) == 19
-            best = [s for s in possible if total(ovals, s) == 19]
-            classify(ovals, labels, group, best)
-        elif k in (9, 10):
-            observed = min(total(ovals, s) for s in new)
-            assert observed == {9: 33, 10: 53}[k]
-            print(f"Smallest loss in the low-weight search for size {k} is {observed}")
-        elif k > 10:
-            assert not new
+        return new
+
+    prefixes = {(0,)}
+    for k in range(2, 6):
+        prefixes = extend(prefixes, k)
+    # Split the fifth level into batches to bound memory. Identical
+    # later states reached from different batches are safe to revisit.
+    fifth = sorted(prefixes)
+    possible = set()
+    observed = {k: None for k in range(9, 13)}
+    for start in range(0, len(fifth), 25000):
+        prefixes = fifth[start:start+25000]
+        for k in range(6, 13):
+            prefixes = extend(prefixes, k)
+            if k == 8:
+                possible.update(s for s in prefixes if
+                                sum(W[i][j] for i, j in combinations(s, 2)) <= -4)
+            if k >= 9 and prefixes:
+                value = min(total(ovals, s) for s in prefixes)
+                if observed[k] is None or value < observed[k]:
+                    observed[k] = value
+        print("Checked prefixes", min(start+25000, len(fifth)), "of", len(fifth), flush=True)
+    assert min(total(ovals, s) for s in possible) == 19
+    best = [s for s in possible if total(ovals, s) == 19]
+    classify(ovals, labels, group, best)
+    print("Minimum loss at weight at most -2 (None means no cases)", observed)
+    for k, value in observed.items():
+        assert value is None or value >= 6*k - 26
 
 
 def classify(ovals, labels, group, best):
@@ -132,7 +162,7 @@ def main():
         assert 8*d - 23 >= d - 1 + d*(d-1)//2
     search(ovals, group)
     print("Lower bounds for 9, 10, 11 and 12 rectangles",
-          [6*n - 25 - 2 for n in range(9, 13)])
+          [6*n - 25 - 1 for n in range(9, 13)])
 
 
 if __name__ == "__main__":
