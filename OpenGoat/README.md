@@ -2,10 +2,12 @@
 
 13–14 December 2026 UTC · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **271 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 254 files prove the stated proposition and 17 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
+This batch contains **285 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 258 files prove the stated proposition and 27 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
 
 ## Where to start
 
+- **Completing ten ovals at pivot 2.** Fix the two starting row sets on the specified five-point line, with intersection exactly the pivot and sizes at least three and two. Ten ovals still leave gaps. Two further non-oval rectangles cannot fill them. The cases cover [two rectangles of at most five rows each](OG/S71063a3335a6cce50a4480c2e0ab94fe.lean), [one of each size](OG/Sf6c3c3dc6f4c378e4ce69caadf55eb65.lean) and [two of at least six rows each](OG/S299af655d242e7d4d5c881341a7eb637.lean). Interchanging the last two rectangles covers the other mixed ordering.
+- **Three letters suffice in widths two and four.** [The opposite-order argument](OG/Sbe5e5029ad210a0df8f13b5dc7ea860d.lean) proves `Opposite.coordinate` when the right reader treats the first colour as a blank and each of the other colours uses one update on each side. The proof handles both possible directions of every flag update.
 - **The first blank is enough.** In layout 103 the blank transition matrices may differ. If they agree on the initial vector of the [forward reader](OG/Scf6ae79740923eac6ef3110fd43123bb.lean) or the [reverse reader](OG/Sb6088f627911d27332a2ba341e47a64d.lean), twelve short tests already rule out the proposed pair. The two cases use the same argument with the roles exchanged.
 - **A restriction on completing twelve ovals.** [The counting and finite search proof](OG/S467f15e0a9db263870aa4ba4f769821d.lean) shows that in this 25 by 30 grid, two extra rectangles of area at most 50 cannot both have at least eight rows if they complete the cover.
 - **What do short tests miss?** For layout 12, [explicit integer matrices](OG/Scc115bd885aaf90ec3ade56074794f79.lean) pass all 207 tests on words of length at most two with at most one blank. [The unrestricted proof](OG/Sae5acc04d735560fb4fa261f2b6e18fa.lean) rules out every choice of such matrices for all word lengths. Its theorem `ForwardPair.coordinate` allows any finite width on the right, with a blank-equivalent colour there and rank-one updates for the other two colours on each side.
@@ -153,8 +155,8 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`3ff6f8345645`](OG/Seff6e8b3f5c9cb1ab8cbf2211d3873df.lean) | Proof accepted by OpenGoat |
 | [`0422c10defca`](OG/Sc83acf94ca173b62264f3e3b0d0ef8a0.lean) | Proof accepted by OpenGoat |
 | [`b693dee4c172`](OG/S8656da5a5c9e13ba71fa05bcd96bb977.lean) | Proof accepted by OpenGoat |
-| [`3234a3c36cae`](OG/S587b2d9504e809e59aad52f4b581b67d.lean) | Submitted for OpenGoat review |
-| [`64c4101466b8`](OG/S7b87c76471d3e61928f8d14e94e5d160.lean) | Submitted for OpenGoat review |
+| [`3234a3c36cae`](OG/S587b2d9504e809e59aad52f4b581b67d.lean) | Proof accepted by OpenGoat |
+| [`64c4101466b8`](OG/S7b87c76471d3e61928f8d14e94e5d160.lean) | Proof accepted by OpenGoat |
 | [`dda2ad83974b`](OG/S07abafe7bcc7a4fd5ce3ad2ea3da34e2.lean) | Proof accepted by OpenGoat |
 | [`bced59ecbf7a`](OG/S0476a5a6ee426c25ba1c3b3252f6f51b.lean) | Proof accepted by OpenGoat |
 | [`29f06c4dfff1`](OG/S23f97cab4df0afb514fef153fb8f74fd.lean) | Proof accepted by OpenGoat |
@@ -167,9 +169,23 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`0a70c017501e`](OG/Sb6088f627911d27332a2ba341e47a64d.lean) | Proof accepted by OpenGoat |
 | [`dcb9304078d4`](OG/S467f15e0a9db263870aa4ba4f769821d.lean) | Submitted for OpenGoat review |
 | [`0a881c0b6fff`](OG/S4a728521f537b08db9e7fbd458767f1d.lean) | Submitted for OpenGoat review |
-| [`14b6d96fc14d`](OG/S956fca8cc8a607048f76a2e6132e908e.lean) | Submitted for OpenGoat review |
+| [`14b6d96fc14d`](OG/S956fca8cc8a607048f76a2e6132e908e.lean) | Counterexample accepted by OpenGoat |
 | [`1873117eace1`](OG/Se3c35dc0e58f4c6eb47ccf29c88005f9.lean) | Submitted for OpenGoat review |
 | [`1bdec75a1b5c`](OG/Sb8887742bdd7f8b195347c11f48d2952.lean) | Submitted for OpenGoat review |
+| [`7c97db7c4f8f`](OG/S71063a3335a6cce50a4480c2e0ab94fe.lean) | Submitted for OpenGoat review |
+| [`ac5f4417df29`](OG/Sbe5e5029ad210a0df8f13b5dc7ea860d.lean) | Submitted for OpenGoat review |
+| [`a892b11207dc`](OG/Sf6c3c3dc6f4c378e4ce69caadf55eb65.lean) | Submitted for OpenGoat review |
+| [`20b5c2cd9d98`](OG/Se02a25b11ad579378d17686725ed04b2.lean) | Submitted for OpenGoat review |
+| [`2260376016f7`](OG/Scd6a1685d3c75a638a873b507b60ecaa.lean) | Submitted for OpenGoat review |
+| [`24d9c9521ca6`](OG/S46bf42c191f118e267a089767faba80a.lean) | Submitted for OpenGoat review |
+| [`26352d73871f`](OG/Sb0fd58d5087fa1452e641831623ab02a.lean) | Submitted for OpenGoat review |
+| [`590d6db6ec3d`](OG/S5e70a5ea1ffbf50cdf197ad8778a24d8.lean) | Submitted for OpenGoat review |
+| [`3a340721fd03`](OG/S299af655d242e7d4d5c881341a7eb637.lean) | Submitted for OpenGoat review |
+| [`2d200a87e4dd`](OG/Seac80543f1160b19d489758141326b20.lean) | Submitted for OpenGoat review |
+| [`264bc51754dd`](OG/S8cdecd36f1b5b8830ce22536947a3168.lean) | Submitted for OpenGoat review |
+| [`26e1d49ac03d`](OG/Sb006a2d8097a7bdda6dcf69574aad4a4.lean) | Submitted for OpenGoat review |
+| [`2f86dca21874`](OG/S70276723a167a349764cb5c27d5916cb.lean) | Submitted for OpenGoat review |
+| [`3806ebfc7d5f`](OG/Se203701899e34a1f8cd48df99fdb38f1.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -650,3 +666,17 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`14b6d96fc14d`](OG/S956fca8cc8a607048f76a2e6132e908e.lean) | Refutation | Construct an integer witness for forward layout 5 through length two |
 | [`1873117eace1`](OG/Se3c35dc0e58f4c6eb47ccf29c88005f9.lean) | Refutation | Construct an integer witness for forward layout 59 through length two |
 | [`1bdec75a1b5c`](OG/Sb8887742bdd7f8b195347c11f48d2952.lean) | Refutation | Construct an integer witness for forward layout 119 through length two |
+| [`7c97db7c4f8f`](OG/S71063a3335a6cce50a4480c2e0ab94fe.lean) | Proof | Bound the coverage of ten affine ovals and four prescribed small blocks by counting incidences |
+| [`ac5f4417df29`](OG/Sbe5e5029ad210a0df8f13b5dc7ea860d.lean) | Proof | Exclude opposite scans in layout 113 using words of length at most three |
+| [`a892b11207dc`](OG/Sf6c3c3dc6f4c378e4ce69caadf55eb65.lean) | Proof | Exclude a mixed completion of ten ovals with one additional large row set |
+| [`20b5c2cd9d98`](OG/Se02a25b11ad579378d17686725ed04b2.lean) | Refutation | Construct an integer witness for forward layout 143 through length two |
+| [`2260376016f7`](OG/Scd6a1685d3c75a638a873b507b60ecaa.lean) | Refutation | Construct an integer witness for forward layout 189 through length two |
+| [`24d9c9521ca6`](OG/S46bf42c191f118e267a089767faba80a.lean) | Refutation | Construct an integer witness for forward layout 118 through length two |
+| [`26352d73871f`](OG/Sb0fd58d5087fa1452e641831623ab02a.lean) | Refutation | Construct an integer witness for forward layout 172 through length two |
+| [`590d6db6ec3d`](OG/S5e70a5ea1ffbf50cdf197ad8778a24d8.lean) | Refutation | Construct an integer witness for reverse layout 130 through length two |
+| [`3a340721fd03`](OG/S299af655d242e7d4d5c881341a7eb637.lean) | Proof | Rule out simultaneous completion of ten ovals by two large non-oval row sets |
+| [`2d200a87e4dd`](OG/Seac80543f1160b19d489758141326b20.lean) | Refutation | Construct an integer witness for reverse layout 18 through length two |
+| [`264bc51754dd`](OG/S8cdecd36f1b5b8830ce22536947a3168.lean) | Refutation | Construct an integer witness for forward layout 54 through length two |
+| [`26e1d49ac03d`](OG/Sb006a2d8097a7bdda6dcf69574aad4a4.lean) | Refutation | Construct an integer witness for forward layout 0 through length two |
+| [`2f86dca21874`](OG/S70276723a167a349764cb5c27d5916cb.lean) | Refutation | Construct an integer witness for forward layout 113 through length two |
+| [`3806ebfc7d5f`](OG/Se203701899e34a1f8cd48df99fdb38f1.lean) | Refutation | Construct an integer witness for forward layout 125 through length two |
