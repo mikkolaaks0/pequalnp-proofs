@@ -2,13 +2,13 @@
 
 13–14 December 2026 UTC · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **332 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 269 files prove the stated proposition and 63 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
+This batch contains **346 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 278 files prove the stated proposition and 68 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
 
 ## Where to start
 
 - **Sharp two-letter threshold in both directions.** With integer readers of widths two and four, ranks `(2,1,1)` and `(0,1,1)`, and at most one blank, tests up to length `n` can be met exactly when `n ≤ 2`. This holds for every one of the 48 legal pairs of cuts in each direction. [Forward scans](Computations/SharpThree.lean) need just four witnesses. The forward upper bound holds at every finite right width. [Opposite scans](Computations/SharpReverse.lean) need three witnesses. The two synthesis results are separate from the task count.
 - **Two cover bounds on the affine plane.** In [the specified residual cover](OG/S0822f636f5ec845b5e2c4c2362519388.lean), total weight 1,003,383 exceeds ten times the maximum rectangle weight 100,040 by 2,983. The proof uses integer arithmetic throughout. A [second certificate](OG/S2386e63b76ef666ac052bae33a88bf8e.lean) bounds the total local cost below by 55 for opening mask 5640, using incidences and a classification of the remaining columns.
-- **Sharp loss for seven labelled rectangles.** [The standalone computation](Computations/SevenOvals.py) enumerates the 1,000 possible six-by-nine rectangles, derives the lower bound 11 using a weighted graph, and prints seven rectangles attaining it. Run `python -I -B SevenOvals.py` from the computations directory. The lower-bound search was also checked with scalar arithmetic. This computation is listed separately from the Lean answers.
+- **Sharp loss for seven labelled rectangles.** [The standalone computation](Computations/SevenOvals.py) enumerates the 1,000 possible six-by-nine rectangles, derives the lower bound 11 using a weighted graph, and prints seven rectangles attaining it. Run `python -I -B SevenOvals.py` from the computations directory. The minimizers form one orbit under affine changes of coordinates. There are exactly 6,000 unordered families, or 30,240,000 labelled families. Each misses exactly one column. An independent scalar calculation reproduced the counts. This computation is listed separately from the Lean answers.
 - **Three independent right states.** In [layout 193](OG/Sdb0a2d066ba33390e8537f49c3e9dd9f.lean), all colours act like the blank on the left. The three monochromatic pairs separate the whole right space. A final unmarked blank must annihilate the state. Marking it can recover just one direction, which cannot give the three distinct responses.
 - **Completing ten ovals at pivot 2.** Fix the two starting row sets on the specified five-point line, with intersection exactly the pivot and sizes at least three and two. Ten ovals still leave gaps. Two further non-oval rectangles cannot fill them. The cases cover [two rectangles of at most five rows each](OG/S71063a3335a6cce50a4480c2e0ab94fe.lean), [one of each size](OG/Sf6c3c3dc6f4c378e4ce69caadf55eb65.lean) and [two of at least six rows each](OG/S299af655d242e7d4d5c881341a7eb637.lean). Interchanging the last two rectangles covers the other mixed ordering.
 - **Three letters suffice in widths two and four.** [The opposite-order argument](OG/Sbe5e5029ad210a0df8f13b5dc7ea860d.lean) proves `Opposite.coordinate` when the right reader treats the first colour as a blank and each of the other colours uses one update on each side. The proof handles both possible directions of every flag update.
@@ -231,12 +231,26 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`5506b2130003`](OG/S9deed09a6e0e789ddbceda88443c6918.lean) | Submitted for OpenGoat review |
 | [`994bf8b7af1e`](OG/S2ddf10306ea27cb9d8b0d2c58a309875.lean) | Counterexample accepted by OpenGoat |
 | [`9a9919e0feb8`](OG/S8e792a6b062631d7df4fd896aa81847c.lean) | Counterexample accepted by OpenGoat |
-| [`ba8772fd6066`](OG/Sa2107fe067994f8a074352e5febd2286.lean) | Submitted for OpenGoat review |
+| [`ba8772fd6066`](OG/Sa2107fe067994f8a074352e5febd2286.lean) | Counterexample accepted by OpenGoat |
 | [`bfe7d18aac78`](OG/Sd0cdbebb7c0e9f2ac7234bb9adcdf7bd.lean) | Counterexample accepted by OpenGoat |
 | [`d2fe733a1ecc`](OG/Sf6f3cc776ec1c0fee0f6b467362bce92.lean) | Counterexample accepted by OpenGoat |
 | [`151eeb757fab`](OG/S627d11479f8e707b0e0871171208906e.lean) | Submitted for OpenGoat review |
-| [`2354af7077d6`](OG/S3c155e9d9a7997c8ca26f0d798fbe1d6.lean) | Submitted for OpenGoat review |
-| [`39b44545a10f`](OG/S715a546db55188d21d7dbbb2b9902ec3.lean) | Submitted for OpenGoat review |
+| [`2354af7077d6`](OG/S3c155e9d9a7997c8ca26f0d798fbe1d6.lean) | Counterexample accepted by OpenGoat |
+| [`39b44545a10f`](OG/S715a546db55188d21d7dbbb2b9902ec3.lean) | Counterexample accepted by OpenGoat |
+| [`51bcfb113312`](OG/S38d5412de113f49a2a8a2bf09dbbc5dd.lean) | Proof accepted by OpenGoat |
+| [`296413354faf`](OG/Sfec7acc58eaa9223de88b89b797f387a.lean) | Proof accepted by OpenGoat |
+| [`c703a3fe8915`](OG/S9281f076f1e2c179c490aca9d3da2b8e.lean) | Proof accepted by OpenGoat |
+| [`3279bc4a0cfe`](OG/S814c67e27f59237f353a7b8774e20dd6.lean) | Submitted for OpenGoat review |
+| [`f1909a1130a2`](OG/S3b52a4d19f8f1365cac659716a619c67.lean) | Submitted for OpenGoat review |
+| [`be8ad0f4bd81`](OG/Sc235f52ddb93140b2df7bbc64aa2261b.lean) | Proof accepted by OpenGoat |
+| [`75e1b058ac76`](OG/Sa5188917458122fe24dfbed370218528.lean) | Submitted for OpenGoat review |
+| [`0e9d83420698`](OG/S87b92d9049b8c0d4b0130aaaf6b4d6af.lean) | Proof accepted by OpenGoat |
+| [`e5aa7be4c591`](OG/S8622454524cd20d162b9c4e2414a8ad5.lean) | Submitted for OpenGoat review |
+| [`ac776ea29ff7`](OG/Sf27ab692311af3a133d03f42aacad387.lean) | Submitted for OpenGoat review |
+| [`d3a249a261af`](OG/Sd486a9a1b9abe3352aac30fe48e56eb0.lean) | Counterexample accepted by OpenGoat |
+| [`593d8524d16a`](OG/S038e7a3089fa4f633ae6004fe936e91d.lean) | Submitted for OpenGoat review |
+| [`1170edb0f9bc`](OG/S383d1065f86ba3837f0ccc15cde64c7b.lean) | Submitted for OpenGoat review |
+| [`1490b1def043`](OG/Sfa654de15ec8aa2f76d35b80cfb1086c.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -778,3 +792,17 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`151eeb757fab`](OG/S627d11479f8e707b0e0871171208906e.lean) | Refutation | Construct an integer witness for reverse layout 24 through length two |
 | [`2354af7077d6`](OG/S3c155e9d9a7997c8ca26f0d798fbe1d6.lean) | Refutation | Construct an integer witness for reverse layout 71 through length two |
 | [`39b44545a10f`](OG/S715a546db55188d21d7dbbb2b9902ec3.lean) | Refutation | Construct an integer witness for reverse layout 42 through length two |
+| [`51bcfb113312`](OG/S38d5412de113f49a2a8a2bf09dbbc5dd.lean) | Proof | Exclude forward layout 1 by a plane obstruction at length two |
+| [`296413354faf`](OG/Sfec7acc58eaa9223de88b89b797f387a.lean) | Proof | Exclude forward layout 2 by a plane obstruction at length two |
+| [`c703a3fe8915`](OG/S9281f076f1e2c179c490aca9d3da2b8e.lean) | Proof | Exclude forward layout 114 by a plane obstruction at length two |
+| [`3279bc4a0cfe`](OG/S814c67e27f59237f353a7b8774e20dd6.lean) | Proof | Exclude forward layout 20 by a plane obstruction at length two |
+| [`f1909a1130a2`](OG/S3b52a4d19f8f1365cac659716a619c67.lean) | Proof | Exclude forward layout 45 by a plane obstruction at length two |
+| [`be8ad0f4bd81`](OG/Sc235f52ddb93140b2df7bbc64aa2261b.lean) | Proof | Exclude forward layout 19 by a plane obstruction at length two |
+| [`75e1b058ac76`](OG/Sa5188917458122fe24dfbed370218528.lean) | Proof | Exclude forward layout 132 by a plane obstruction at length two |
+| [`0e9d83420698`](OG/S87b92d9049b8c0d4b0130aaaf6b4d6af.lean) | Proof | Exclude forward layout 79 by a plane obstruction at length two |
+| [`e5aa7be4c591`](OG/S8622454524cd20d162b9c4e2414a8ad5.lean) | Proof | Exclude forward layout 91 by a plane obstruction at length two |
+| [`ac776ea29ff7`](OG/Sf27ab692311af3a133d03f42aacad387.lean) | Refutation | Construct reverse layout 133 with one common edit per active colour |
+| [`d3a249a261af`](OG/Sd486a9a1b9abe3352aac30fe48e56eb0.lean) | Refutation | Construct an integer witness for reverse layout 48 through length two |
+| [`593d8524d16a`](OG/S038e7a3089fa4f633ae6004fe936e91d.lean) | Refutation | Construct an integer witness for reverse layout 77 through length two |
+| [`1170edb0f9bc`](OG/S383d1065f86ba3837f0ccc15cde64c7b.lean) | Refutation | Construct an integer witness for forward layout 99 through length two |
+| [`1490b1def043`](OG/Sfa654de15ec8aa2f76d35b80cfb1086c.lean) | Refutation | Construct an integer witness for forward layout 74 through length two |
