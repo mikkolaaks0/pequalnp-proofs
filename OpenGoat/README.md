@@ -282,9 +282,9 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`5c24292e3084`](OG/Scf215a9505441827581e1d23a8744c23.lean) | Proof accepted by OpenGoat |
 | [`df9686d5bbfb`](OG/S9c387789946173f20578d764b0c82b8e.lean) | Submitted for OpenGoat review |
 | [`6313c320214c`](OG/S8cd849176e682c70a6b4e51022010a36.lean) | Proof accepted by OpenGoat |
-| [`fe54c0b9ba9e`](OG/S29b2c96482d2898b6da69f03e913f179.lean) | Submitted for OpenGoat review |
+| [`fe54c0b9ba9e`](OG/S29b2c96482d2898b6da69f03e913f179.lean) | Proof accepted by OpenGoat |
 | [`d481e2aa0217`](OG/S8976dc8d8cd9277a43dbcac39420ac36.lean) | Submitted for OpenGoat review |
-| [`0585890b57af`](OG/Sfb88ea52e5ca8f63fa82ef20e36e4fe8.lean) | Submitted for OpenGoat review |
+| [`0585890b57af`](OG/Sfb88ea52e5ca8f63fa82ef20e36e4fe8.lean) | Proof accepted by OpenGoat |
 | [`e29796e48a40`](OG/S4653f6c68852240387edc82df4d3fa04.lean) | Submitted for OpenGoat review |
 | [`a6e67b54eb16`](OG/S29f569ddf2db95c332bc783fe3a4c3d4.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
