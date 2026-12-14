@@ -2,10 +2,12 @@
 
 13–14 December 2026 UTC · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **604 checked answers** to individual OpenGoat tasks and **eight conditional reductions**. 434 files prove the stated proposition and 170 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The seventh separates 43 marked edge pairs into four groups. The eighth reduces a weight inequality on six-row supports to four lists covering 571 cases. The P versus NP question remains open.
+This batch contains **611 checked answers** to individual OpenGoat tasks and **nine conditional reductions**. 441 files prove the stated proposition and 170 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The seventh separates 43 marked edge pairs into four groups. The eighth reduces a weight inequality on six-row supports to four lists covering 571 cases. The ninth treats smaller row sets by separating four arc cases. The P versus NP question remains open.
 
 ## Where to start
 
+- [Two and four parallel lines](OG/S829ea56a3b690bcb4f58b75901ef1292.lean). A common price bound for twelve remaining rectangles also settles the [four and one case](OG/Sffad7fc3bc2f09fe04c20475e224a75a.lean) by extending the singleton to a pair.
+- [Independent blank starts](OG/Sc79807d3cbd8b35072ab8cee8222b2e8.lean). The proof rules out the crossed layout using a two-dimensional left reader and a reverse four-dimensional right reader.
 - [One free column](OG/Sef0825fd3795f14ee5b5165ae496bdd4.lean). The proof gives the entire column away. The area bound of 667 forces twelve more tiles to have shape 6 × 9. The other 29 columns would need 116 occurrences between them, while the tiles allow only 108.
 - [Two intersecting pairs in a parallel class](OG/Sb5680e581135fa9c3c47b63787918bb8.lean). Projector trace estimates on the row and column sides force a total price that no twelve tiles can pay.
 - [Opposite readers in layout 161](OG/S453558b9cb35aed66abcbb20124d087d.lean). The argument excludes every fitted pair of widths two and four on words of length at most three. It also covers blank transitions that do not change under deletion.
@@ -527,16 +529,16 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`48c6a082e893`](OG/Sdd8d90b7ba986fe48ff2b9022d1e10d7.lean) | Submitted for OpenGoat review |
 | [`941c4a14dce3`](OG/S6cd6420fc9e164039ba46cf526760846.lean) | Proof accepted by OpenGoat |
 | [`ce5793667746`](OG/S152cc80c9b0ffd11c95329fb0bd2c7d0.lean) | Proof accepted by OpenGoat |
-| [`4e3769f24408`](OG/S72fd7b0e24b93bad19b9866c5d40c1c4.lean) | Submitted for OpenGoat review |
+| [`4e3769f24408`](OG/S72fd7b0e24b93bad19b9866c5d40c1c4.lean) | Proof accepted by OpenGoat |
 | [`12697a8eef61`](OG/Sac51c5d94cabd24e13faa3605497b8d3.lean) | Proof accepted by OpenGoat |
 | [`df579898a883`](OG/S9e66e95a53a4f236e5a758011e9cef9c.lean) | Proof accepted by OpenGoat |
-| [`c79d9deb18fc`](OG/Sbe427cf641893f23608c01a38bb2ffd1.lean) | Submitted for OpenGoat review |
+| [`c79d9deb18fc`](OG/Sbe427cf641893f23608c01a38bb2ffd1.lean) | Proof accepted by OpenGoat |
 | [`8492851047bc`](OG/Sa90a72cc4bc857b7cd423e3b5d651f71.lean) | Proof accepted by OpenGoat |
 | [`7689a0cd71c9`](OG/Sfb33348226494d3ca975592837e6ded3.lean) | Proof accepted by OpenGoat |
 | [`bf853a8e60a2`](OG/Sbc6db70dbccafc5209f5c9e2e6733988.lean) | Proof accepted by OpenGoat |
 | [`fd6159cdb4a7`](OG/S862528e39c794ed9127059122a4dd0cf.lean) | Proof accepted by OpenGoat |
 | [`607d29b678c0`](OG/S5669cd6dbaae16fe808a3bcec5b0f53d.lean) | Submitted for OpenGoat review |
-| [`3f53c085f44b`](OG/Sef0825fd3795f14ee5b5165ae496bdd4.lean) | Submitted for OpenGoat review |
+| [`3f53c085f44b`](OG/Sef0825fd3795f14ee5b5165ae496bdd4.lean) | Proof accepted by OpenGoat |
 | [`a5ab53ac883c`](OG/Sffa8fb02a658db3fe13a82fa18f1c781.lean) | Submitted for OpenGoat review |
 | [`5df784608b1a`](OG/S96b8718b9beca3d7c154d4af7a783423.lean) | Submitted for OpenGoat review |
 | [`47e5ac6c7bc5`](OG/S72cf74c965e510a698c48782a102f6dc.lean) | Submitted for OpenGoat review |
@@ -545,6 +547,13 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`e790bffa694e`](OG/S1f715dafa0ad8a36767173647b32e898.lean) | Submitted for OpenGoat review |
 | [`ae6f5d4a6254`](OG/S33e0715466faa8da939bee15ba505ef4.lean) | Submitted for OpenGoat review |
 | [`d1c12457a290`](OG/Sd5ffb1e3edb50fdbd440a20c00217872.lean) | Submitted for OpenGoat review |
+| [`0640f3d6ea45`](OG/Seb5d7b62166925ae0a6137503c33297c.lean) | Submitted for OpenGoat review |
+| [`d4fa28a0fc26`](OG/Sea3f0c987c233a342ed4003aa90d9a50.lean) | Submitted for OpenGoat review |
+| [`7807350b9123`](OG/Seb72bdb1b63064305504892301edbcf2.lean) | Submitted for OpenGoat review |
+| [`47355cd926d8`](OG/Sb0cd580a622300742093082eb205f5a4.lean) | Submitted for OpenGoat review |
+| [`a541f988748f`](OG/S829ea56a3b690bcb4f58b75901ef1292.lean) | Submitted for OpenGoat review |
+| [`b7f6d419d6f0`](OG/Sffad7fc3bc2f09fe04c20475e224a75a.lean) | Submitted for OpenGoat review |
+| [`001370cdfef0`](OG/Sc79807d3cbd8b35072ab8cee8222b2e8.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -553,6 +562,7 @@ The task answers and reductions are standalone Lean sources checked individually
 | [db80e0a09121](OG/Split/Se983092b088d1bb2c3bba1b4e3f5f137.lean) | Certified reduction accepted by OpenGoat. |
 | [6a53e27c3a52](OG/Split/S1d9bcc2ac04d0650553e69d766e119ba.lean) | Four cases for the internal marked edges. Local check passed. OpenGoat accepted the reduction. |
 | [3133b4b4464c](OG/Split/Sba7e52be856c1278fd74d8084584b724.lean) | Six-row weight problem. The [tables and integer verifier](Certificates/AG3133) check every case. Submitted for review. |
+| [7e78ec229929](OG/Split/Sdeabb6f08adb0fdc012026604afd36a3.lean) | Small row supports. Four types of arcs reduce the price test to integer weights. Submitted for review. |
 | Remaining 161 answers | Local Lean check and GitHub publication only. The OpenGoat board listed none as open at review. Individual public records showed 89 accepted and 68 verified with other file hashes, three moot and one settled. These are public task states. No service credit is claimed for these files. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
@@ -1374,3 +1384,10 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`e790bffa694e`](OG/S1f715dafa0ad8a36767173647b32e898.lean) | Proof | Rule out mixed triples in layout 83 by the common output line and row alignment |
 | [`ae6f5d4a6254`](OG/S33e0715466faa8da939bee15ba505ef4.lean) | Proof | Exclude a forward blank-middle layout using the two shared colour updates |
 | [`d1c12457a290`](OG/Sd5ffb1e3edb50fdbd440a20c00217872.lean) | Proof | Exclude the equal blank-start case of reverse layout 37 from six pair tests |
+| [`0640f3d6ea45`](OG/Seb5d7b62166925ae0a6137503c33297c.lean) | Proof | Rule out the reverse layout 37 case where the right green start equals the blank start |
+| [`d4fa28a0fc26`](OG/Sea3f0c987c233a342ed4003aa90d9a50.lean) | Proof | Apply the full layout 161 obstruction to the independent red-start branch |
+| [`7807350b9123`](OG/Seb72bdb1b63064305504892301edbcf2.lean) | Proof | Settle the independent red-start case by allowing arbitrary non-red cuts on the left |
+| [`47355cd926d8`](OG/Sb0cd580a622300742093082eb205f5a4.lean) | Proof | Exclude both moving blanks via a common two-by-four opposite-scan obstruction |
+| [`a541f988748f`](OG/S829ea56a3b690bcb4f58b75901ef1292.lean) | Proof | Exclude openings of two and four parallel columns by the weighted trace obstruction |
+| [`b7f6d419d6f0`](OG/Sffad7fc3bc2f09fe04c20475e224a75a.lean) | Proof | Enlarge the singleton to the missing parallel pair and invoke the two-by-four bound |
+| [`001370cdfef0`](OG/Sc79807d3cbd8b35072ab8cee8222b2e8.lean) | Proof | Exclude the crossed cut layout with independent blank starts in the two-dimensional reader |
