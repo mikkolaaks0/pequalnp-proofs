@@ -2,10 +2,14 @@
 
 13–14 December 2026 UTC · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **419 checked answers** to individual OpenGoat tasks and **seven conditional reductions**. 320 files prove the stated proposition and 99 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The seventh separates 43 marked edge pairs into four groups. The P versus NP question remains open.
+This batch contains **433 checked answers** to individual OpenGoat tasks and **seven conditional reductions**. 323 files prove the stated proposition and 110 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The seventh separates 43 marked edge pairs into four groups. The P versus NP question remains open.
 
 ## Where to start
 
+- **Reverse scans of arbitrary right width.** [The rank-one obstruction](OG/S924f59fd7d58746d35bc237baaf1f8d1.lean) applies to a left reader of width two. With three colours and rank bounds at most one on both sides, the two readers cannot pass all word tests with at most one blank. The proof covers every allowed cut. It uses no upper bound on the number of right states.
+- **Two kinds of short tests.** [An opposite-scan example](OG/Scd05147956d944d0c2fdd220e3e3aec3.lean) passes every pair and all triples with at least two kept letters. [A different construction](OG/Sbc9f3d868faeff8759fa257724080ee6.lean) handles all pairs and triples with at most one kept letter. Each allows at most one blank. The witnesses depend on the test family. Combining the tests would require a single witness for both.
+- **A blank that stops the reader.** The [forward construction](OG/S7c3e8f0924ed3ee3ece232e686c70a91.lean) uses a zero transition for a kept blank. The argument for these words works at any length. Short words without a kept blank are checked separately.
+- **Affine-plane cover certificates.** A [Gram matrix estimate](OG/Sae08458582fc406c3f198259f739573f.lean) bounds the cost of overlaps in a three-set cover of one row. [A separate enumeration](OG/Sd81b02646bde706c07dd9c104afca2eb.lean) limits the number of ordered pairs meeting the prescribed conditions to 204. [A lower certificate](OG/S5e2525fc02c235ff15898b1eaa36feb9.lean) exhibits 101 distinct sets of columns with residual gain at least 48. [The upper certificate](OG/Sbf43ec13a0461d15f82b0b74eb519cbb.lean) bounds their number by 101 under the same closure and column restrictions.
 - **Sharp two-letter threshold in both directions.** With integer readers of widths two and four, ranks `(2,1,1)` and `(0,1,1)`, and at most one blank, tests up to length `n` can be met exactly when `n ≤ 2`. This holds for every one of the 48 legal pairs of cuts in each direction. [Forward scans](Computations/SharpThree.lean) need just four witnesses. The three-letter obstruction holds in both directions at every finite right width. [Opposite scans](Computations/SharpReverse.lean) need three witnesses. The two synthesis results are separate from the task count.
 - **Two cover bounds on the affine plane.** In [the specified residual cover](OG/S0822f636f5ec845b5e2c4c2362519388.lean), total weight 1,003,383 exceeds ten times the maximum rectangle weight 100,040 by 2,983. The proof uses integer arithmetic throughout. A [second certificate](OG/S2386e63b76ef666ac052bae33a88bf8e.lean) bounds the total local cost below by 55 for opening mask 5640, using incidences and a classification of the remaining columns.
 - **Sharp loss for seven labelled rectangles.** [The standalone computation](Computations/SevenOvals.py) enumerates the 1,000 possible six-by-nine rectangles, derives the lower bound 11 using a weighted graph, and prints seven rectangles attaining it. Run `python -I -B SevenOvals.py` from the computations directory. The [Lean proof](OG/S520633da78d3148fc6d21a22bee56204.lean) certifies the bound and supplies a witness. The minimizers form one orbit under affine changes of coordinates. There are exactly 6,000 unordered families, or 30,240,000 labelled families. Each misses exactly one column. An independent scalar calculation reproduced the counts. This computation is listed separately from the Lean answers.
@@ -177,15 +181,15 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`dcb9304078d4`](OG/S467f15e0a9db263870aa4ba4f769821d.lean) | Proof accepted by OpenGoat |
 | [`0a881c0b6fff`](OG/S4a728521f537b08db9e7fbd458767f1d.lean) | Counterexample accepted by OpenGoat |
 | [`14b6d96fc14d`](OG/S956fca8cc8a607048f76a2e6132e908e.lean) | Counterexample accepted by OpenGoat |
-| [`1873117eace1`](OG/Se3c35dc0e58f4c6eb47ccf29c88005f9.lean) | Submitted for OpenGoat review |
-| [`1bdec75a1b5c`](OG/Sb8887742bdd7f8b195347c11f48d2952.lean) | Submitted for OpenGoat review |
+| [`1873117eace1`](OG/Se3c35dc0e58f4c6eb47ccf29c88005f9.lean) | Counterexample accepted by OpenGoat |
+| [`1bdec75a1b5c`](OG/Sb8887742bdd7f8b195347c11f48d2952.lean) | Counterexample accepted by OpenGoat |
 | [`7c97db7c4f8f`](OG/S71063a3335a6cce50a4480c2e0ab94fe.lean) | Proof accepted by OpenGoat |
 | [`ac5f4417df29`](OG/Sbe5e5029ad210a0df8f13b5dc7ea860d.lean) | Proof accepted by OpenGoat |
 | [`a892b11207dc`](OG/Sf6c3c3dc6f4c378e4ce69caadf55eb65.lean) | Proof accepted by OpenGoat |
 | [`20b5c2cd9d98`](OG/Se02a25b11ad579378d17686725ed04b2.lean) | Counterexample accepted by OpenGoat |
 | [`2260376016f7`](OG/Scd6a1685d3c75a638a873b507b60ecaa.lean) | Counterexample accepted by OpenGoat |
 | [`24d9c9521ca6`](OG/S46bf42c191f118e267a089767faba80a.lean) | Counterexample accepted by OpenGoat |
-| [`26352d73871f`](OG/Sb0fd58d5087fa1452e641831623ab02a.lean) | Submitted for OpenGoat review |
+| [`26352d73871f`](OG/Sb0fd58d5087fa1452e641831623ab02a.lean) | Counterexample accepted by OpenGoat |
 | [`590d6db6ec3d`](OG/S5e70a5ea1ffbf50cdf197ad8778a24d8.lean) | Counterexample accepted by OpenGoat |
 | [`3a340721fd03`](OG/S299af655d242e7d4d5c881341a7eb637.lean) | Proof accepted by OpenGoat |
 | [`2d200a87e4dd`](OG/Seac80543f1160b19d489758141326b20.lean) | Counterexample accepted by OpenGoat |
@@ -193,18 +197,18 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`26e1d49ac03d`](OG/Sb006a2d8097a7bdda6dcf69574aad4a4.lean) | Counterexample accepted by OpenGoat |
 | [`2f86dca21874`](OG/S70276723a167a349764cb5c27d5916cb.lean) | Counterexample accepted by OpenGoat |
 | [`3806ebfc7d5f`](OG/Se203701899e34a1f8cd48df99fdb38f1.lean) | Counterexample accepted by OpenGoat |
-| [`23bd0da6e580`](OG/Sd8cc4dbfad398e37d955f2ac14adc1db.lean) | Submitted for OpenGoat review |
+| [`23bd0da6e580`](OG/Sd8cc4dbfad398e37d955f2ac14adc1db.lean) | Proof accepted by OpenGoat |
 | [`07eef6bfc919`](OG/Sef4e5e7b81e6eb530b98d0427c337e53.lean) | Counterexample accepted by OpenGoat |
 | [`3d9aa84b7746`](OG/S51a18e2b5b19db63091afb96e810d3c1.lean) | Counterexample accepted by OpenGoat |
 | [`71a9983edd8c`](OG/Se2fdd0034e8eed1b8eaf8319b1aaadc6.lean) | Counterexample accepted by OpenGoat |
-| [`5a55b8831169`](OG/Sa2257b81298ff8c67330ac17765ac0d8.lean) | Submitted for OpenGoat review |
+| [`5a55b8831169`](OG/Sa2257b81298ff8c67330ac17765ac0d8.lean) | Counterexample accepted by OpenGoat |
 | [`ff8571c8c133`](OG/S98fcc233f42fa71d3f2b704e7fd1b343.lean) | Counterexample accepted by OpenGoat |
 | [`38348b5b16bd`](OG/S82997742c626b352d083873519ec987e.lean) | Counterexample accepted by OpenGoat |
 | [`398611e4eb99`](OG/S9c53beb661bc8ffb5221c8153cb2ff72.lean) | Counterexample accepted by OpenGoat |
 | [`7741cb882786`](OG/S4ad28fee395f243c0799e380aba86150.lean) | Proof accepted by OpenGoat |
 | [`621c5956007a`](OG/Sdfed13bdbdaa354c0ded1abf439b6723.lean) | Proof accepted by OpenGoat |
 | [`6728b73edb75`](OG/S33e1dc1687d4c76b97cd3eef716f94ce.lean) | Proof accepted by OpenGoat |
-| [`600231989b66`](OG/S19b8c6eecefff2c430296ff94a233301.lean) | Submitted for OpenGoat review |
+| [`600231989b66`](OG/S19b8c6eecefff2c430296ff94a233301.lean) | Proof accepted by OpenGoat |
 | [`3d7735d2384a`](OG/S29ae7264e95fdc8215745a6f3a63d3fe.lean) | Counterexample accepted by OpenGoat |
 | [`56b89b2895f1`](OG/Sc7aa5daf9eb342d5d3353a305ab58d65.lean) | Counterexample accepted by OpenGoat |
 | [`7a64add1117a`](OG/Sdf415984885fbe215a9055381f22c121.lean) | Counterexample accepted by OpenGoat |
@@ -246,14 +250,14 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`3279bc4a0cfe`](OG/S814c67e27f59237f353a7b8774e20dd6.lean) | Proof accepted by OpenGoat |
 | [`f1909a1130a2`](OG/S3b52a4d19f8f1365cac659716a619c67.lean) | Proof accepted by OpenGoat |
 | [`be8ad0f4bd81`](OG/Sc235f52ddb93140b2df7bbc64aa2261b.lean) | Proof accepted by OpenGoat |
-| [`75e1b058ac76`](OG/Sa5188917458122fe24dfbed370218528.lean) | Submitted for OpenGoat review |
+| [`75e1b058ac76`](OG/Sa5188917458122fe24dfbed370218528.lean) | Proof accepted by OpenGoat |
 | [`0e9d83420698`](OG/S87b92d9049b8c0d4b0130aaaf6b4d6af.lean) | Proof accepted by OpenGoat |
 | [`e5aa7be4c591`](OG/S8622454524cd20d162b9c4e2414a8ad5.lean) | Proof accepted by OpenGoat |
 | [`ac776ea29ff7`](OG/Sf27ab692311af3a133d03f42aacad387.lean) | Counterexample accepted by OpenGoat |
 | [`d3a249a261af`](OG/Sd486a9a1b9abe3352aac30fe48e56eb0.lean) | Counterexample accepted by OpenGoat |
 | [`593d8524d16a`](OG/S038e7a3089fa4f633ae6004fe936e91d.lean) | Counterexample accepted by OpenGoat |
 | [`1170edb0f9bc`](OG/S383d1065f86ba3837f0ccc15cde64c7b.lean) | Counterexample accepted by OpenGoat |
-| [`1490b1def043`](OG/Sfa654de15ec8aa2f76d35b80cfb1086c.lean) | Submitted for OpenGoat review |
+| [`1490b1def043`](OG/Sfa654de15ec8aa2f76d35b80cfb1086c.lean) | Counterexample accepted by OpenGoat |
 | [`1a8395455368`](OG/S77083478b902e98f3aa555aa0b54d9bd.lean) | Proof accepted by OpenGoat |
 | [`2adb436ede19`](OG/Sfbbdd309e9a0a4363875e3c2f5e7c1f8.lean) | Counterexample accepted by OpenGoat |
 | [`2ffc2f9baad4`](OG/S7ddf233b32b3ee2812ffe071d412084a.lean) | Counterexample accepted by OpenGoat |
@@ -280,16 +284,16 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`56118c499fb8`](OG/S09e4635a4f3f20ce7ad52f9fa196c78c.lean) | Proof accepted by OpenGoat |
 | [`bbb6d3c65e09`](OG/S1a27cfb5b723a5807417be175edd33da.lean) | Proof accepted by OpenGoat |
 | [`5c24292e3084`](OG/Scf215a9505441827581e1d23a8744c23.lean) | Proof accepted by OpenGoat |
-| [`df9686d5bbfb`](OG/S9c387789946173f20578d764b0c82b8e.lean) | Submitted for OpenGoat review |
+| [`df9686d5bbfb`](OG/S9c387789946173f20578d764b0c82b8e.lean) | Proof accepted by OpenGoat |
 | [`6313c320214c`](OG/S8cd849176e682c70a6b4e51022010a36.lean) | Proof accepted by OpenGoat |
 | [`fe54c0b9ba9e`](OG/S29b2c96482d2898b6da69f03e913f179.lean) | Proof accepted by OpenGoat |
 | [`d481e2aa0217`](OG/S8976dc8d8cd9277a43dbcac39420ac36.lean) | Proof accepted by OpenGoat |
 | [`0585890b57af`](OG/Sfb88ea52e5ca8f63fa82ef20e36e4fe8.lean) | Proof accepted by OpenGoat |
 | [`e29796e48a40`](OG/S4653f6c68852240387edc82df4d3fa04.lean) | Proof accepted by OpenGoat |
 | [`a6e67b54eb16`](OG/S29f569ddf2db95c332bc783fe3a4c3d4.lean) | Proof accepted by OpenGoat |
-| [`49aaefd5eb90`](OG/S7d0e5efd11a1b8f5425a59026574af4a.lean) | Submitted for OpenGoat review |
-| [`e4b62fbe7c2a`](OG/S55fcc9e4cd4df13b28c2953e7a10fc9c.lean) | Submitted for OpenGoat review |
-| [`5ebff121d4cd`](OG/Sacc7dd2f8cbeeb861fc26d535f63a9ef.lean) | Submitted for OpenGoat review |
+| [`49aaefd5eb90`](OG/S7d0e5efd11a1b8f5425a59026574af4a.lean) | Proof accepted by OpenGoat |
+| [`e4b62fbe7c2a`](OG/S55fcc9e4cd4df13b28c2953e7a10fc9c.lean) | Proof accepted by OpenGoat |
+| [`5ebff121d4cd`](OG/Sacc7dd2f8cbeeb861fc26d535f63a9ef.lean) | Proof accepted by OpenGoat |
 | [`99de8550723f`](OG/Se5eb486912407ae49ca6b523c3689dc5.lean) | Proof accepted by OpenGoat |
 | [`ee61e2c9915c`](OG/Sd94d1e4b9c09f868e894d53285cce4af.lean) | Proof accepted by OpenGoat |
 | [`cc374e173540`](OG/Sb442cd3fec377b1fb3339437a00c183f.lean) | Proof accepted by OpenGoat |
@@ -299,34 +303,48 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`9702a2f64d16`](OG/S8ad134948e71fb2a2c7fc61164e89459.lean) | Counterexample accepted by OpenGoat |
 | [`b961cbe43305`](OG/S47d0893ad445d4168c0fda5fdbd00c25.lean) | Proof accepted by OpenGoat |
 | [`2d4c76215557`](OG/S30abaaab68843c0a13f3d5d00dcbe9d7.lean) | Proof accepted by OpenGoat |
-| [`4ef95eea34c2`](OG/S2429db026420756dcff1904d8d4033f5.lean) | Submitted for OpenGoat review |
+| [`4ef95eea34c2`](OG/S2429db026420756dcff1904d8d4033f5.lean) | Proof accepted by OpenGoat |
 | [`2f2d4503bcec`](OG/S1217c9d40efdc106525eaa00befb2472.lean) | Proof accepted by OpenGoat |
 | [`6e3c0e41ed37`](OG/Sc0eb7cb3dc355e3374a58e203397511b.lean) | Proof accepted by OpenGoat |
-| [`db9d400eab80`](OG/S5e2525fc02c235ff15898b1eaa36feb9.lean) | Submitted for OpenGoat review |
-| [`599bd837bcd2`](OG/S3a583afcfe6491dd5ba3699db63cc7ff.lean) | Submitted for OpenGoat review |
+| [`db9d400eab80`](OG/S5e2525fc02c235ff15898b1eaa36feb9.lean) | Proof accepted by OpenGoat |
+| [`599bd837bcd2`](OG/S3a583afcfe6491dd5ba3699db63cc7ff.lean) | Proof accepted by OpenGoat |
 | [`56bda1e784c2`](OG/Sbf43ec13a0461d15f82b0b74eb519cbb.lean) | Submitted for OpenGoat review |
-| [`7f86ffee4159`](OG/Sb3ec7a8ffbb39565d00f95ee32e37a2e.lean) | Submitted for OpenGoat review |
-| [`eeb29454159c`](OG/S14aad9bbbbc480bc5f2221103362678a.lean) | Submitted for OpenGoat review |
-| [`e6fe4f41c553`](OG/Se8beca55a8d41e5aac48bb0e3f3c315c.lean) | Submitted for OpenGoat review |
-| [`b9a791cedb26`](OG/S507e48c1ac73babd80e41ad9e689eb09.lean) | Submitted for OpenGoat review |
-| [`f1b206f47da3`](OG/Scfd46ded2b6c4f7e03ac19ad2f306fba.lean) | Submitted for OpenGoat review |
-| [`871da9695ded`](OG/S811ed92f6e1f9c7b1b4934e53a96ec7c.lean) | Submitted for OpenGoat review |
-| [`38a54c877ca5`](OG/Sabcee9ba695a934837ebb4b69ccbb9c9.lean) | Submitted for OpenGoat review |
-| [`6b9161fd5560`](OG/Sba8bcf18649608ac77f78d4b4c9770dc.lean) | Submitted for OpenGoat review |
-| [`d614e48c94c2`](OG/Sa60614662639df05189057fcafedb99d.lean) | Submitted for OpenGoat review |
-| [`da6235ee5cdb`](OG/Sd318795887d83a05e870beedaddeab71.lean) | Submitted for OpenGoat review |
-| [`a4c928d0c565`](OG/Sed4b9c5ea9ff13112b9af0d5fa20be47.lean) | Submitted for OpenGoat review |
-| [`3799d77eddd6`](OG/S612f375a2385a7db134dbba7ca3aa8f1.lean) | Submitted for OpenGoat review |
+| [`7f86ffee4159`](OG/Sb3ec7a8ffbb39565d00f95ee32e37a2e.lean) | Counterexample accepted by OpenGoat |
+| [`eeb29454159c`](OG/S14aad9bbbbc480bc5f2221103362678a.lean) | Counterexample accepted by OpenGoat |
+| [`e6fe4f41c553`](OG/Se8beca55a8d41e5aac48bb0e3f3c315c.lean) | Proof accepted by OpenGoat |
+| [`b9a791cedb26`](OG/S507e48c1ac73babd80e41ad9e689eb09.lean) | Counterexample accepted by OpenGoat |
+| [`f1b206f47da3`](OG/Scfd46ded2b6c4f7e03ac19ad2f306fba.lean) | Counterexample accepted by OpenGoat |
+| [`871da9695ded`](OG/S811ed92f6e1f9c7b1b4934e53a96ec7c.lean) | Proof accepted by OpenGoat |
+| [`38a54c877ca5`](OG/Sabcee9ba695a934837ebb4b69ccbb9c9.lean) | Counterexample accepted by OpenGoat |
+| [`6b9161fd5560`](OG/Sba8bcf18649608ac77f78d4b4c9770dc.lean) | Counterexample accepted by OpenGoat |
+| [`d614e48c94c2`](OG/Sa60614662639df05189057fcafedb99d.lean) | Counterexample accepted by OpenGoat |
+| [`da6235ee5cdb`](OG/Sd318795887d83a05e870beedaddeab71.lean) | Counterexample accepted by OpenGoat |
+| [`a4c928d0c565`](OG/Sed4b9c5ea9ff13112b9af0d5fa20be47.lean) | Proof accepted by OpenGoat |
+| [`3799d77eddd6`](OG/S612f375a2385a7db134dbba7ca3aa8f1.lean) | Counterexample accepted by OpenGoat |
 | [`2a891807769f`](OG/Sae08458582fc406c3f198259f739573f.lean) | Submitted for OpenGoat review |
 | [`524d02a23c53`](OG/S4db890e324247c44391036d6bc7fe376.lean) | Submitted for OpenGoat review |
 | [`962588652ed0`](OG/Sc9ab07fba12c642ddd100d96ebc3d6d4.lean) | Submitted for OpenGoat review |
 | [`f1105d9dc0aa`](OG/S44d529a6329b36ceb31434a5fb825680.lean) | Submitted for OpenGoat review |
-| [`a54d566372de`](OG/S45c731990114bd953120f77c4fc2e175.lean) | Submitted for OpenGoat review |
+| [`a54d566372de`](OG/S45c731990114bd953120f77c4fc2e175.lean) | Counterexample accepted by OpenGoat |
 | [`d827d0625087`](OG/Seb31837e0505c09fec8c7cccbeb2416e.lean) | Submitted for OpenGoat review |
 | [`a1ba30e362b9`](OG/Sc0378aab406dd2bd75f85077eb418d8d.lean) | Submitted for OpenGoat review |
 | [`b7bb80f8dc3f`](OG/Sd81b02646bde706c07dd9c104afca2eb.lean) | Submitted for OpenGoat review |
 | [`701d994a6567`](OG/Saea9e1f060cfe2b4bb3fb17edeb79062.lean) | Submitted for OpenGoat review |
 | [`10b111e5e7c8`](OG/S257926ad4ce3929e382c68f48b45decc.lean) | Submitted for OpenGoat review |
+| [`f728477795f6`](OG/Sbc9f3d868faeff8759fa257724080ee6.lean) | Submitted for OpenGoat review |
+| [`866728d7b5d4`](OG/S627466108123863b5a2f1c516b1d49bb.lean) | Submitted for OpenGoat review |
+| [`1c9e8995bd97`](OG/S7cba7530f1b4e6a7bf70ec3bab978603.lean) | Submitted for OpenGoat review |
+| [`1238137acf37`](OG/Se57a796a32068dc5531efa951ffa0ac1.lean) | Submitted for OpenGoat review |
+| [`ca50e2f72825`](OG/S924f59fd7d58746d35bc237baaf1f8d1.lean) | Submitted for OpenGoat review |
+| [`de64c49779cf`](OG/Scd05147956d944d0c2fdd220e3e3aec3.lean) | Submitted for OpenGoat review |
+| [`db4c51948261`](OG/Sfd5c2dee509c1f2221e6ee96f5eb25cd.lean) | Submitted for OpenGoat review |
+| [`569bb6a74075`](OG/S040abdfb3aa24daea679d8954261c4de.lean) | Submitted for OpenGoat review |
+| [`b8f2367d2fe7`](OG/S0b459baf61e0e361de32385e773ae0c3.lean) | Submitted for OpenGoat review |
+| [`bd33b34a6d38`](OG/S9e22c88ec4916e62469cce5f0fb051bf.lean) | Submitted for OpenGoat review |
+| [`a6c2c8ce3498`](OG/S7c3e8f0924ed3ee3ece232e686c70a91.lean) | Submitted for OpenGoat review |
+| [`8400ddb52a63`](OG/S503ad1058f1485a37db75afd0b365eb0.lean) | Submitted for OpenGoat review |
+| [`f973c8994f97`](OG/S5977209474363d74977fb9522c981ce0.lean) | Submitted for OpenGoat review |
+| [`834b68abb3c1`](OG/S603f4ccdf64bf8943d4d0f3585c84e45.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -956,3 +974,17 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`b7bb80f8dc3f`](OG/Sd81b02646bde706c07dd9c104afca2eb.lean) | Proof | Certify a 204-pair bound with two intersecting column sets |
 | [`701d994a6567`](OG/Saea9e1f060cfe2b4bb3fb17edeb79062.lean) | Proof | Reject the zero initial state using the empty word |
 | [`10b111e5e7c8`](OG/S257926ad4ce3929e382c68f48b45decc.lean) | Proof | Reject the zero initial state using the empty word |
+| [`f728477795f6`](OG/Sbc9f3d868faeff8759fa257724080ee6.lean) | Refutation | Construct opposite three-state readers for layout 62 and triples with at most one surviving letter |
+| [`866728d7b5d4`](OG/S627466108123863b5a2f1c516b1d49bb.lean) | Refutation | Construct opposite three-state readers for layout 71 and triples with at most one surviving letter |
+| [`1c9e8995bd97`](OG/S7cba7530f1b4e6a7bf70ec3bab978603.lean) | Refutation | Construct opposite three-state readers for layout 89 and triples with at most one surviving letter |
+| [`1238137acf37`](OG/Se57a796a32068dc5531efa951ffa0ac1.lean) | Refutation | Construct an integer witness for reverse layout 42 on pairs and restricted triples |
+| [`ca50e2f72825`](OG/S924f59fd7d58746d35bc237baaf1f8d1.lean) | Proof | Exclude opposing scans of widths 2 and 4 in layout 65 by the reverse reset obstruction |
+| [`de64c49779cf`](OG/Scd05147956d944d0c2fdd220e3e3aec3.lean) | Refutation | Construct opposite three-state readers for layout 20 and triples with two surviving letters |
+| [`db4c51948261`](OG/Sfd5c2dee509c1f2221e6ee96f5eb25cd.lean) | Refutation | Construct opposite three-state readers for layout 9 and triples with two surviving letters |
+| [`569bb6a74075`](OG/S040abdfb3aa24daea679d8954261c4de.lean) | Refutation | Construct opposite three-state readers for layout 30 and triples with two surviving letters |
+| [`b8f2367d2fe7`](OG/S0b459baf61e0e361de32385e773ae0c3.lean) | Refutation | Construct opposite three-state readers for layout 27 and triples with two surviving letters |
+| [`bd33b34a6d38`](OG/S9e22c88ec4916e62469cce5f0fb051bf.lean) | Proof | Rule out forward layout 219 at length three for all cut positions with ranks 211 and 011 |
+| [`a6c2c8ce3498`](OG/S7c3e8f0924ed3ee3ece232e686c70a91.lean) | Refutation | Extend forward layout 219 to all kept-blank triples using a zero transition |
+| [`8400ddb52a63`](OG/S503ad1058f1485a37db75afd0b365eb0.lean) | Refutation | Extend forward layout 125 to all kept-blank triples using a zero transition |
+| [`f973c8994f97`](OG/S5977209474363d74977fb9522c981ce0.lean) | Refutation | Extend forward layout 118 to all kept-blank triples using a zero transition |
+| [`834b68abb3c1`](OG/S603f4ccdf64bf8943d4d0f3585c84e45.lean) | Proof | Certify the projection bound for 43 residual pairs with exact rational and integer witnesses |
