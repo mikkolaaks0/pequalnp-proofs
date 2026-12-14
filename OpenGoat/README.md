@@ -2,10 +2,11 @@
 
 13–14 December 2026 UTC · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **594 checked answers** to individual OpenGoat tasks and **seven conditional reductions**. 425 files prove the stated proposition and 169 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The seventh separates 43 marked edge pairs into four groups. The P versus NP question remains open.
+This batch contains **594 checked answers** to individual OpenGoat tasks and **eight conditional reductions**. 425 files prove the stated proposition and 169 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The seventh separates 43 marked edge pairs into four groups. The eighth reduces a weight inequality on six-row supports to four lists covering 571 cases. The P versus NP question remains open.
 
 ## Where to start
 
+- [Six-row certificates](Certificates/AG3133) include explicit rational weights for every qualifying support. Lean verifies the reduction to four lists. The Python verifier checks 206,077,897 rectangle inequalities with integer arithmetic. The four groups of weight statements still need Lean proofs.
 - **Reverse scans of arbitrary right width.** [The rank-one obstruction](OG/S924f59fd7d58746d35bc237baaf1f8d1.lean) applies to a left reader of width two. With three colours and rank bounds at most one on both sides, the two readers cannot pass all word tests with at most one blank. The proof covers every allowed cut. It uses no upper bound on the number of right states.
 - **Two kinds of short tests.** [An opposite-scan example](OG/Scd05147956d944d0c2fdd220e3e3aec3.lean) passes every pair and all triples with at least two kept letters. [A different construction](OG/Sbc9f3d868faeff8759fa257724080ee6.lean) handles all pairs and triples with at most one kept letter. Each allows at most one blank. The witnesses depend on the test family. Combining the tests would require a single witness for both.
 - **A blank that stops the reader.** The [forward construction](OG/S7c3e8f0924ed3ee3ece232e686c70a91.lean) uses a zero transition for a kept blank. The argument for these words works at any length. Short words without a kept blank are checked separately.
@@ -424,7 +425,7 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`2fcd09a588ec`](OG/Se5cf83747fbcec355f57f6028c345a75.lean) | Counterexample accepted by OpenGoat |
 | [`638c41e7508b`](OG/S0c0e395a86f943ca4890e85ab107d931.lean) | Counterexample accepted by OpenGoat |
 | [`4a49bcdd4c29`](OG/Scce1cbecb58c50e7244e1f30042e7f74.lean) | Counterexample accepted by OpenGoat |
-| [`accc3fc322ef`](OG/S4acd9c63afe04e17a1d1a504336d0814.lean) | Submitted, OpenGoat lists the check as delayed |
+| [`accc3fc322ef`](OG/S4acd9c63afe04e17a1d1a504336d0814.lean) | Local check passed, rejected by OpenGoat |
 | [`9117653ed4b9`](OG/S363c7a5579b945a579c4bc6e34adeb5b.lean) | Proof accepted by OpenGoat |
 | [`22bcac0fb72e`](OG/S24480d683749d18a0133c74cf2c236be.lean) | Proof accepted by OpenGoat |
 | [`0f0a845e1058`](OG/S7399632993ddae300881426f5fb46785.lean) | Proof accepted by OpenGoat |
@@ -495,20 +496,20 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`090d42371171`](OG/S2224d2a41117b89c6cca622bf75da990.lean) | Proof accepted by OpenGoat |
 | [`34a42cb7813c`](OG/S6482cde103a327afbcb0f575e0e190d8.lean) | Proof accepted by OpenGoat |
 | [`bf17699c98bb`](OG/S8daf0b7e4cb6293c94d5beb4d3a4711b.lean) | Proof accepted by OpenGoat |
-| [`f1ffabb37210`](OG/Sa9d5feb7b78bc317dbaa63c7f0c0f450.lean) | Submitted for OpenGoat review |
+| [`f1ffabb37210`](OG/Sa9d5feb7b78bc317dbaa63c7f0c0f450.lean) | Proof accepted by OpenGoat |
 | [`2d39f4e8469a`](OG/S2a1b688af095cce454b043a218ad8b43.lean) | Proof accepted by OpenGoat |
 | [`46813473be68`](OG/Sb9989bfb49d6d189e5471291e8f69b04.lean) | Counterexample accepted by OpenGoat |
 | [`331a61b74032`](OG/Se920a8c15e79fd2c19bb928103f2ff0a.lean) | Proof accepted by OpenGoat |
 | [`65c65b06d0e7`](OG/S39889fa822ae989bc42be6a4ecaaff3f.lean) | Proof accepted by OpenGoat |
 | [`89f2104334ae`](OG/Sfa4ddc8ca6a3a74ba8722df27a049acd.lean) | Proof accepted by OpenGoat |
-| [`a8dae4d72bec`](OG/S4fdbc7475b0d90d47e239875357e1985.lean) | Submitted for OpenGoat review |
-| [`5e3a50fbe515`](OG/Sa0f8c5db5fd48da74dfff516bfcf164f.lean) | Submitted for OpenGoat review |
+| [`a8dae4d72bec`](OG/S4fdbc7475b0d90d47e239875357e1985.lean) | Counterexample accepted by OpenGoat |
+| [`5e3a50fbe515`](OG/Sa0f8c5db5fd48da74dfff516bfcf164f.lean) | Counterexample accepted by OpenGoat |
 | [`a3a080329b5f`](OG/Sdeabea65c3f3b196a306a063756d9566.lean) | Submitted for OpenGoat review |
 | [`bd13cb8eb7b7`](OG/S95962ade33823532b8a210507e32152f.lean) | Proof accepted by OpenGoat |
 | [`52f93172baf2`](OG/S451dfcc8b0f0815fd38a158942bd6f59.lean) | Counterexample accepted by OpenGoat |
 | [`d2c2db849217`](OG/S4f31d2080df18f9e321f3e5cd455af01.lean) | Proof accepted by OpenGoat |
 | [`0ea2b77a297e`](OG/S30094fde441be8e3b3fd2fabe4c937eb.lean) | Proof accepted by OpenGoat |
-| [`3a4de5687025`](OG/Sd1c5bb6e0bf3b2bed3fc015e7da6b35f.lean) | Submitted for OpenGoat review |
+| [`3a4de5687025`](OG/Sd1c5bb6e0bf3b2bed3fc015e7da6b35f.lean) | Proof accepted by OpenGoat |
 | [`93a83481ef4f`](OG/Sc67d08ab47794b76c346ca17a918bd59.lean) | Submitted for OpenGoat review |
 | [`81640694bde2`](OG/S2879618b5aac729aa69786eb724ad42a.lean) | Submitted for OpenGoat review |
 | [`563e41d7102c`](OG/Sb56f4911cc6466e10d4a5f7330b46ae7.lean) | Submitted for OpenGoat review |
@@ -538,6 +539,7 @@ The task answers and reductions are standalone Lean sources checked individually
 | [a10b98f70ca6](OG/Split/S56ffc3ef0132835424d1146751ed2db0.lean) | Certified reduction accepted by OpenGoat. |
 | [db80e0a09121](OG/Split/Se983092b088d1bb2c3bba1b4e3f5f137.lean) | Certified reduction accepted by OpenGoat. |
 | [6a53e27c3a52](OG/Split/S1d9bcc2ac04d0650553e69d766e119ba.lean) | Four cases for the internal marked edges. Local check passed. OpenGoat accepted the reduction. |
+| [3133b4b4464c](OG/Split/Sba7e52be856c1278fd74d8084584b724.lean) | Six-row weight problem. The [tables and integer verifier](Certificates/AG3133) check every case. Submitted for review. |
 | Remaining 161 answers | Local Lean check and GitHub publication only. The OpenGoat board listed none as open at review. Individual public records showed 89 accepted and 68 verified with other file hashes, three moot and one settled. These are public task states. No service credit is claimed for these files. |
 
 The [singleton-row reduction](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) replaces unknown maximal rectangles with row sets and groups eight initial column masks into four pairs. It also proves that at least one of the eleven remaining rectangles must have height ≥ 7 or width ≥ 10. Otherwise 67 required row memberships would have to fit in at most 66 places.
