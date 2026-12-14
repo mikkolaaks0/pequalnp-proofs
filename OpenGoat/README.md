@@ -2,10 +2,12 @@
 
 13–14 December 2026 UTC · [mikkolaaks0](https://github.com/mikkolaaks0) · Lean 4.36.0
 
-This batch contains **255 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 243 files prove the stated proposition and 12 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
+This batch contains **261 checked answers** to individual OpenGoat tasks and **six conditional reductions**. 248 files prove the stated proposition and 13 prove its negation. The first reduction has four hypotheses, each covering two cases. The second is an intermediate step toward a full proof included in this archive. The third led to a counterexample for the layout 74 subproblem. The fourth separates a seven-vertex problem into three residue cases. The fifth uses degree divisibility and sum constraints to reduce 330 multisets to 25. The sixth handles the two-row obstructions in layout 660. The P versus NP question remains open.
 
 ## Where to start
 
+- **What do short tests miss?** For layout 12, [explicit integer matrices](OG/Scc115bd885aaf90ec3ade56074794f79.lean) pass all 207 tests on words of length at most two with at most one blank. [The unrestricted proof](OG/Sae5acc04d735560fb4fa261f2b6e18fa.lean) rules out every choice of such matrices for all word lengths. Its theorem `ForwardPair.coordinate` allows any finite width on the right, with a blank-equivalent colour there and rank-one updates for the other two colours on each side.
+- **Thirteen ovals leave incompatible gaps.** [The finite geometry argument](OG/S0476a5a6ee426c25ba1c3b3252f6f51b.lean) rules out completing thirteen large rectangles with just one more rectangle.
 - **Six letters suffice in opposite directions.** [The proof for layout 11](OG/Sc83acf94ca173b62264f3e3b0d0ef8a0.lean) contains `Opposite.coordinate`. The forward reader has width two. The reverse reader can have any finite width if it treats one colour as a blank and meets the two rank-one conditions. A pair of prefix tests forces two different one-dimensional images on the forward side. The final contradiction uses a repeated colour.
 - **A bound for twelve ovals.** [The affine plane proof](OG/S587b2d9504e809e59aad52f4b581b67d.lean) gives each oval four units to distribute among its fully covered points of degree three. The verified local configurations force every such point to receive at least seven. The total budget of 48 allows at most six such points.
 - **Three colours in four dimensions.** [The mixed-pair argument](OG/Seff6e8b3f5c9cb1ab8cbf2211d3873df.lean) reserves three independent directions for the three equal-colour pairs. Mixed pairs can then use only one further direction. The three rank-one changes would have to erase three different coordinates of the same nonzero test result. The contradiction uses short words only.
@@ -68,7 +70,7 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`06ad6a810e14`](OG/Sc3ce04ccc2e4c69cb8fc0658e6933fac.lean) | Counterexample accepted by OpenGoat |
 | [`670f24ddc668`](OG/S9fbcf8f1e2fc09b1840449ae4234a493.lean) | Proof accepted by OpenGoat |
 | [`49f366e362c4`](OG/S0b18da183ec4b606fb3f15f7ffb7d04d.lean) | Proof accepted by OpenGoat |
-| [`6a53e27c3a52`](OG/S1d9bcc2ac04d0650553e69d766e119ba.lean) | Local check passed, server timed out |
+| [`6a53e27c3a52`](OG/S1d9bcc2ac04d0650553e69d766e119ba.lean) | Submitted for OpenGoat review |
 | [`5eeba4b84ab9`](OG/S959bb8d8762e5259c53a40aa00538551.lean) | Proof accepted by OpenGoat |
 | [`82b2c3350fa3`](OG/S83c99eb4e8cf0dcdcbbaa226a395b33e.lean) | Proof accepted by OpenGoat |
 | [`97f6c702dd5d`](OG/S7b7625f2cd7e7988eb2c30678457d002.lean) | Counterexample accepted by OpenGoat |
@@ -145,11 +147,17 @@ The task answers and reductions are standalone Lean sources checked individually
 | [`a711d11cd674`](OG/Sbcce8709dbc8652ae37df1db837c4ea6.lean) | Submitted for OpenGoat review |
 | [`9c223952f5ae`](OG/Sea1a08253467b13056c3d92756ed06cd.lean) | Proof accepted by OpenGoat |
 | [`ff8fa7cbd286`](OG/S7775900432bcca52307ea4782937a47a.lean) | Proof accepted by OpenGoat |
-| [`44a00d3e9a16`](OG/S22971456568afa4f10112b8564812f81.lean) | Submitted for OpenGoat review |
-| [`3ff6f8345645`](OG/Seff6e8b3f5c9cb1ab8cbf2211d3873df.lean) | Submitted for OpenGoat review |
-| [`0422c10defca`](OG/Sc83acf94ca173b62264f3e3b0d0ef8a0.lean) | Submitted for OpenGoat review |
+| [`44a00d3e9a16`](OG/S22971456568afa4f10112b8564812f81.lean) | Proof accepted by OpenGoat |
+| [`3ff6f8345645`](OG/Seff6e8b3f5c9cb1ab8cbf2211d3873df.lean) | Proof accepted by OpenGoat |
+| [`0422c10defca`](OG/Sc83acf94ca173b62264f3e3b0d0ef8a0.lean) | Proof accepted by OpenGoat |
 | [`b693dee4c172`](OG/S8656da5a5c9e13ba71fa05bcd96bb977.lean) | Submitted for OpenGoat review |
 | [`3234a3c36cae`](OG/S587b2d9504e809e59aad52f4b581b67d.lean) | Submitted for OpenGoat review |
+| [`64c4101466b8`](OG/S7b87c76471d3e61928f8d14e94e5d160.lean) | Submitted for OpenGoat review |
+| [`dda2ad83974b`](OG/S07abafe7bcc7a4fd5ce3ad2ea3da34e2.lean) | Submitted for OpenGoat review |
+| [`bced59ecbf7a`](OG/S0476a5a6ee426c25ba1c3b3252f6f51b.lean) | Submitted for OpenGoat review |
+| [`29f06c4dfff1`](OG/S23f97cab4df0afb514fef153fb8f74fd.lean) | Submitted for OpenGoat review |
+| [`dfc26a6f54d3`](OG/Scc115bd885aaf90ec3ade56074794f79.lean) | Submitted for OpenGoat review |
+| [`c67bc32a1d01`](OG/Sae5acc04d735560fb4fa261f2b6e18fa.lean) | Submitted for OpenGoat review |
 | [`252386dd1bef`](OG/Split/S1e3513cb875ed709ae1b116fe0c5255e.lean) | Certified split accepted by OpenGoat. This split alone does not prove its parent. |
 | [`d14b50858d3e`](OG/Split/S22e19a1383e89d76147357836cea5a02.lean) | Intermediate file. The full proof of this task is listed above. |
 | [d1867b5015cb](OG/Split/S38ebdb4b6ac4ce1a87a2ae8f7b8862d4.lean) | Certified reduction accepted by OpenGoat. |
@@ -467,7 +475,7 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`475a92014883`](OG/Sa4b9063541ef110bd117d2b70e8eb133.lean) | Proof | Rule out all 34 six-spoke multisets by bit sums and weighted edge counts |
 | [`97b94aec8630`](OG/S8bab48168822c6ae7969fa663c7eecc5.lean) | Proof | Settle 185 mixed spoke distributions with kernel-checked row and edge certificates |
 | [`49f366e362c4`](OG/S0b18da183ec4b606fb3f15f7ffb7d04d.lean) | Proof | Prove the six-marked-vertex obstruction on seven vertices in full |
-| [`6a53e27c3a52`](OG/S1d9bcc2ac04d0650553e69d766e119ba.lean) | Proof | Force the incident edges at all three marked vertices and close the divisor obstruction |
+| [`6a53e27c3a52`](OG/S1d9bcc2ac04d0650553e69d766e119ba.lean) | Proof | Reduce the integer certificates for the three marked vertices |
 
 ### Linear algebra and weighted certificates
 
@@ -567,6 +575,7 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`6cb4feab68f3`](OG/Sb3d1ee009295e67ae7dbf4a7c84e8db6.lean) | Proof | Exclude width-two bilinear layout 740 using opposite blank transitions and a rank-one update |
 | [`b76fbd8a4b3e`](OG/S5cfbdff1c2d142a96ca5355c4deb1909.lean) | Proof | Exclude width-two bilinear layout 751 using opposite blank transitions and a rank-one update |
 | [`8a0024a6a5f4`](OG/S6722e78671acd7b7ff3f5d4cdf33129f.lean) | Proof | Exclude width-two bilinear layout 552 by a single blank-equivalent colour |
+| [`64c4101466b8`](OG/S7b87c76471d3e61928f8d14e94e5d160.lean) | Proof | Exclude opposite width-two by width-three readers without the extra determinant assumptions |
 
 ### Bilinear scores in dimensions two and four
 
@@ -584,6 +593,8 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | [`3ff6f8345645`](OG/Seff6e8b3f5c9cb1ab8cbf2211d3873df.lean) | Proof | Exclude width-two by width-four layout 22 via the common kernel of mixed pairs |
 | [`0422c10defca`](OG/Sc83acf94ca173b62264f3e3b0d0ef8a0.lean) | Proof | Exclude opposite width-two by width-four layout 11 using at most six letters |
 | [`b693dee4c172`](OG/S8656da5a5c9e13ba71fa05bcd96bb977.lean) | Proof | Exclude width-two by width-four layout 52 with forward directions using two blank-equivalent colours |
+| [`29f06c4dfff1`](OG/S23f97cab4df0afb514fef153fb8f74fd.lean) | Proof | Exclude forward width-two by width-four layout 5 by stabilizing the flag actions |
+| [`c67bc32a1d01`](OG/Sae5acc04d735560fb4fa261f2b6e18fa.lean) | Proof | Exclude forward width-two by width-four layout 12 by stabilizing the flag actions |
 
 ### Recovering SAT assignments
 
@@ -614,3 +625,6 @@ Run `lean -j2 TwoLetters116.lean` to check the sharp bound. `ShortWords.counts` 
 | Task | Result | Lean statement |
 | --- | --- | --- |
 | [`3234a3c36cae`](OG/S587b2d9504e809e59aad52f4b581b67d.lean) | Proof | Bound the number of fully covered degree-three points among twelve affine ovals |
+| [`dda2ad83974b`](OG/S07abafe7bcc7a4fd5ce3ad2ea3da34e2.lean) | Proof | Force single-step stabilization in the ab, bc, bd scan from nine short tests |
+| [`bced59ecbf7a`](OG/S0476a5a6ee426c25ba1c3b3252f6f51b.lean) | Proof | Show that thirteen affine ovals leave gaps that no one rectangle can cover |
+| [`dfc26a6f54d3`](OG/Scc115bd885aaf90ec3ade56074794f79.lean) | Refutation | Construct an integer witness for forward layout 12 through length two |
