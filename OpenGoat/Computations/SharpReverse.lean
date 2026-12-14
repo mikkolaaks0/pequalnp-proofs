@@ -15,9 +15,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Tactic.Linarith
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.RingTheory.Noetherian.Orzech
-import Mathlib.RingTheory.PrincipalIdealDomain
 
 /- The two-dimensional reader sees the word in order, and the other
    reader sees it in reverse. The latter identifies colour 0 with
@@ -563,33 +560,6 @@ structure ShapeA (A : L → EndV) : Prop where
   colour : ∀ i, i ≠ (0 : K) → Small (A (F i) - A D)
 
 end
-
-open Function
-
-variable {M : Type} [AddCommGroup M] [IsNoetherian ℤ M]
-
-/- An injective endomorphism reaches a nonzero multiple of each point.
-   Otherwise the missing direction gives an embedding of M × ℤ into M. -/
-private theorem multiple {T : Module.End ℤ M} (hT : Injective T) (y : M) :
-    ∃ (d : ℤ) (z : M), d ≠ 0 ∧ T z = d • y := by
-  by_contra fail
-  let f : M × ℤ →ₗ[ℤ] M :=
-    T.comp (LinearMap.fst ℤ M ℤ) - (LinearMap.snd ℤ M ℤ).smulRight y
-  have inj : Injective f := by
-    apply LinearMap.ker_eq_bot.mp
-    apply LinearMap.ker_eq_bot'.mpr
-    rintro ⟨z,d⟩ h
-    change T z - d • y = 0 at h
-    have e := sub_eq_zero.mp h
-    have eq : d = 0 := by
-      by_contra ne
-      exact fail ⟨d,z,ne,e⟩
-    subst d
-    have ez : z = 0 := hT (by rw [e,zero_smul,map_zero])
-    rw [ez]
-    rfl
-  have : Subsingleton ℤ := IsNoetherian.subsingleton_of_prod_injective f inj
-  exact one_ne_zero (Subsingleton.elim (1 : ℤ) 0)
 
 
 /- Plane geometry. All statements are about integer-valued tests. -/
@@ -1224,155 +1194,346 @@ theorem secondRed (d : Shifted A B x y u v C) (hi : i ≠ 0)
   obtain ⟨j,hj,ne⟩ := twoOthers i
   exact fun h => d.hot hi hj ne wide ((h.map (A (F i))) _ (d.cold hi hj ne wide))
 
-theorem nonzero (d : Shifted A B x y u v C) (hi : i ≠ 0)
-    (wide : ¬ Small (A (F i))) : B (F 0) (B (F i) y) ≠ 0 := by
-  obtain ⟨j,hj,ne⟩ := twoOthers i
-  let w := A (F i) (A (G 0) (A (F 0) x))
-  intro e
-  have h := d.wrong hi hj ne wide w
-  rw [shifted d.shape,e,map_zero,LinearMap.zero_apply,zero_add] at h
-  exact d.hot hi hj ne wide ((mul_eq_zero.mp h).resolve_left (d.diag hi).1)
 
 end Shifted
 
-/- Four independent right states span up to integer multiples.
-   Three of them are singled out successively by the given tests. -/
-abbrev Form4 := W 4 →ₗ[ℤ] ℤ
+theorem Works.M (ok : Works A B x y C) (i : K) :
+    Only (rows C (B (F i) y)) (A (F i) x) i := ok.single i
 
-def columns (a b c d : W 4) : EndW 4 where
-  toFun := fun z => z 0 • a + z 1 • b + z 2 • c + z 3 • d
-  map_add' := by
-    intro z w
-    simp only [Pi.add_apply,add_smul]
-    ac_rfl
-  map_smul' := by
-    intro r z
-    change (r * z 0) • a + (r * z 1) • b + (r * z 2) • c + (r * z 3) • d =
-      r • (z 0 • a + z 1 • b + z 2 • c + z 3 • d)
-    simp only [mul_smul,smul_add]
+theorem Works.MM (ok : Works A B x y C) (i : K) :
+    Only (rows C (B (F i) (B (F i) y))) (A (F i) (A (F i) x)) i := ok.duo i
 
-structure Frame4 (a b c d : W 4) (p q r : Form4) : Prop where
-  pa : p a ≠ 0
-  pb : p b = 0
-  pc : p c = 0
-  pd : p d = 0
-  qb : q b ≠ 0
-  qc : q c = 0
-  qd : q d = 0
-  rc : r c ≠ 0
-  rd : r d = 0
-  nd : d ≠ 0
+theorem Works.MN (ok : Works A B x y C) (ne : i ≠ j) :
+    ∀ k, C k (B (F i) (B (F j) y)) (A (F j) (A (F i) x)) = 0 := by
+  intro k
+  by_contra hn
+  have h := (ok [F i,F j] (by simp [F]) (by simp) k).mp hn
+  have e : i = k := Option.some.inj ((h (F i) (by simp)).resolve_left (by simp))
+  have f : j = k := Option.some.inj ((h (F j) (by simp)).resolve_left (by simp))
+  exact ne (e.trans f.symm)
 
-namespace Frame4
-
-variable {a b c d : W 4} {p q r : Form4}
-
-theorem reduce (e : Frame4 a b c d p q r) (z : W 4)
-    (hp : p (columns a b c d z) = 0) (hq : q (columns a b c d z) = 0)
-    (hr : r (columns a b c d z) = 0) : z 0 = 0 ∧ z 1 = 0 ∧ z 2 = 0 := by
-  change p (z 0 • a + z 1 • b + z 2 • c + z 3 • d) = 0 at hp
-  change q (z 0 • a + z 1 • b + z 2 • c + z 3 • d) = 0 at hq
-  change r (z 0 • a + z 1 • b + z 2 • c + z 3 • d) = 0 at hr
-  simp only [map_add,map_smul,smul_eq_mul,e.pb,e.pc,e.pd,mul_zero,add_zero] at hp
-  have h0 := (mul_eq_zero.mp hp).resolve_right e.pa
-  simp only [h0,zero_smul,zero_add,map_add,map_smul,smul_eq_mul,e.qc,e.qd,mul_zero,add_zero] at hq
-  have h1 := (mul_eq_zero.mp hq).resolve_right e.qb
-  simp only [h0,h1,zero_smul,zero_add,map_add,map_smul,smul_eq_mul,e.rd,mul_zero,add_zero] at hr
-  exact ⟨h0,h1,(mul_eq_zero.mp hr).resolve_right e.rc⟩
-
-theorem reach (e : Frame4 a b c d p q r) (w : W 4) :
-    ∃ (m : ℤ) (z : W 4), m ≠ 0 ∧ columns a b c d z = m • w := by
-  apply multiple (T := columns a b c d)
-  apply LinearMap.ker_eq_bot.mp
-  apply LinearMap.ker_eq_bot'.mpr
-  intro z hz
-  obtain ⟨h0,h1,h2⟩ := e.reduce z (by rw [hz,map_zero]) (by rw [hz,map_zero])
-    (by rw [hz,map_zero])
-  change z 0 • a + z 1 • b + z 2 • c + z 3 • d = 0 at hz
-  simp only [h0,h1,h2,zero_smul,zero_add] at hz
-  have h3 : z 3 = 0 := by
-    by_contra n3
-    apply e.nd
-    funext j
-    have h := congrFun hz j
-    change z 3 * d j = 0 at h
-    exact (mul_eq_zero.mp h).resolve_left n3
-  funext k
-  fin_cases k
-  · exact h0
-  · exact h1
-  · exact h2
-  · exact h3
-
-theorem span (e : Frame4 a b c d p q r) (l : Form4)
-    (la : l a = 0) (lb : l b = 0) (lc : l c = 0) (ld : l d = 0)
-    (w : W 4) : l w = 0 := by
-  obtain ⟨m,z,nm,h⟩ := e.reach w
-  have zero := congrArg l h.symm
-  change l (m • w) = l (z 0 • a + z 1 • b + z 2 • c + z 3 • d) at zero
-  simp only [map_add,map_smul,smul_eq_mul,la,lb,lc,ld,mul_zero,add_zero] at zero
-  exact (mul_eq_zero.mp zero).resolve_left nm
-
-theorem kernel (e : Frame4 a b c d p q r) (l : Form4) (ld : l d = 0)
-    (w : W 4) (hp : p w = 0) (hq : q w = 0) (hr : r w = 0) : l w = 0 := by
-  obtain ⟨m,z,nm,h⟩ := e.reach w
-  obtain ⟨h0,h1,h2⟩ := e.reduce z (by rw [h,map_smul,hp,smul_zero])
-    (by rw [h,map_smul,hq,smul_zero]) (by rw [h,map_smul,hr,smul_zero])
-  have zero := congrArg l h.symm
-  change l (m • w) = l (z 0 • a + z 1 • b + z 2 • c + z 3 • d) at zero
-  simp only [h0,h1,h2,zero_smul,zero_add,map_smul,smul_eq_mul,ld,mul_zero] at zero
-  exact (mul_eq_zero.mp zero).resolve_left nm
-
-end Frame4
+theorem Works.JPR (ok : Works A B x y C) (s : ShapeB B u v) :
+    ∀ k, C k (B (G 0) (B (F 0) (B (F 0) y))) (A (F 0) (A D (A (G 0) x))) = 0 := by
+  intro k
+  have e : C k (B (G 0) (B D (B (F 0) y))) (A (F 0) (A D (A (G 0) x))) = 0 := by
+    by_contra hn
+    have h := (ok [G 0,D,F 0] (by simp [F,G,D]) (by simp) k).mp hn
+    simp [good,G,D] at h
+  rw [s.blank] at e
+  exact e
 
 namespace Shifted
 
-variable {B : L → EndW 4} {y u : W 4} {v : Form4} {C : Out 4}
+/- Two kept letters cannot both preserve the starting line. -/
+theorem trap (d : Shifted A B x y u v C) (hi : i ≠ 0)
+    (red : Along x (A (F 0) x)) (keep : Along x (A (F i) x)) : False := by
+  have line := red.trans (red.map (A (F 0)))
+  have first := (d.ok.M 0).move (red.symm d.start.nr) d.start.nx
+  have second := (d.ok.M i).move (keep.symm (d.ok.alive i)) d.start.nx
+  have again := d.ok.RR.move (line.symm d.ok.RR.nz) d.start.nx
+  have off (k : K) : C k (B (F i) (B (F 0) y)) x = 0 :=
+    (red.symm d.start.nr) _ (((keep.symm (d.ok.alive i)).map (A (F 0))) _ (d.ok.MR hi k))
+  obtain ⟨a,b,step⟩ := d.shape.colour i hi
+  have pos := second.on
+  have zero := first.off hi.symm
+  have neg := again.off hi.symm
+  simp only [rows] at pos zero neg
+  rw [added (step _),zero,zero_add] at pos
+  have h := off i
+  rw [added (step _),neg,zero_add] at h
+  have nz := (mul_eq_zero.mp h).resolve_right (right_ne_zero_of_mul pos)
+  have no := off 0
+  rw [step,nz,zero_smul,add_zero] at no
+  exact again.on no
 
-def mark (B : L → EndW 4) (C : Out 4) (k : K) (z : V) : Form4 :=
-  (CollapseProof.probe C z k).comp (B (G 0))
+theorem firstZero (d : Shifted A B x y u v C) (hi : i ≠ 0)
+    (wide : ¬ Small (A (F i))) : v (B (F 0) y) = 0 := by
+  obtain ⟨j,hj,ne⟩ := twoOthers i
+  by_contra nv
+  have live := d.hot hi hj ne wide
+  have off : C j u (A (F 0) (A (F 0) x)) = 0 := by
+    have e : C j (B (G 0) (B (F 0) y)) (A (F 0) (A (F 0) x)) = 0 := d.cut.off hj _
+    rw [shifted d.shape,show C j (B (F 0) (B (F 0) y)) (A (F 0) (A (F 0) x)) = 0 from
+      d.ok.RR.off hj.symm,zero_add] at e
+    exact (mul_eq_zero.mp e).resolve_left nv
+  have red : Along x (A (F 0) x) := by
+    apply d.start.ker
+    by_contra nz
+    have e : C j (B (G 0) (B (F 0) y)) (A D (A (F 0) x)) = 0 := d.cut.off hj _
+    rw [shifted d.shape,d.ok.RP d.shape,zero_add] at e
+    have dep := sameKer live nz ((mul_eq_zero.mp e).resolve_left nv) off
+    exact d.ok.RR.on (dep _ (d.ok.RP d.shape 0))
+  have dep := sameKer live d.ok.RR.nz off (d.cold hi hj ne wide)
+  exact d.trap hi red ((red.trans (red.map (A (F 0)))).trans
+    (dep.trans ((red.symm d.start.nr).map (A (F i)))))
 
-theorem frame (d : Shifted A B x y u v C) (hi : i ≠ 0) (hj : j ≠ 0) (ne : i ≠ j)
-    (wi : ¬ Small (A (F i))) (wj : ¬ Small (A (F j))) :
-    Frame4 (B (F i) y) (B (F j) y) (B (F 0) y) (B (F 0) (B (F i) y))
-      (mark B C i (A (F i) (A (G 0) x))) (mark B C j (A (F j) (A (G 0) x)))
-      (mark B C 0 (A (F 0) (A (G 0) x))) :=
-  ⟨(d.ok.JM i).on,d.wrong hj hi ne.symm wj _,d.cut.off hi _,d.clearWide hi wi _ _,
-    (d.ok.JM j).on,d.cut.off hj _,d.clearWide hi wi _ _,d.cut.hit.on,
-    d.clearWide hi wi _ _,d.nonzero hi wi⟩
+theorem equal (d : Shifted A B x y u v C) :
+    B (G 0) (B (F 0) y) = B (F 0) (B (F 0) y) := by
+  obtain ⟨i,hi,wide⟩ := d.someWide
+  rw [d.shape.step,d.firstZero hi wide,zero_smul,add_zero]
+
+theorem plainCut (d : Shifted A B x y u v C) :
+    Cut (rows C (B (F 0) (B (F 0) y))) (A (F 0) (A (G 0) x)) (A D (A (G 0) x)) := by
+  have e := d.cut
+  rw [d.equal] at e
+  exact e
+
+/- At the next length, the words 000, 0D0 and 0GD on the one hand
+   and G00 and GD0 on the other determine the same red test whenever
+   the red image of the blank line is nonzero. -/
+theorem secondZero (d : Shifted A B x y u v C)
+    (nz : A (F 0) (A D (A (G 0) x)) ≠ 0) :
+    v (B (F 0) (B (F 0) y)) = 0 := by
+  obtain ⟨i,hi,wide⟩ := d.someWide
+  obtain ⟨j,hj,ne⟩ := twoOthers i
+  let z := A (F i) (A (G 0) (A (F 0) x))
+  have off : C j (B (F 0) (B (F 0) (B (F 0) y))) z = 0 := by
+    by_cases h : A D (A (F 0) x) = 0
+    · have hp : A D (A (G 0) (A (F 0) x)) ≠ 0 := fun e => d.secondRed hi wide
+        (((d.start.ker _ h).symm d.start.nr).trans (d.start.ker _ e))
+      have die := d.ok.RJP d.shape
+      rw [d.equal] at die
+      exact (d.ok.RRR.cut hp die).off hj z
+    · have n := ((d.start.small _ h (A (G 0) x)).map (A (F 0))).ne nz
+      exact (d.ok.RRR.cut n (d.ok.RPR d.shape)).off hj z
+  have dead : C j (B (G 0) (B (F 0) (B (F 0) y))) z = 0 :=
+    (d.ok.JRR.cut nz (d.ok.JPR d.shape)).off hj z
+  rw [shifted d.shape,off,zero_add] at dead
+  exact (mul_eq_zero.mp dead).resolve_right (d.hot hi hj ne wide)
+
+theorem fixedT (d : Shifted A B x y u v C) :
+    Along (A D (A (G 0) x)) (A (F 0) (A D (A (G 0) x))) := by
+  let R := A (F 0)
+  let J := A (G 0)
+  let P := A D
+  let r := R x
+  let p := J x
+  let t := P p
+  by_cases nz : R t = 0
+  · exact fun f _ => by change f (R t) = 0;rw [nz,map_zero]
+  have e : B (G 0) (B (F 0) (B (F 0) y)) = B (F 0) (B (F 0) (B (F 0) y)) := by
+    rw [d.shape.step,d.secondZero nz,zero_smul,add_zero]
+  have kill (k : K) : C k (B (F 0) (B (F 0) (B (F 0) y))) t = 0 := by
+    by_cases h₁ : P (J r) = 0
+    · by_cases h₂ : P (R r) = 0
+      · have live : P (R p) ≠ 0 := by
+          intro h₃
+          obtain ⟨i,hi,wide⟩ := d.someWide
+          have hr : P r ≠ 0 := fun h => d.secondRed hi wide
+            (((d.start.ker _ h).symm d.start.nr).trans (d.start.ker _ h₁))
+          obtain ⟨l,hl⟩ := separate hr
+          exact hl (notAlong (f := (l.comp P).comp R) d.start.nr d.start.diff
+            ((congrArg l h₂).trans (map_zero l)) ((congrArg l h₃).trans (map_zero l)) x)
+        have vanish := d.ok.JRP d.shape k
+        rw [e] at vanish
+        exact d.start.small _ live _ _ vanish
+      · exact d.start.small _ h₂ _ _ (d.ok.RRP d.shape k)
+    · have vanish := d.ok.RJP d.shape k
+      rw [d.equal] at vanish
+      exact d.start.small _ h₁ _ _ vanish
+  have dead := d.ok.JPR d.shape 0
+  rw [e] at dead
+  exact sameKer d.ok.RRR.on d.active (kill 0) dead
+
+end Shifted
+
+namespace Shifted
+
+theorem redOutside (d : Shifted A B x y u v C) :
+    ¬ Along (A D (A (G 0) x)) (A (F 0) x) :=
+  fun hit => d.ok.RR.on ((d.fixedT.trans (hit.map (A (F 0)))) _ (d.plainCut.zero 0))
+
+theorem outsideR (d : Shifted A B x y u v C)
+    (out : ¬ Along (A D (A (G 0) x)) p) :
+    ¬ Along (A D (A (G 0) x)) (A (F 0) p) := by
+  intro hit
+  apply out
+  exact sameKer (f := (C 0 (B (F 0) (B (F 0) y))).comp (A (F 0))) (p := A (F 0) x)
+    d.ok.RR.on d.active (d.fixedT _ (d.plainCut.zero 0)) (hit _ (d.plainCut.zero 0))
+
+variable {a : W n} {b : W n →ₗ[ℤ] ℤ}
+
+theorem firstWeight (d : Shifted A B x y u v C) (hi : i ≠ 0)
+    (step : ∀ s, B (F i) s = B (F 0) s + b s • a) : b y ≠ 0 := by
+  intro h
+  have pos := (d.ok.JM i).on
+  rw [step,h,zero_smul,add_zero] at pos
+  exact pos (d.cut.off hi _)
+
+theorem secondWeight (d : Shifted A B x y u v C) (hi : i ≠ 0)
+    (wide : ¬ Small (A (F i)))
+    (step : ∀ s, B (F i) s = B (F 0) s + b s • a) : b (B (F i) y) ≠ 0 := by
+  intro h
+  have pos := (d.ok.JMM i).on
+  rw [step (B (F i) y),h,zero_smul,add_zero] at pos
+  exact pos (d.clearWide hi wide _ _)
+
+/- The kept change must affect a nonred row. If not, testing the
+   other row on the double letter identifies its incoming line with
+   the red line, where the desired row is zero as well. -/
+theorem nonred (d : Shifted A B x y u v C) (hi : i ≠ 0)
+    (wide : ¬ Small (A (F i))) (step : ∀ s, B (F i) s = B (F 0) s + b s • a)
+    (zero : ∀ k : K, k ≠ 0 → ∀ z, C k a z = 0) : False := by
+  obtain ⟨j,hj,ne⟩ := twoOthers i
+  have off := (d.ok.MM i).off ne
+  have hit := (d.ok.MM i).on
+  simp only [rows] at off hit
+  rw [added (step _),zero j hj,mul_zero,add_zero] at off
+  rw [added (step _),zero i hi,mul_zero,add_zero] at hit
+  have die := d.wrong hi hj ne wide (A (F i) (A (F i) x))
+  rw [shifted d.shape,off,zero_add] at die
+  have dep := sameKer (d.hot hi hj ne wide) (image_ne wide d.start.nr)
+    (d.cold hi hj ne wide) ((mul_eq_zero.mp die).resolve_left (d.diag hi).1)
+  exact hit (dep _ (d.ok.RM hi i))
+
+theorem onLine (d : Shifted A B x y u v C) (hi : i ≠ 0)
+    (wide : ¬ Small (A (F i))) : Along x (A (F i) x) := by
+  apply d.start.ker
+  by_contra nz
+  have off (k : K) : C k (B (F i) (B (F 0) y)) (A D (A (G 0) x)) = 0 :=
+    d.start.small _ nz _ _ (d.ok.MP d.shape i k)
+  have out := d.outsideR (d.start.wide (d.start.colour i hi) wide d.active)
+  have dead (k : K) : ∀ z, C k (B (F i) (B (F 0) y)) z = 0 :=
+    notAlong d.active out (off k) (d.ok.MR hi k)
+  obtain ⟨a,b,step⟩ := d.shape.colour i hi
+  have nv : b (B (F 0) y) ≠ 0 := by
+    intro h
+    have kill := dead 0 (A (F 0) (A (F 0) x))
+    rw [step,h,zero_smul,add_zero] at kill
+    exact d.ok.RR.on kill
+  apply d.nonred hi wide step
+  intro k hk z
+  have eq := dead k z
+  have offk : C k (B (F 0) (B (F 0) y)) z = 0 := d.plainCut.off hk z
+  rw [added (step _),offk,zero_add] at eq
+  exact (mul_eq_zero.mp eq).resolve_left nv
+
+theorem once (d : Shifted A B x y u v C) (hi : i ≠ 0)
+    (wide : ¬ Small (A (F i))) : Only (rows C (B (F i) y)) x i :=
+  (d.ok.M i).move ((d.onLine hi wide).symm (d.ok.alive i)) d.start.nx
+
+theorem again (d : Shifted A B x y u v C) (hi : i ≠ 0)
+    (wide : ¬ Small (A (F i))) : Only (rows C (B (F i) (B (F i) y))) x i := by
+  have h := d.onLine hi wide
+  exact (d.ok.MM i).move ((h.trans (h.map (A (F i)))).symm (d.ok.MM i).nz) d.start.nx
+
+theorem mixed (d : Shifted A B x y u v C) (hi : i ≠ 0) (hj : j ≠ 0) (ne : i ≠ j)
+    (wi : ¬ Small (A (F i))) (wj : ¬ Small (A (F j))) (k : K) :
+    C k (B (F j) (B (F i) y)) x = 0 :=
+  ((d.onLine hi wi).trans ((d.onLine hj wj).map (A (F i)))).symm
+    (image_ne wi (d.ok.alive j)) _ (d.ok.MN ne.symm k)
+
+end Shifted
+
+/- Compare the red row and row j on i, j, ii and ji. The two
+   columns differ from their base columns in the same directions. -/
+theorem crossed {r s a b l m c d e f g h : ℤ}
+    (na : c ≠ 0) (ra : r + a * l = 0) (rb : r + b * m = 0)
+    (sa : s + c * l = 0) (sb : s + d * m = 0)
+    (ea : e + a * g = 0) (eb : e + b * h ≠ 0)
+    (fa : f + c * g = 0) (fb : f + d * h = 0) : r = 0 := by
+  by_contra nr
+  have nm : m ≠ 0 := by
+    intro eq
+    rw [eq,mul_zero,add_zero] at rb
+    exact nr rb
+  have one : a * l = b * m := add_left_cancel (ra.trans rb.symm)
+  have two : c * l = d * m := add_left_cancel (sa.trans sb.symm)
+  have three : c * g = d * h := add_left_cancel (fa.trans fb.symm)
+  have rel : c * b = a * d := by
+    apply mul_right_cancel₀ nm
+    calc
+      c * b * m = c * (b * m) := mul_assoc _ _ _
+      _ = c * (a * l) := by rw [one]
+      _ = a * (c * l) := by ring
+      _ = a * (d * m) := by rw [two]
+      _ = a * d * m := (mul_assoc _ _ _).symm
+  apply mul_ne_zero na eb
+  calc
+    c * (e + b * h) = c * e + c * b * h := by ring
+    _ = c * e + a * d * h := by rw [rel]
+    _ = c * e + a * (c * g) := by rw [three,mul_assoc]
+    _ = c * (e + a * g) := by ring
+    _ = 0 := by rw [ea,mul_zero]
+
+namespace Shifted
+
+theorem redBase (d : Shifted A B x y u v C) (hi : i ≠ 0) (hj : j ≠ 0) (ne : i ≠ j)
+    (wi : ¬ Small (A (F i))) (wj : ¬ Small (A (F j))) : C 0 (B (F 0) y) x = 0 := by
+  obtain ⟨a,b,step⟩ := d.shape.colour i hi
+  obtain ⟨a',b',step'⟩ := d.shape.colour j hj
+  have ra := (d.once hi wi).off hi
+  have rb := (d.once hj wj).off hj
+  have sa := (d.again hi wi).off hi
+  have sb := d.mixed hi hj ne wi wj 0
+  have ea := (d.once hi wi).off ne
+  have eb := (d.once hj wj).on
+  have fa := (d.again hi wi).off ne
+  have fb := d.mixed hi hj ne wi wj j
+  simp only [rows] at ra rb sa ea eb fa
+  rw [added (step _)] at ra sa ea fa
+  rw [added (step' _)] at rb sb eb fb
+  exact crossed (d.secondWeight hi wi step) ra rb sa sb ea eb fa fb
+
+theorem redVan (d : Shifted A B x y u v C) (hi : i ≠ 0) (hj : j ≠ 0) (ne : i ≠ j)
+    (wi : ¬ Small (A (F i))) (wj : ¬ Small (A (F j))) (z : V) :
+    C 0 (B (F 0) (B (F i) y)) z = 0 := by
+  obtain ⟨a,b,step⟩ := d.shape.colour i hi
+  have one := (d.once hi wi).off hi
+  have two := (d.again hi wi).off hi
+  simp only [rows] at one two
+  rw [added (step _),d.redBase hi hj ne wi wj,zero_add] at one
+  rw [added (step _),(mul_eq_zero.mp one).resolve_left (d.firstWeight hi step),
+    mul_zero,add_zero] at two
+  have ind : ¬ Along x (A (F i) (A (F 0) x)) := by
+    intro hit
+    have line := pull wi (((d.onLine hi wi).symm (d.ok.alive i)).trans hit)
+    exact d.trap hi line (d.onLine hi wi)
+  exact notAlong d.start.nx ind two (d.ok.RM hi 0) z
+
+end Shifted
+
+namespace Shifted
+
+theorem markWeight (d : Shifted A B x y u v C) (hi : i ≠ 0) (hj : j ≠ 0) (ne : i ≠ j)
+    (wi : ¬ Small (A (F i))) : v (B (G 0) (B (F i) y)) ≠ 0 := by
+  let w := A (F i) (A (G 0) (A (F 0) x))
+  have pos : C j (B (G 0) u) w ≠ 0 := by
+    intro h
+    have eq := sameKer (d.head hj).2 (d.diag hi).2.nz ((d.diag hi).2.off ne) h
+    exact d.start.diff ((pull d.start.jg (pull wi eq)).symm d.start.nr)
+  have hit := twice (C := C) d.shape j (B (F i) y) w
+  rw [d.clearWide hi wi,zero_add] at hit
+  have live := mul_ne_zero (d.diag hi).1 pos
+  rw [← hit,shifted d.shape,d.ok.RJM hi,zero_add] at live
+  exact left_ne_zero_of_mul live
+
+theorem redAbsent (d : Shifted A B x y u v C) (hi : i ≠ 0) (hj : j ≠ 0) (ne : i ≠ j)
+    (wi : ¬ Small (A (F i))) (wj : ¬ Small (A (F j))) (z : V) :
+    C 0 u z = 0 := by
+  have first := (d.ok.JM i).off hi
+  simp only [rows] at first
+  rw [shifted d.shape,d.redVan hi hj ne wi wj,zero_add] at first
+  have kill₁ := (mul_eq_zero.mp first).resolve_left (d.diag hi).1
+  let w := A (F i) (A (G 0) (A (F 0) x))
+  have second := shifted (C := C) d.shape 0 (B (G 0) (B (F i) y)) w
+  rw [twice d.shape,d.clearWide hi wi,d.redZero,mul_zero,add_zero,d.ok.RJM hi,zero_add] at second
+  have kill₂ := (mul_eq_zero.mp second.symm).resolve_left (d.markWeight hi hj ne wi)
+  have ind : ¬ Along (A (F i) (A (G 0) x)) w :=
+    fun h => d.trap hi (pull d.start.jg (pull wi h)) (d.onLine hi wi)
+  exact notAlong (d.ok.JM i).nz ind kill₁ kill₂ z
 
 theorem twoWide (d : Shifted A B x y u v C) (hi : i ≠ 0) (hj : j ≠ 0) (ne : i ≠ j)
     (wi : ¬ Small (A (F i))) (wj : ¬ Small (A (F j))) : False := by
-  let Mi := A (F i)
-  let Mj := A (F j)
-  let r := A (F 0) x
-  let h := A (G 0) (A (G 0) x)
-  let H := B (G 0)
-  let si := B (F 0) (B (F i) y)
-  let sj := B (F 0) (B (F j) y)
-  have fi := d.frame hi hj ne wi wj
-  have fj := d.frame hj hi ne.symm wj wi
-  have van (z : V) (ei : C j si z = 0) (ej : C j sj z = 0) : C j (H u) z = 0 := by
-    have eq := d.wrong hi hj ne wi z
-    have e : C j u z = 0 := by
-      have ez : C j (B (F 0) (B (F i) y)) z = 0 := ei
-      rw [shifted d.shape,ez,zero_add] at eq
-      exact (mul_eq_zero.mp eq).resolve_left (d.diag hi).1
-    have q : C j (H (B (F j) y)) z = 0 := by
-      have ez : C j (B (F 0) (B (F j) y)) z = 0 := ej
-      exact (shifted (C := C) d.shape j (B (F j) y) z).trans (by rw [ez,e,mul_zero,add_zero])
-    exact fi.span (mark B C j z) eq q (d.cut.off hj z) (d.clearWide hi wi j z) u
-  have zi : C j si (Mi r) = 0 := d.ok.RM hi j
-  have zj : C j sj (Mj r) = 0 := d.ok.RM hj j
-  have ki : C j (H u) (Mi r) = 0 := van _ zi
-    (fi.kernel (CollapseProof.probe C (Mi r) j) zi sj
-      (d.clearWide hj wj _ _) (d.clearWide hj wj _ _) (d.clearWide hj wj _ _))
-  have kj : C j (H u) (Mj r) = 0 := van _
-    (fj.kernel (CollapseProof.probe C (Mj r) j) zj si
-      (d.clearWide hi wi _ _) (d.clearWide hi wi _ _) (d.clearWide hi wi _ _)) zj
-  have rel : Along (Mi r) (Mi h) :=
-    sameKer (d.head hj).2 (image_ne wi d.start.nr) ki ((d.diag hi).2.off ne)
-  exact (d.diag hj).2.on (((pull wi rel).map Mj) _ kj)
+  obtain ⟨m,step⟩ := ShiftOfZero d.shape hi _ (d.firstZero hi wi)
+  have dead : C 0 (B (G i) (B (F 0) y)) (A (F 0) x) = 0 := by
+    rw [added step,d.redAbsent hi hj ne wi wj,mul_zero,add_zero]
+    exact ((d.onLine hi wi).symm (d.ok.alive i)).map (A (F 0)) _ (d.ok.MR hi 0)
+  have nz : A D (A (G i) x) ≠ 0 := fun h =>
+    (d.ok.HR i).on (((d.start.ker _ h).map (A (F 0))) _ dead)
+  have kill : C 0 (B (G i) (B (F 0) y)) (A D (A (G 0) x)) = 0 :=
+    d.start.small _ nz _ _ (d.ok.HP d.shape i 0)
+  exact (d.ok.HR i).on (notAlong d.active d.redOutside kill dead _)
 
 end Shifted
 
@@ -1515,7 +1676,7 @@ theorem oneWide (d : Shifted A B x y u v C) (hi : i ≠ 0) (hj : j ≠ 0)
   exact d.cut.hit.on (notAlong (f := l.comp (A (F 0))) (d.ok.alive j) ind
     (keep j hj) (keep i hi) (A (G 0) x))
 
-theorem impossible {B : L → EndW 4} {y u : W 4} {v : Form4} {C : Out 4}
+theorem impossible
     (d : Shifted A B x y u v C) : False := by
   obtain ⟨r,hr,wide⟩ := d.someWide
   obtain ⟨k,hk,ne⟩ := twoOthers r
@@ -1863,7 +2024,7 @@ theorem impossible (d : Fixed A B x y u v C) : False :=
 
 end Fixed
 
-theorem general {B : L → EndW 4} {y u : W 4} {v : Form4} {C : Out 4}
+theorem general
     (a : ShapeA A) (s : ShapeB B u v) (ok : Works A B x y C) : False := by
   have start := startCase a s ok
   by_cases e : A D (A (G 0) x) = 0
@@ -1989,9 +2150,9 @@ theorem rightShape {B : L → Mat n} {r p : K → ℕ} (a : fit n B r p)
 def rawRun (A : L → Mat n) (x : W n) (w : List L) :=
   w.foldl (fun t e i => ∑ j, A e i j * t j) x
 
-theorem coordinate {A : L → Mat 2} {B : L → Mat 4} {x : V} {y : W 4}
-    {C : K → Fin 2 → W 4} {r p s t : K → ℕ}
-    (a : fit 2 A r p) (b : fit 4 B s t)
+theorem coordinate {A : L → Mat 2} {B : L → Mat n} {x : V} {y : W n}
+    {C : K → Fin 2 → W n} {r p s t : K → ℕ}
+    (a : fit 2 A r p) (b : fit n B s t)
     (zr : s 0 = 0) (zp : t 0 = 0)
     (one : ∀ i, i ≠ (0 : K) → r i = 1) (two : ∀ i, i ≠ (0 : K) → s i = 1)
     (ok : ∀ w : List L, (w.filter fun e => e.1.isNone).length ≤ 1 → w.length ≤ 3 →
@@ -2009,7 +2170,8 @@ end Opposite
 
 /- A reverse reader admits all words through length two for every valid split.
    Only three pairs of integer matrix families are needed, of which the
-   last two are related by exchanging the two shared colours. -/
+   last two are related by exchanging the two shared colours.
+   The upper bound holds at every finite right width. -/
 namespace SharpReverse
 
 open Opposite
