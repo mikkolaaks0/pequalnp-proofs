@@ -1,0 +1,8 @@
+Fix column 8. Use row bitmasks with all disjoint lines. Intersect the 20 off-line rows with the clear supports of any two other columns. All 406 starts have width 3. For each start A intersect the same 20 rows with every subfamily of lines avoiding the missing rows, deduplicating. Closure gives all partners. Counts by width 1..4 are 406,712,506,100. Minimal affine representatives fixing line 8, written A then partner/orbit size (stabilizer order 400/size):
+31223 29261824/50 29261847/100 29262304/50 29262327/100 29292567/50 29293047/50
+440807 29157395/200 29157747/400 29293047/200
+448885 29293047/100
+454902 28838145/50 28879185/100 28973445/50 29014485/100 29157747/50 29293047/50
+3727750 25565297/4 27146483/4 27711861/4 29293047/4
+10668340 18624707/2 20771271/4 29293047/2
+Orbit sum 1724, also checked by intersecting the 30 clear supports in all ways through 8. Transport to each of 8..14 gives 12068 marked pairs.
