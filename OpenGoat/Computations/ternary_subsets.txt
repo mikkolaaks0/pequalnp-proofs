@@ -1,0 +1,34 @@
+code, nonempty stopping subfamilies, distinct supports
+01040662 4 1
+01043660 1 1
+01043662 1 1
+01044660 6 1
+02040661 3 1
+02043660 1 1
+02044660 7 2
+02044661 3 1
+04053662 1 1
+01062460 11 4
+01064660 5 5
+02062460 10 5
+02063660 5 5
+03062460 6 6
+04054661 3 2
+size, raw, distinct across all codes, globally minimal
+12 6 2 2
+14 5 3 1
+15 1 1 1
+16 2 2 1
+17 13 5 2
+18 17 5 0
+19 23 2 0
+totals 67 20 7
+vertex mask, code, column mask (all masks hex, zero-based indices)
+03f378 01062460 3db00
+1c66b5 01043660 0b46b
+1f13f9 04054661 37b03
+1e75bd 02043660 0776f
+1df3f9 03062460 3be8b
+0bdffd 01064660 3dbc6
+1ddff5 02063660 3acef
+common vertices 4 5
