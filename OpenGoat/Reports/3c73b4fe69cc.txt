@@ -1,0 +1,17 @@
+Normalize A4=C4=0. Columns are A1,A2,A3,C0,C1,C2,C3. Use C(n+5)=A(n+4)+C(n+4)-A(n+1), A(n+5)=A(n+3)+C(n)-C(n+5). Thus B(n+5)=-A(n+3)-C(n). Successive B differences starting at B5-B4 give M with rows
+0 0 -1 -1 0 0 0
+0 0 1 1 -1 0 0
+-1 0 -1 -1 1 -1 0
+1 -1 2 2 -1 1 -1
+-1 1 -3 -2 2 -1 1
+3 -1 4 3 -2 2 -1
+-4 3 -7 -6 3 -2 2.
+Integral row reduction certificate L by rows
+1 1 1 0 1 1 0
+0 2 2 1 1 2 1
+-1 -1 0 -1 -1 0 0
+0 1 0 1 1 0 0
+-1 -1 0 0 0 0 0
+-1 -2 -2 0 -1 -1 0
+-1 -2 -3 -2 -1 -2 -1.
+Direct multiplication gives LM=ML=I7 and det M=-1. All seven Smith factors are 1. In particular every integral target is attained uniquely on the normalized state, and no modulus hides a nonzero state.
