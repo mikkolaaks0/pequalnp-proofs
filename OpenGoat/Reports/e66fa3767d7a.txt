@@ -1,0 +1,18 @@
+Yes. The initial set contains only the full row mask. Each of 30 steps adjoins all intersections of current masks with the complement of the next line, deduplicating. These are exactly all intersections of clear supports. For each nonempty S the disjoint lines give C. Empty C is excluded. Closure returns S since all defining lines belong to C. Thus every maximal box occurs once. Each height is followed by width=count.
+1 24=25
+2 19=300
+3 14=300 15=2000
+4 9=150 11=6000 12=6500
+5 4=30 7=3000 8=13500 9=30000 10=6600
+6 6=24500 7=60000 8=18000 9=1000
+7 5=21000 6=56000 7=12000
+8 4=1875 5=45000 6=10500
+9 4=7500 5=12000
+10 3=60 4=15000 5=600
+11 4=3000
+12 3=2000
+13 3=2000
+15 2=60
+16 2=375
+20 1=30
+33 shapes, 360905 boxes, area sum 15118800. The affine group is transitive on off-line flags by matching a point and an ordered pair on the line as an affine frame. Dividing by 600 gives 25198 per flag, also checked by directly incrementing every cell.
