@@ -1,0 +1,7 @@
+All six pairs leave 484 cells. With bit i at index i, the line set is the 30-bit complement of the union of incident lines. Hexadecimal point and line masks in order are
+oval 802063  11881194
+7 84  3935eb3b
+12 1004  34bccf5b
+17 20004  2da9e57b
+22 400004  1d9d2e7b.
+Taking all points disjoint from each line mask returns its exact point mask. For (u,v) in {(7,12),(7,17),(7,22),(12,17),(12,22),(17,22)} the complete residual row table has 0 at row 2, 5 at u and v, 15 at each of 0,1,5,6,13,23 and 24 at every other row. Indeed the two masks on row 2 have union equal to its 24 clear bits, since no line through both u and v misses 2. Thus the uncovered column list there is empty. All six ordered marks remain uncovered in every case. The four marks whose row is in the oval have columns 11,17,5,0 outside its line mask.
