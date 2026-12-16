@@ -1,0 +1,11 @@
+Yes. Write R,C for the two full-table compatibility operators. For retained row sets A of sizes 1..7 omitting 18, take S=A or A union {18}, let B=C(S) and require R(B)=S. In the complementary branch with |A|>=8 the area bound implies |B|<=6. Enumerating column sets of size 1..6 with S=R(B), C(S)=B, A=S minus {18} and |A|>=8 suffices. Both branches retain areas 45..50. Each projected product recovers both factors by nonemptiness and S=R(B), hence no duplicates. My counts by retained height x width, split by 18 absent then present before projection, are
+3x15 1760+0
+4x12 5460+0
+5x9 24000+240
+5x10 5280+0
+6x8 13680+0
+7x7 8640+0
+8x6 7140+0
+9x5 7680+240
+10x5 360+0.
+All 74480 products matched independent enumeration by intersections of the thirty clear supports, deleting each match exactly once.
