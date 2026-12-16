@@ -1,0 +1,9 @@
+Four times suffice, minimum span 3. Use dXj=X(j+1)-Xj and state (dA1,dA2,dA3,dC0,dC1,dC2,dC3). A4=C4=0 fixes the shifts. For j=0,...,6 iterate C(j+5)=A(j+4)+C(j+4)-A(j+1) and A(j+5)=A(j+3)+Cj-C(j+5). At each chosen offset j stack the rows dA(4+j),dC(4+j) on the seven unit inputs. Taking the gcd of the eight determinants obtained by deleting one row gives 0 on 0236,0345,1456, 2 on 0146,0256 and 1 on all other 30 sets. These are all 35 patterns. For offsets 0123 an integral left inverse, with rows in the state order above, is
+1 1 0 -1 0 0 0 0
+0 0 1 1 0 -1 0 0
+-1 0 -1 0 0 1 0 0
+1 0 2 1 0 -1 0 0
+-1 0 0 0 1 1 0 0
+1 0 0 0 1 0 1 0
+-1 -1 -1 -1 -2 -1 -1 0.
+The product is I7, so this also recovers the state modulo any m. Three times give at most six linear forms and already fail over F2. Four distinct integer times need span at least 3.
