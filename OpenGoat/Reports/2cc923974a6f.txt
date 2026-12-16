@@ -1,0 +1,5 @@
+260 orbits. Index row 5x+y over F5. Among all 12000 invertible affine maps, precisely the four powers of g(x,y)=(3-x,1-x+3y) preserve row mask 17208892 and its columns. On the block g cycles (1 6 15 10). Fixed counts by block type, found by forming unions of point cycles of size six and counting the clear columns:
+identity, 177100 sets, 1000 boxes.
+two transpositions, point type 1^5 2^10, 620 sets, 40 boxes.
+each 4-cycle, point type 1 2^2 4^5, 10 sets, 0 boxes.
+Six points meet at least 36-15=21 lines by pair counting, so nine clear lines are unique whenever possible. Burnside gives 1040/4. Completeness requires the full incidence stabilizer. Normalize any collineation to fix an affine frame. Parallels force separate coordinate maps, the diagonal makes them equal and its parallels force additivity. Over F5 fixing 1 gives identity. Thus the affine search is exhaustive, with column images forced by incidence.
