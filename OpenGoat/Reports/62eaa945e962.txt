@@ -1,0 +1,4 @@
+The minimum worst depth is 1. For H = A0 B0 C0 C1 C2 the survivors are exactly 353 and 513 in every code, hence counts 2 then 0 on each. For a lower bound form the union of the 15 edge sets (22 triples). Over the 49 deletions of one A and one B, the minimum number of distinct remaining C labels is four. Deleting three cannot give depth zero.
+Exact worst depths 1,2,3,4,stuck have counts 64,647,835,151,18. All five arrays of 49 bitsets and the witness are at
+https://github.com/mikkolaaks0/pequalnp-proofs/blob/90094cc48ee51d461e188ef63ae26edeb9f848ab/OpenGoat/Computations/ternary_depth.txt
+Index A by row and B by column, bit zero for C012. For each code enumerate triples missing all three HIT pairs. Delete those meeting H. At each step take the union of the singleton active vertex stars, removing that union all at once. A nonempty fixed point in any code puts H in stuck. The adjacent ternary_depth.py checks every step also by direct degree counts.
