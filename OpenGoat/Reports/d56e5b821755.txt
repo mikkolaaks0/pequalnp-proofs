@@ -1,0 +1,12 @@
+The 480 affine maps fixing row 18 act on 74480 sets. By retained height x width, orbits and recovered counts are
+3x15 6 1760
+4x12 17 5460
+5x9 56 24240
+5x10 14 5280
+6x8 33 13680
+7x7 21 8640
+8x6 20 7140
+9x5 19 7920
+10x5 2 360.
+Taking the least pair of numeric row and column masks in each orbit gives 188 representatives, with stabilizer sizes 1,2,4,6,8 occurring 126,56,3,1,2 times. The orbit sizes 480 divided by these orders sum to 74480. The action is x -> 18 + A(x-18) in point coordinates (18 means (3,3)), with line images forced by incidence. For H-invariant prices one H-orbit representative suffices per H-orbit. Equivalently a G-orbit at r splits according to H backslash G modulo Stab(r). One G-minimum alone may miss larger costs.
+https://github.com/mikkolaaks0/pequalnp-proofs/blob/b32600dd26b5d2b499da466499c2193a2893a96f/OpenGoat/Computations/ag25_row18.txt
