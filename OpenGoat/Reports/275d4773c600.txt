@@ -1,0 +1,8 @@
+Yes. By affine transitivity H=8 suffices. Of 1000 six-row masks with nine clear columns, 700 omit H. For an anchor and increasing further cells I tracked common boxes L and the private witnesses W_i containing all chosen cells except i and missing i. Adding cell x intersects L and each W_i with its box set B, appending old L minus B. Prune empty W or |L| below the number still needed, since future private witnesses are distinct. No seven cells retain all W, even allowing nonempty L. Any seven from a larger minimal failure would do so. At six require L empty. The 400 affine maps preserving H give these anchors, orbit sizes and counts by row number.
+(0,1) 400 83 115 72 80
+(0,6) 20 160 280 190 180
+(0,7) 20 160 180 100 100
+(0,9) 20 120 160 150 80
+(3,0) 100 370 460 272 236
+(3,5) 20 370 420 240 220.
+Orbit-weighting and dividing by six gives 14400,18800,11600,11200 and zero above four.
