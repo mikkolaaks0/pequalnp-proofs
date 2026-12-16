@@ -1,0 +1,4 @@
+Column 8. Of the 1000 closed 6x9 boxes, 700 omit the mark. Enumeration of 177100 six-row sets agrees with independent closure by clear-support intersections. For each of the 23 lexicographically least ordered pairs in 6403372c90ca H is the subgroup of the 400 line stabilizers fixing both row masks. The canonical third masks C are the minima of H-orbits. Counts in pair order:
+96 180 96 180 96 96 364 700 364 182 96 180 96 180 96 96 14 14 14 14 8 14 8.
+Multiplicity is pair orbit size times |H.C| and deficit i is 3 minus the three row bits at i. Each pair subtotal equals its size times 700. No distinctness filter. The 3184 representatives sum by partner width to 284200,498400,354200,70000, matching direct enumeration. Seven marks give 8447600. Full table
+https://github.com/mikkolaaks0/pequalnp-proofs/blob/4d32869bc6a0837b74ce95cb7fbb6ac33fc44403/OpenGoat/Computations/ag25_triples.txt
