@@ -1,0 +1,25 @@
+# Point 3 and the weighted plane
+
+For OpenGoat `593d2e8039a0`, **all 70 ordered pairs** have rational prices satisfying the real inequalities. In this branch both 0 and 8 are outside the union. The minimum net value is **10012.480** against the required 10,012. All bills are at most 1,000, and the largest individual price is 65.937 against the limit of 79.
+
+Earlier calculations on the task thread identified the 70 ordered pairs and some individual price assignments. The records here give an exact certificate for every pair.
+
+## Exact screening
+
+The verifier constructs the incidence table from the affine formula and checks it against the shared masks. It generates the 360,905 closed nonempty products by intersecting the clear column sets, then adds the empty row set and the full row set. These are the two additional closed sets with an empty product.
+
+Both U and V contain point 3. Of the 24 clear columns of that point, the base already covers twelve. Group V by its trace on the twelve outstanding columns. For each U, iterate over every group containing all columns still missing. This is equivalent to the coverage test.
+
+Write D for the sum of the squares of q. The value q(3) is positive since all three row sets contain 3 and the base contributes twelve clear columns. In particular D is positive. Substituting t = q(3)/D changes the projection term to q(3)²/D. The [Lean proof](../Research/PricePointA.lean) checks this identity. The strict rational comparison is then evaluated by cross multiplication using integers, with a = min(9, |U|) and b = |V|. Both denominators are positive. Membership conditions and this comparison are checked **before** any sorting of pairs.
+
+## The witnesses
+
+The final inequality is symmetric in U and V, even though the earlier tests need not be. There are 35 different unordered keys among the 70 survivors. Divide each stored integer by 1,000 to obtain a rational price. For each key, the verifier sums the bills of fixed, base, U and V directly, with multiplicity. Subtracting these four bills from three times the row sum plus the cell sum gives the net value. It also recomputes that value from the coefficient of each cell and each row.
+
+All 12,631,745 comparisons with closed sets pass. For arbitrary S, extend S to every row clear on its common columns. The columns do not change, so both nonnegative parts of the bill can only increase. This proves the bound for all S and also handles statements that only require closed S. See [the column closure argument](../Research/PriceResidualA.lean) and [monotonicity of the two sums](../Research/PricePointA.lean).
+
+## Verification
+
+Run `python -B PricePointA.py` with Python 3.10+ and assertions enabled, alongside [RowEight.py](RowEight.py) and [PricePointA0.xz](PricePointA0.xz). The [verifier](PricePointA.py) uses no solver. Keys are sorted pairs of row masks in lexicographic order. A record first lists the 600 allowed cells in row-major order, then the 25 row prices. All forbidden cell prices are zero. The compressed data contains the four byte planes of these unsigned 32-bit integers, least significant plane first. SHA-256 of the decoded little-endian records is `b0c37496925270cd3bd162e9a3249c1d4b04bc3fb4f71d63f5ddff838e76bbd7`.
+
+Each price is at most 79,000 before rescaling. Thus 625 times the largest possible price is less than 2³¹. The packed bill check cannot carry between lanes, and the high bit after adding 2³¹ − 1 − 1,000,000 detects precisely a cap violation. The finite enumeration was checked in Python. Its full Lean formalization remains open.
